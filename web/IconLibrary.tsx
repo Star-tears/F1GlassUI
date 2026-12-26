@@ -216,7 +216,7 @@ export function IconLibrary() {
               aria-haspopup="dialog"
               className="symbol-tile"
             >
-              <Icon size={30} {...properties(appearance)} />
+              <Icon size={24} {...properties(appearance)} />
               <span>{name}</span>
             </button>
           )

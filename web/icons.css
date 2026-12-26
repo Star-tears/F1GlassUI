@@ -1,38 +1,40 @@
 .symbol-controls {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
   flex-wrap: wrap;
-  margin: 24px 0 36px;
+  margin: 20px 0 24px;
 }
 .symbol-controls > .f1-field {
-  width: min(360px, 100%);
+  width: min(280px, 100%);
   margin-right: auto;
 }
 .symbol-controls > .f1-slider {
-  max-width: 180px;
-  font-size: 13px;
-  gap: 2px;
+  max-width: 200px;
+  font-size: 12px;
+  gap: 6px;
+  flex-wrap: nowrap;
+  padding-bottom: 0;
 }
 .symbol-controls .f1-slider > span {
-  font-size: 13px;
+  font-size: 12px;
 }
 .symbol-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(106px, 1fr));
+  gap: 12px;
 }
 .symbol-tile {
   position: relative;
   display: grid;
   place-items: center;
   align-content: center;
-  gap: 17px;
-  min-height: 132px;
+  gap: 12px;
+  min-height: 92px;
   color: var(--f1-ink);
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--plate) 60%, transparent);
-  border-radius: 8px;
+  border-radius: 7px;
   transition:
     color 0.18s,
     background-color 0.18s,
@@ -50,7 +52,7 @@
   color: var(--f1-accent-ink);
   background: var(--plate);
   border-color: color-mix(in srgb, var(--f1-accent) 48%, var(--line));
-  transform: translateY(-3px);
+  transform: translateY(-1px);
 }
 .symbol-panel {
   display: grid;
@@ -60,7 +62,7 @@
 .symbol-stage {
   display: grid;
   place-items: center;
-  min-height: 160px;
+  min-height: 128px;
   background:
     radial-gradient(var(--f1-line) 1px, transparent 1.3px) center/15px 15px,
     var(--f1-recess);
@@ -71,21 +73,21 @@
   justify-content: space-between;
 }
 .symbol-panel pre {
-  padding: 14px;
+  padding: 10px;
   color: var(--f1-muted);
   background: var(--f1-recess);
   max-height: 165px;
   overflow: auto;
   white-space: pre-wrap;
   word-break: break-all;
-  font: 12px/1.7 var(--f1-mono);
+  font: 12px/1.6 var(--f1-mono);
 }
 .symbol-panel > .f1-button {
   justify-self: end;
 }
 @media (max-width: 840px) {
   .symbol-controls {
-    gap: 19px;
+    gap: 12px;
   }
   .symbol-controls > .f1-field {
     width: 100%;
@@ -98,15 +100,15 @@
 }
 @media (max-width: 550px) {
   .symbol-tile {
-    min-height: 99px;
-    gap: 10px;
+    min-height: 82px;
+    gap: 8px;
   }
   .symbol-tile span {
     font-size: 10px;
   }
   .symbol-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
+    gap: 8px;
   }
   .symbol-panel {
     gap: 10px;
@@ -125,8 +127,8 @@
   gap: 3px;
 }
 .symbol-palette button {
-  width: 29px;
-  height: 29px;
+  width: 26px;
+  height: 26px;
   border: 1px solid transparent;
   border-radius: 50%;
   transition:
@@ -140,8 +142,8 @@
   border-color: var(--f1-muted);
 }
 .symbol-palette button > span {
-  width: 19px;
-  height: 19px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   box-shadow: inset 0 0 0 1px #79809533;
 }
@@ -189,8 +191,8 @@
   .symbol-controls {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 12px 14px;
-    margin-bottom: 22px;
+    gap: 12px;
+    margin-block: 16px;
   }
   .symbol-controls > .f1-field,
   .symbol-controls > .f1-slider {
@@ -222,4 +224,14 @@
     padding-inline: 7px;
     font-size: 11px;
   }
+}
+.symbol-controls .f1-range-surface {
+  flex: 1;
+  margin-inline: 6px;
+  order: 1;
+}
+.symbol-controls .f1-slider > span[aria-hidden] {
+  order: 2;
+  min-width: 2em;
+  text-align: right;
 }

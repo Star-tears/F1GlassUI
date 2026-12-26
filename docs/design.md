@@ -16,6 +16,18 @@ F1GlassUI uses angled edges to frame controls and contrast to show which option 
 
 A clipped panel has a one-pixel stroke along the entire silhouette, including the two cut corners. In scrollable menus the stroke stays attached to the frame. Menu options have vertical sides with small cuts at the top left and bottom right, keeping labels aligned when they wrap.
 
+## Control sizes
+
+Buttons, inputs and segmented controls share three sizes and default to `md`. Switch sizes in the [toolbar preview](http://127.0.0.1:5173/en/docs/design/#density) to compare the text and control heights.
+
+| size | Desktop height | Touch height | Font size |
+| ---- | -------------- | ------------ | --------- |
+| sm   | 26px           | 34px         | 12px      |
+| md   | 32px           | 40px         | 13px      |
+| lg   | 40px           | 46px         | 14px      |
+
+Text inputs use 16px type when touch is the primary input method. Forms space fields 12px apart and panels use 16px padding. Pass `--f1-control-md`, `--f1-text-md`, `--f1-stack-gap` and `--f1-panel-padding` to the `tokens` prop on `F1Provider` to adjust a section and its portalled layers.
+
 ## Optics
 
 Use `<F1Provider glass="liquid">` for the default treatment. Select `frosted` for a steady blurred surface or `solid` for an opaque surface. Set `theme` and `locale` separately. The theme editor generates a scoped React example.

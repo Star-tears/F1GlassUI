@@ -1,8 +1,8 @@
 .f1-thinking {
   display: inline-flex;
-  gap: 12px;
+  gap: 8px;
   align-items: center;
-  font-size: 14px;
+  font-size: var(--f1-text-md);
   color: var(--f1-muted);
 }
 .f1-thinking > span {
@@ -41,7 +41,7 @@
   display: grid;
   width: 100%;
   min-width: 0;
-  gap: 8px;
+  gap: 6px;
 }
 .f1-skills .f1-listbox:not(:has([role='option'])) {
   display: none;
@@ -69,15 +69,15 @@
   list-style: none;
   min-width: 0;
   width: 100%;
-  font-size: 14px;
+  font-size: var(--f1-text-md);
   color: var(--f1-ink);
 }
 .f1-server-list > li,
 .f1-queue > li {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
-  padding: 12px 14px;
+  padding: 8px 10px;
   background: var(--f1-plate);
   min-width: 0;
   flex-wrap: wrap;
@@ -85,8 +85,8 @@
 }
 .f1-server-list svg,
 .f1-queue svg {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
   color: inherit;
 }
 .f1-server-list li > div,
@@ -103,14 +103,14 @@
 .f1-queue small {
   display: block;
   color: var(--f1-muted);
-  font-size: 12px;
+  font-size: var(--f1-text-sm);
 }
 .f1-handoff {
   width: 100%;
   min-width: 0;
-  padding: 16px;
+  padding: var(--f1-stack-gap);
   line-height: 1.6;
-  font-size: 14px;
+  font-size: var(--f1-text-md);
   background: var(--f1-plate);
   color: var(--f1-muted);
 }
@@ -123,14 +123,14 @@
   flex-wrap: wrap;
 }
 .f1-handoff-route + div {
-  margin-top: 12px;
+  margin-top: 8px;
 }
 .f1-handoff-route > .f1-agent-status {
   margin-left: auto;
 }
 .f1-tree {
   width: 100%;
-  padding: 8px;
+  padding: 6px;
   min-width: 0;
   background: var(--f1-recess);
 }
@@ -139,8 +139,8 @@
 }
 .f1-tree ul ul {
   border-left: 1px solid var(--f1-line);
-  padding-left: 10px;
-  margin-left: 16px;
+  padding-left: 8px;
+  margin-left: 13px;
   width: auto;
 }
 .f1-tree li {
@@ -149,12 +149,12 @@
 }
 .f1-file {
   width: 100%;
-  min-height: 34px;
+  min-height: var(--f1-control-sm);
   justify-content: flex-start;
-  padding: 6px 10px;
+  padding: 4px 8px;
   overflow-wrap: anywhere;
   text-align: left;
-  font-size: 13px;
+  font-size: var(--f1-text-md);
   font-weight: 500;
   line-height: 1.35;
 }

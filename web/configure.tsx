@@ -83,7 +83,7 @@ function definitions(t: ReturnType<typeof useText>): Partial<Record<ComponentNam
       component: CircularProgress,
       fields: {
         ...progress,
-        diameter: { start: 76, min: 42, max: 122 },
+        diameter: { start: 60, min: 42, max: 122 },
         thickness: { start: 6, min: 2, max: 16 },
       },
       props: { label: t('进度', 'Progress') },

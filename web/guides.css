@@ -3,24 +3,24 @@
   display: grid;
   align-items: center;
   justify-items: center;
-  padding: 36px 24px;
+  padding: 28px 20px;
   background:
     linear-gradient(140deg, #070c2136, #18243818),
     url(/images/caustic.webp) center / cover;
-  min-height: 230px;
+  min-height: 196px;
 }
 .quick-preview {
-  border-radius: 13px;
+  border-radius: var(--site-radius);
   box-shadow: inset 0 0 0 1px var(--line);
 }
 .quick-preview > .f1-scope {
-  width: min(100%, 420px);
+  width: min(100%, 360px);
 }
 .quick-preference {
   background-image: linear-gradient(140deg, #070c2159, #18243847), url(/images/caustic.webp);
 }
 .type-details > .quick-preview {
-  margin-top: 16px;
+  margin-top: 10px;
 }
 .design-glass > .f1-scope {
   width: auto;
@@ -29,18 +29,18 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 20px;
+  gap: 10px;
+  margin-bottom: 18px;
 }
 .guide-grid,
 .skill-choices {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: var(--tile-gap);
 }
 .guide-grid > a,
 .skill-choices > section {
-  padding: 20px;
+  padding: 18px;
   background: var(--plate);
   border: 1px solid var(--line);
 }
@@ -61,8 +61,8 @@
 }
 .guide-grid a > svg,
 .skill-choices svg {
-  height: 18px;
-  width: 18px;
+  height: 16px;
+  width: 16px;
   color: var(--soft);
 }
 .guide-grid a > svg:first-child,
@@ -74,13 +74,24 @@
   font-size: 13px;
   color: var(--soft);
 }
+.size-preview,
 .design-sample {
-  padding: 24px 20px;
+  padding: 20px;
   display: grid;
-  gap: 18px;
+  gap: 16px;
   background: var(--plate);
   border: 1px solid var(--line);
-  margin-bottom: 20px;
+  margin-bottom: 18px;
+}
+.size-preview {
+  grid-template-columns: 188px minmax(0, 1fr) auto;
+  grid-auto-rows: var(--f1-control-lg);
+  align-items: center;
+  gap: 12px;
+  border-radius: var(--site-radius);
+}
+.size-preview .f1-button {
+  min-width: 104px;
 }
 .design-sample > div {
   display: flex;
@@ -119,23 +130,20 @@
   font-size: 13px;
 }
 .skill-choices h3 {
-  margin-block: 14px 5px;
-  font-size: 18px;
+  margin-block: 12px 6px;
+  font-size: 16px;
 }
 .skill-choices p {
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 13px;
+  line-height: 1.6;
   color: var(--soft);
-}
-.skill-choices + .doc-heading {
-  margin-top: 40px;
 }
 .snippet pre[aria-label='SKILL.md'],
 .snippet pre:has(> code:only-child) {
   tab-size: 2;
 }
 .workflow {
-  padding: 20px;
+  padding: 18px;
   border: 1px solid var(--line);
   background-color: var(--plate);
   display: grid;
@@ -159,34 +167,34 @@
   line-height: 1.4;
 }
 .workflow .f1-code-head {
-  font-size: 13px;
+  font-size: 12px;
 }
 .theme-lab {
   border: 1px solid var(--line);
   background-color: var(--plate);
 }
 .theme-demo {
-  min-height: 330px;
-  padding-block: 42px;
+  min-height: 280px;
+  padding-block: 32px;
   background-position: center 65%;
 }
 .theme-demo .f1-panel {
-  width: min(100%, 400px);
+  width: min(100%, 340px);
 }
 .theme-demo .f1-panel-footer {
   display: flex;
   justify-content: flex-end;
 }
 .theme-demo .f1-preference + .f1-preference {
-  margin-top: 6px;
+  margin-top: 4px;
 }
 .theme-demo .f1-pref-label label {
   cursor: pointer;
 }
 .theme-controls {
   display: grid;
-  gap: 20px;
-  padding: 22px 24px 18px;
+  gap: 16px;
+  padding: 18px 20px 16px;
   line-height: 1.5;
 }
 .theme-ctrl-heading {
@@ -195,8 +203,8 @@
 .reset-theme {
   gap: 6px;
   color: var(--f1-muted);
-  font-size: 13px;
-  min-height: 34px;
+  font-size: 12px;
+  min-height: var(--f1-control-sm);
 }
 .reset-theme svg {
   height: 15px;
@@ -206,17 +214,17 @@
   color: var(--f1-ink);
 }
 .color-row {
-  gap: 12px;
+  gap: 10px;
   font-weight: 550;
-  font-size: 14px;
+  font-size: 13px;
 }
 .swatches {
   gap: 6px;
   flex-wrap: nowrap;
 }
 .swatches > button {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   position: relative;
   display: grid;
   place-items: center;
@@ -231,19 +239,19 @@
 }
 .palette-input {
   margin-left: auto;
-  gap: 8px;
+  gap: 6px;
   cursor: pointer;
-  font: 500 13px var(--f1-mono);
+  font: 500 12px var(--f1-mono);
   border: 1px solid var(--line);
-  padding: 5px 10px 5px 5px;
+  padding: 3px 8px 3px 4px;
   background: var(--f1-recess);
 }
 .palette-input input {
   appearance: none;
   border: none;
   background: none;
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   cursor: pointer;
   padding: 0;
 }
@@ -255,7 +263,7 @@
 }
 .theme-sliders {
   display: grid;
-  gap: 25px;
+  gap: 18px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .theme-sliders .f1-slider {
@@ -278,39 +286,53 @@
   overflow-wrap: anywhere;
 }
 @media (max-width: 720px) {
+  .size-preview {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 10px;
+    gap: 6px;
+  }
+  .size-preview .f1-segment {
+    grid-column: 1 / -1;
+  }
+  .size-preview .f1-button {
+    min-width: 76px;
+    padding-inline: 12px;
+  }
+  .size-preview .f1-input {
+    text-overflow: ellipsis;
+  }
   .guide-grid,
   .skill-choices {
     grid-template-columns: 1fr;
   }
   .guide-grid > a,
   .skill-choices > section {
-    padding: 16px;
+    padding: 12px;
   }
   .theme-sliders {
     grid-template-columns: 1fr;
-    gap: 13px;
+    gap: 6px;
   }
   .theme-controls {
-    padding: 18px;
-    gap: 16px;
+    padding: 12px;
+    gap: 10px;
   }
   .quick-preview,
   .theme-demo {
-    padding: 26px 14px;
+    padding: 20px 12px;
   }
   .theme-demo .f1-panel {
-    padding: 19px 14px;
+    padding: 14px 12px;
   }
   .theme-demo .f1-preference {
     padding-right: 15px;
-    gap: 9px;
-    --h: 49px;
+    gap: 6px;
   }
   .theme-demo .f1-pref-icon {
     min-width: 31px;
   }
   .theme-demo .f1-title {
-    font-size: 18px;
+    font-size: 16px;
   }
   .color-row {
     gap: 12px;
@@ -319,16 +341,16 @@
     margin-left: 0;
   }
   .workflow {
-    padding: 14px;
+    padding: 12px;
   }
   .workflow .f1-approval {
-    padding: 16px;
+    padding: 12px;
   }
   .workflow .f1-artifact {
     padding-inline: 10px;
   }
   .workflow .f1-tab-list {
-    gap: 12px;
+    gap: 6px;
   }
   .workflow .f1-table td,
   .workflow .f1-table th {
@@ -341,7 +363,7 @@
     padding-inline: 14px;
   }
   .design-sample {
-    padding: 16px;
+    padding: 12px;
   }
   .design-sample .f1-segment-item {
     font-size: 13px;
@@ -357,7 +379,7 @@
     padding-inline: 17px;
   }
   .workflow .f1-tab-list {
-    gap: 10px;
+    gap: 6px;
   }
 }
 .doc-page > .material-help {
@@ -368,7 +390,7 @@
 @media (max-width: 650px) {
   .theme-controls .theme-ctrl-heading {
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 10px;
   }
   .theme-controls .theme-ctrl-heading .f1-segment:nth-child(2) {
     order: 2;
@@ -376,15 +398,15 @@
 }
 .glass-lab {
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--site-radius);
   overflow: hidden;
-  margin: 18px 0 24px;
+  margin: 14px 0 16px;
   background: var(--plate);
 }
 .lens-stage {
   position: relative;
   isolation: isolate;
-  height: clamp(200px, 18vw, 280px);
+  height: clamp(160px, 15vw, 224px);
   container-type: inline-size;
   overflow: hidden;
   background:
@@ -479,11 +501,11 @@
 }
 .lens-settings {
   display: flex;
-  gap: 12px;
+  gap: 8px;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  padding: 16px 18px;
+  padding: 10px 12px;
 }
 .lens-settings > span {
   font-size: 13px;
@@ -499,10 +521,10 @@
   }
 }
 .session-preview {
-  padding: 24px 12px;
+  padding: 16px 10px;
   background: var(--plate);
   border: 1px solid var(--line);
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 .session-preview .session {
   margin-inline: auto;

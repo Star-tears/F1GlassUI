@@ -1,6 +1,6 @@
 :root {
-  --frame: min(89.5vw, 1256px);
-  --header: 68px;
+  --frame: min(92vw, 1440px);
+  --header: 52px;
   --brand: #f02c2b;
   --display: var(--f1-font);
   --page: #0b0c0f;
@@ -17,7 +17,11 @@
   text-rendering: optimizeLegibility;
   color: var(--f1-ink);
   background: var(--page);
-  scroll-padding-top: calc(var(--header) + 26px);
+  scroll-padding-top: calc(var(--header) + 14px);
+  --site-radius: 10px;
+  --tile-gap: clamp(16px, 1.25vw, 20px);
+  --page-top: clamp(30px, 2.5vw, 40px);
+  --page-title: clamp(26px, 2.15vw, 32px);
 }
 :root[data-f1-theme='light'] {
   --page: #fdfdfe;
@@ -45,6 +49,7 @@
 body {
   margin: 0;
   min-width: 300px;
+  font-size: var(--f1-text-md);
 }
 h1,
 h2,
@@ -163,13 +168,13 @@ svg {
 }
 .header-row {
   height: 100%;
-  gap: clamp(30px, 4.2vw, 82px);
+  gap: clamp(28px, 3.6vw, 56px);
 }
 .brand {
   width: max-content;
-  gap: 9px;
+  gap: 6px;
   color: var(--f1-ink);
-  font: 720 21px/1 var(--display);
+  font: 700 18px/1 var(--display);
   white-space: nowrap;
   letter-spacing: -0.045em;
 }
@@ -178,13 +183,13 @@ svg {
 }
 .brand img {
   display: block;
-  width: 32px;
+  width: 26px;
   height: auto;
 }
 .desktop-navigation {
   height: 100%;
-  gap: clamp(20px, 2.15vw, 36px);
-  font-size: 14px;
+  gap: clamp(20px, 2vw, 32px);
+  font-size: 13px;
   white-space: nowrap;
 }
 .desktop-navigation a {
@@ -192,7 +197,7 @@ svg {
   align-items: center;
   height: 100%;
   position: relative;
-  font-weight: 550;
+  font-weight: 520;
   color: var(--f1-muted);
   transition: color 0.2s;
 }
@@ -202,7 +207,7 @@ svg {
 .desktop-navigation a::after {
   content: '';
   position: absolute;
-  height: 3px;
+  height: 2px;
   bottom: 0;
   left: 0;
   right: 0;
@@ -218,55 +223,55 @@ svg {
 }
 .header-tools {
   margin-left: auto;
-  gap: 14px;
+  gap: 12px;
 }
 .search-trigger {
-  --h: 35px;
+  --h: 29px;
   --fill: var(--f1-plate);
   --frame: inset 0 0 0 1px var(--line);
   position: relative;
   isolation: isolate;
-  gap: 9px;
-  min-width: clamp(164px, 14vw, 218px);
+  gap: 7px;
+  min-width: clamp(166px, 14vw, 200px);
   height: var(--h);
-  font-size: 13px;
+  font-size: 12px;
   color: var(--soft);
-  padding: 0 15px 0 17px;
-  margin-right: 6px;
+  padding: 0 12px 0 14px;
+  margin-right: 3px;
 }
 .search-trigger:hover {
   --frame: inset 0 0 0 1px var(--f1-dim);
 }
 .search-trigger > svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
 }
 .search-trigger kbd {
   margin-left: auto;
   justify-content: center;
-  gap: 3px;
-  padding: 1px 5px;
-  height: 20px;
+  gap: 2px;
+  padding: 0 4px;
+  height: 18px;
   font: 500 11px/1 var(--f1-font);
   color: var(--f1-muted);
   white-space: nowrap;
 }
 .top-action {
-  height: 38px;
-  min-width: 30px;
+  height: 32px;
+  min-width: 28px;
   justify-content: center;
   color: var(--f1-muted);
-  gap: 6px;
+  gap: 4px;
   transition: color 0.18s;
 }
 .top-action svg {
-  width: 19px;
-  height: 19px;
+  width: 17px;
+  height: 17px;
   stroke-width: 1.8;
 }
 .top-action.github svg {
-  width: 21px;
-  height: 21px;
+  width: 18px;
+  height: 18px;
 }
 .top-action:hover {
   color: var(--f1-ink);
@@ -277,7 +282,7 @@ svg {
   white-space: nowrap;
 }
 .header-separator {
-  height: 17px;
+  height: 15px;
   width: 1px;
   background: var(--line);
 }
@@ -291,7 +296,7 @@ svg {
 .mobile-nav a,
 .mobile-guide-links a {
   gap: 10px;
-  min-height: 50px;
+  min-height: 42px;
   border-bottom: 1px solid var(--line);
   font-weight: 600;
 }
@@ -299,7 +304,7 @@ svg {
   color: var(--f1-accent-ink);
 }
 .mobile-guide-links {
-  margin-top: 26px;
+  margin-top: 16px;
 }
 .mobile-guide-links a {
   justify-content: space-between;
@@ -313,11 +318,11 @@ svg {
 .section-heading {
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 .section-title {
-  gap: 20px;
-  font-size: clamp(24px, 2vw, 32px);
+  gap: 14px;
+  font-size: 20px;
   line-height: 1.3;
   font-weight: 740;
   letter-spacing: -0.03em;
@@ -336,17 +341,17 @@ svg {
   margin-left: 3px;
 }
 .text-link {
-  gap: 8px;
+  gap: 6px;
   width: max-content;
   max-width: 100%;
   color: var(--f1-muted);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 550;
   transition: color 0.18s;
 }
 .text-link svg {
-  height: 17px;
-  width: 17px;
+  height: 15px;
+  width: 15px;
 }
 .text-link:hover {
   color: var(--f1-ink);
@@ -365,14 +370,14 @@ svg {
 .foot-content {
   display: grid;
   grid-template-columns: 2fr repeat(3, 1fr);
-  gap: 30px;
-  padding-block: 56px;
+  gap: 24px;
+  padding-block: 42px;
 }
 .foot-content > div {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  font-size: 14px;
+  gap: 12px;
+  font-size: 13px;
   align-items: flex-start;
 }
 .foot-content strong {
@@ -386,7 +391,7 @@ svg {
 }
 .foot-end {
   border-top: 1px solid var(--line);
-  padding-block: 22px;
+  padding-block: 18px;
   justify-content: space-between;
   font-size: 12px;
 }
@@ -399,14 +404,14 @@ svg {
   gap: 20px;
 }
 .missing h1 {
-  font: italic 700 120px/1 var(--f1-timing);
+  font: italic 700 80px/1 var(--f1-timing);
 }
 :lang(en) .zh-only {
   display: none;
 }
 @media (min-width: 1800px) {
   :root {
-    --frame: min(84vw, 1380px);
+    --frame: min(88vw, 1560px);
   }
 }
 @media (max-width: 1150px) {
@@ -414,16 +419,16 @@ svg {
     --frame: 92vw;
   }
   .desktop-navigation {
-    gap: 22px;
+    gap: 18px;
   }
   .header-row {
-    gap: 30px;
+    gap: 26px;
   }
   .header-tools {
-    gap: 9px;
+    gap: 8px;
   }
   .search-trigger {
-    min-width: 150px;
+    min-width: 151px;
   }
 }
 @media (max-width: 1000px) {
@@ -443,13 +448,13 @@ svg {
     color: var(--f1-muted);
   }
   .brand {
-    font-size: 20px;
+    font-size: 17px;
   }
   .brand img {
-    width: 32px;
+    width: 24px;
   }
   .desktop-navigation {
-    gap: 18px;
+    gap: 16px;
   }
   .header-row {
     gap: 24px;
@@ -457,8 +462,10 @@ svg {
 }
 @media (max-width: 860px) {
   :root {
-    --header: 62px;
-    --frame: 91vw;
+    --header: 50px;
+    --frame: 94vw;
+    --tile-gap: 14px;
+    --page-top: 24px;
   }
   .desktop-navigation,
   .header-separator,
@@ -486,8 +493,8 @@ svg {
 }
 @media (max-width: 620px) {
   :root {
-    --header: 58px;
-    --frame: calc(100vw - 36px);
+    --header: 48px;
+    --frame: calc(100vw - 28px);
   }
   .header-tools {
     gap: 6px;
@@ -496,11 +503,11 @@ svg {
     gap: 4px;
   }
   .brand {
-    font-size: 18px;
+    font-size: 17px;
     gap: 5px;
   }
   .brand img {
-    width: 28px;
+    width: 24px;
   }
   .language {
     gap: 4px;
@@ -510,11 +517,11 @@ svg {
     display: none;
   }
   .section-heading {
-    margin-bottom: 18px;
+    margin-bottom: 12px;
   }
   .section-title {
-    gap: 16px;
-    font-size: 22px;
+    gap: 12px;
+    font-size: 18px;
   }
   .text-link {
     font-size: 12px;
@@ -522,8 +529,8 @@ svg {
   }
   .foot-content {
     grid-template-columns: repeat(3, 1fr);
-    gap: 26px 15px;
-    padding-block: 34px;
+    gap: 18px 12px;
+    padding-block: 24px;
   }
   .foot-content > div {
     font-size: 12px;
@@ -532,7 +539,7 @@ svg {
     grid-column: 1/-1;
   }
   .foot-content .brand {
-    font-size: 19px;
+    font-size: 16px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

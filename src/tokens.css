@@ -8,6 +8,14 @@
   --f1-font: 'Geist Variable', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
   --f1-timing: 'Chakra Petch', 'Arial Narrow', system-ui, sans-serif;
   --f1-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --f1-text-sm: 12px;
+  --f1-text-md: 13px;
+  --f1-text-lg: 14px;
+  --f1-control-sm: 26px;
+  --f1-control-md: 32px;
+  --f1-control-lg: 40px;
+  --f1-stack-gap: 12px;
+  --f1-panel-padding: 16px;
   --f1-blur: 24px;
   --f1-filter: blur(var(--f1-blur)) saturate(118%);
   --f1-ease: cubic-bezier(0.19, 0.78, 0.25, 1);
@@ -20,6 +28,15 @@
   --f1-layer: 1000;
   --f1-edge: inset 0 0 0 1px var(--f1-line);
   --f1-scroll-thumb: color-mix(in srgb, var(--f1-ink) 32%, transparent);
+}
+/* Keep the same size hierarchy with more room for touch input. */
+@media (pointer: coarse) {
+  :root,
+  [data-f1-theme] {
+    --f1-control-sm: 34px;
+    --f1-control-md: 40px;
+    --f1-control-lg: 46px;
+  }
 }
 /* Sample a damped spring (damping ratio 0.73) with one gentle rebound. */
 @supports (animation-timing-function: linear(0, 1)) {

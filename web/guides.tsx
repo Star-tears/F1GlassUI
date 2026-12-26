@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -12,7 +12,17 @@ import {
   Pointer,
   Workflow as WorkflowIcon,
 } from 'f1glass-ui/icons'
-import { Button, Dialog, DialogClose, F1Provider, Kbd, SegmentedControl, Switch } from 'f1glass-ui'
+import {
+  Button,
+  Dialog,
+  DialogClose,
+  F1Provider,
+  Kbd,
+  SearchInput,
+  SegmentedControl,
+  Switch,
+  type Size,
+} from 'f1glass-ui'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from 'f1glass-ui/headless'
 import { Code, DocsFrame, DocTitle, DownloadButton, Heading } from './docs-ui'
 import { agents, basics, github, guides, install, installArchive, archive, version } from './catalog'
@@ -411,6 +421,38 @@ export function SettingsButton() {
   )
 }
 
+function SizePreview() {
+  const t = useText(),
+    url = usePath()
+  const [size, setSize] = useState<Size>('md')
+  return (
+    <form
+      role="search"
+      aria-label={t('查找基础组件', 'Find core components')}
+      className="size-preview"
+      action={url('/components/')}
+    >
+      <SegmentedControl
+        label={t('控件尺寸', 'Control size')}
+        options={['sm', 'md', 'lg'].map((value) => ({ value, label: value }))}
+        size={size}
+        value={size}
+        onValueChange={(value) => setSize(value as Size)}
+      />
+      <SearchInput
+        aria-label={t('组件名称', 'Component name')}
+        name="q"
+        size={size}
+        placeholder={t('搜索基础组件…', 'Find a component…')}
+      />
+      <Button type="submit" size={size}>
+        {t('搜索', 'Search')}
+        <ArrowRight />
+      </Button>
+    </form>
+  )
+}
+
 function Design() {
   const t = useText(),
     url = usePath()
@@ -421,12 +463,21 @@ function Design() {
         'F1GlassUI uses angled edges to frame controls and contrast to mark the selected option. Switch materials below to see how they affect background detail and text clarity.',
       )}
       toc={[
+        ['density', t('控件尺寸', 'Control size')],
         ['geometry', t('几何', 'Geometry')],
         ['selection', t('选择状态', 'Selection')],
         ['glass', t('玻璃材质', 'Glass surfaces')],
         ['tokens', t('变量速查', 'Token reference')],
       ]}
     >
+      <Heading id="density">{t('控件尺寸', 'Control size')}</Heading>
+      <p>
+        {t(
+          '按钮、输入框和分段选择器默认使用 md。切换下方工具栏的尺寸，比较 sm、md、lg 三档。桌面端高度依次为 26、32、40px，触屏设备上为 34、40、46px。',
+          'Buttons, inputs and segmented controls default to md. Try sm, md and lg in the toolbar. Their heights are 26, 32 and 40px on desktop, and 34, 40 and 46px on touch screens.',
+        )}
+      </p>
+      <SizePreview />
       <Heading id="geometry">{t('底板倾斜，内容保持正向', 'Angled plates, upright content')}</Heading>
       <p>
         {t(
@@ -477,7 +528,7 @@ import 'f1glass-ui/styles.css'
 
 function Surface() {
   const ref = useLiquidGlass<HTMLDivElement>()
-  return <div ref={ref} className="f1-glass f1-cut" style={{ padding: 24 }}>
+  return <div ref={ref} className="f1-glass f1-cut" style={{ padding: 'var(--f1-panel-padding)' }}>
     ${t('玻璃面板', 'Glass surface')}
   </div>
 }
@@ -524,6 +575,26 @@ export default function Preview() {
               ['--f1-accent', '#ed2423', t('主要操作与选中线', 'Actions and selection')],
               ['--f1-lean', '-15deg', t('底板倾角', 'Plate angle')],
               ['--f1-cut', '12px', t('面板切角', 'Corner cut')],
+              [
+                '--f1-control-sm',
+                '26px / 34px',
+                t('小号高度，桌面 / 触屏', 'Small height, desktop / touch'),
+              ],
+              [
+                '--f1-control-md',
+                '32px / 40px',
+                t('默认高度，桌面 / 触屏', 'Default height, desktop / touch'),
+              ],
+              [
+                '--f1-control-lg',
+                '40px / 46px',
+                t('大号高度，桌面 / 触屏', 'Large height, desktop / touch'),
+              ],
+              ['--f1-text-sm', '12px', t('辅助文字、小号控件', 'Hints and small controls')],
+              ['--f1-text-md', '13px', t('默认控件文字', 'Default control text')],
+              ['--f1-text-lg', '14px', t('大号控件文字', 'Large control text')],
+              ['--f1-stack-gap', '12px', t('表单项与内容块间距', 'Form and section spacing')],
+              ['--f1-panel-padding', '16px', t('面板与卡片内边距', 'Panel and card padding')],
               ['--f1-blur', '24px', t('背景模糊', 'Backdrop blur')],
               ['--f1-quick', '180ms', t('短反馈', 'Short feedback')],
               ['--f1-enter', '320ms', t('展开过渡', 'Reveal duration')],

@@ -24,9 +24,6 @@
 :is(.f1-button, .f1-input-frame)::after {
   inset-inline: var(--f1-inset);
 }
-:is(.f1-button, .f1-tab, .f1-segment-item)::after {
-  background-size: 100% 3px;
-}
 .f1-group[data-orientation='vertical'] > .f1-button::after {
   transform: none;
 }

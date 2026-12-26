@@ -1,7 +1,7 @@
 /* Compute the inset on the element that owns the height and the theme's angle. */
 :where(.f1-skew, .f1-button, .f1-tab-list, .f1-segment, .f1-preference, .f1-group, .f1-scene-index) {
   --f1-slope: 0.267949;
-  --f1-inset: calc(var(--h, 42px) * var(--f1-slope) / 2);
+  --f1-inset: calc(var(--h, var(--f1-control-md)) * var(--f1-slope) / 2);
 }
 @supports (width: calc(1px * abs(tan(-15deg)))) {
   :where(.f1-skew, .f1-button, .f1-tab-list, .f1-segment, .f1-preference, .f1-group, .f1-scene-index) {
@@ -36,17 +36,17 @@
   );
 }
 .f1-group {
-  --h: 42px;
+  --h: var(--f1-control-md);
   --shift: var(--f1-group-cut, calc(2 * var(--f1-inset)));
 }
 .f1-group:has(> [data-size='sm']):not(:has(> :is([data-size='md'], [data-size='lg']))) {
-  --h: 33px;
+  --h: var(--f1-control-sm);
 }
 .f1-group:has(> [data-size='lg']) {
-  --h: 50px;
+  --h: var(--f1-control-lg);
 }
 .f1-scene-index {
-  --h: 54px;
+  --h: var(--f1-control-lg);
   --shift: calc(2 * var(--f1-inset));
 }
 .f1-tooltip {

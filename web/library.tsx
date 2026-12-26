@@ -137,6 +137,25 @@ export function Library({ agent }: { agent: boolean }) {
           value={query}
           onValueChange={(q) => update(group, q, mode)}
         />
+        <div className="filter-row" role="group" aria-label={t('组件分类', 'Categories')}>
+          <button
+            type="button"
+            aria-pressed={group === 'all'}
+            onClick={() => update('all', query, mode)}
+          >
+            {t('全部', 'All')}
+          </button>
+          {sections.map((g) => (
+            <button
+              type="button"
+              key={g}
+              aria-pressed={group === g}
+              onClick={() => update(g, query, mode)}
+            >
+              {t(groups[g][0], groups[g][1])}
+            </button>
+          ))}
+        </div>
         <div className="view-switch">
           <span role="status">
             {matches.length} {t('个结果', matches.length === 1 ? 'result' : 'results')}
@@ -161,25 +180,10 @@ export function Library({ agent }: { agent: boolean }) {
           </IconButton>
         </div>
       </div>
-      <div className="filter-row" role="group" aria-label={t('组件分类', 'Categories')}>
-        <button type="button" aria-pressed={group === 'all'} onClick={() => update('all', query, mode)}>
-          {t('全部', 'All')}
-        </button>
-        {sections.map((g) => (
-          <button
-            type="button"
-            key={g}
-            aria-pressed={group === g}
-            onClick={() => update(g, query, mode)}
-          >
-            {t(groups[g][0], groups[g][1])}
-          </button>
-        ))}
-      </div>
       {matches.length ? (
         <div className={'catalog-' + mode}>
           {matches.map((item, index) => (
-            <Tile priority={index < 6} mode={mode} item={item} key={item.key} />
+            <Tile priority={index < 10} mode={mode} item={item} key={item.key} />
           ))}
         </div>
       ) : (

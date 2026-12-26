@@ -6,7 +6,7 @@
   width: 100%;
   min-width: 0;
   color: var(--f1-ink);
-  font-size: 14px;
+  font-size: var(--f1-text-md);
 }
 .f1-form-content,
 .f1-date-range {
@@ -19,44 +19,43 @@
   display: grid;
   align-items: start;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: var(--f1-stack-gap);
 }
 .f1-form-content > .f1-button:not(.f1-block) {
   justify-self: start;
 }
 .f1-form-error {
-  margin-top: 10px;
+  margin-top: 6px;
   color: var(--f1-negative);
 }
 .f1-date-range legend {
-  padding: 0 0 8px;
+  padding: 0 0 5px;
   font-weight: 650;
 }
 .f1-date-range > div {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(168px, 100%), 1fr));
-  gap: 12px;
+  gap: 8px;
 }
 .f1-date-range .f1-field-label {
   color: var(--f1-muted);
-  font-size: 13px;
+  font-size: var(--f1-text-sm);
 }
 .f1-listbox {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 4px;
+  gap: 3px;
   overflow-y: auto;
   overscroll-behavior: contain;
   max-height: 280px;
 }
 .f1-listbox .f1-item {
-  --h: 42px;
   --f1-contour: var(--f1-line);
   background: var(--f1-recess);
-  gap: 11px;
+  gap: 8px;
 }
 .f1-listbox .f1-item:has(small) {
-  --h: 56px;
+  --h: calc(var(--f1-control-md) + 14px);
 }
 .f1-listbox .f1-item:hover {
   background: var(--f1-plate);
@@ -64,8 +63,8 @@
 .f1-listbox .f1-item small {
   display: block;
   color: var(--f1-muted);
-  margin-top: 4px;
-  font-size: 12px;
+  margin-top: 2px;
+  font-size: var(--f1-text-sm);
 }
 .f1-listbox .f1-item-end {
   color: var(--f1-accent-ink);
@@ -83,9 +82,9 @@
   align-items: center;
 }
 .f1-navbar-inner {
-  gap: 16px;
-  padding: 0 17px;
-  min-height: 54px;
+  gap: var(--f1-stack-gap);
+  padding: 0 12px;
+  min-height: calc(var(--f1-control-md) + 12px);
   flex-wrap: wrap;
 }
 .f1-navbar-inner > .f1-button {
@@ -97,14 +96,14 @@
   gap: 8px;
 }
 .f1-nav-links {
-  gap: 13px;
+  gap: 9px;
   flex-wrap: wrap;
 }
 .f1-nav-links a {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 42px;
+  min-height: var(--f1-control-md);
   padding-inline: 4px;
   color: var(--f1-muted);
   font-weight: 550;
@@ -118,8 +117,8 @@
 }
 @container (max-width:400px) {
   .f1-navbar-inner {
-    gap: 10px;
-    padding: 10px 12px;
+    gap: 8px;
+    padding: 6px 10px;
   }
   .f1-navbar-inner > .f1-button {
     display: flex;
@@ -144,10 +143,10 @@
   isolation: isolate;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding-inline: 14px;
-  min-height: 32px;
-  font: 550 13px/1.4 var(--f1-font);
+  gap: 4px;
+  padding-inline: 11px;
+  min-height: var(--f1-control-sm);
+  font: 550 var(--f1-text-sm)/1.4 var(--f1-font);
   color: var(--tone);
   vertical-align: middle;
   max-width: 100%;
@@ -168,9 +167,9 @@
 }
 .f1-chip > .f1-button,
 .f1-chip > button {
-  width: 26px;
-  height: 26px;
-  margin-inline: -3px -7px;
+  width: 24px;
+  height: 24px;
+  margin-inline: -3px -5px;
   flex: none;
   color: inherit;
 }
@@ -202,7 +201,7 @@
 .f1-image > span {
   display: grid;
   place-items: center;
-  padding: 14px;
+  padding: 10px;
 }
 .f1-circle {
   position: relative;

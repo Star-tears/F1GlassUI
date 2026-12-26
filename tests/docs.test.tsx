@@ -15,6 +15,28 @@ import { demoFor } from '../web/demos'
 import { renderToString } from 'react-dom/server'
 
 describe('documentation as a consumer', () => {
+  it.each(['zh', 'en'] as const)('keeps the %s search toolbar aligned across sizes', async (locale) => {
+    const user = userEvent.setup()
+    render(
+      <Shell path="/docs/design/" locale={locale}>
+        <Guide />
+      </Shell>,
+    )
+    const form = screen.getByRole('search')
+    const toolbar = within(form)
+    const input = toolbar.getByRole('searchbox')
+    await user.type(input, 'Button')
+    for (const size of ['md', 'sm', 'lg']) {
+      const option = toolbar.getByRole('radio', { name: size })
+      if (size !== 'md') await user.click(option)
+      expect(option).toBeChecked()
+      expect(toolbar.getByRole('radiogroup')).toHaveAttribute('data-size', size)
+      expect(input.closest('[data-slot="input-frame"]')).toHaveAttribute('data-size', size)
+      expect(toolbar.getByRole('button')).toHaveAttribute('data-size', size)
+    }
+    expect(new FormData(form as HTMLFormElement).get('q')).toBe('Button')
+    expect(form).toHaveAttribute('action', href('/components/', locale))
+  })
   it('keeps the chosen volume when the popover is reopened', async () => {
     const user = userEvent.setup()
     const Demo = demoFor('Popover')

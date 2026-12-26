@@ -33,7 +33,7 @@
     transition-duration: 100ms;
   }
   [data-f1-leaving] .filter-row button[aria-pressed='true']::before {
-    background-size: 0% 3px;
+    background-size: 0% 2px;
     transition-duration: 100ms;
   }
   [data-f1-leaving] .preview-modes button[aria-pressed='true'] {
@@ -69,7 +69,7 @@
       background-size: 0% 2px;
     }
     .filter-row button[aria-pressed='true']::before {
-      background-size: 0% 3px;
+      background-size: 0% 2px;
     }
   }
 }

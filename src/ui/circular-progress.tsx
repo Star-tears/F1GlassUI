@@ -13,7 +13,7 @@ export function CircularProgress({
   showValue = false,
   tone = 'accent',
   className,
-  diameter = 76,
+  diameter = 60,
   thickness = 6,
   style,
   ...props

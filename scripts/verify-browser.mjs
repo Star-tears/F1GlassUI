@@ -64,6 +64,37 @@ export async function checkPages(
             layout.push('page identity')
           const lead = document.querySelector('#product > span:first-child')
           if (lead && getComputedStyle(lead).fontStyle !== 'italic') layout.push('headline italic')
+          if (lead) {
+            const header = document.querySelector('.site-header')
+            const hero = document.querySelector('.landing-hero')
+            const showcase = document.querySelector('.showcase')
+            if (
+              header.offsetHeight + hero.offsetHeight < innerHeight - 1 ||
+              showcase.getBoundingClientRect().top + scrollY < innerHeight - 1
+            )
+              layout.push('home showcase visible above the fold')
+          }
+          const sizing = document.querySelector('.size-preview')
+          if (sizing) {
+            const height = parseFloat(getComputedStyle(sizing).getPropertyValue('--f1-control-md'))
+            for (const control of sizing.querySelectorAll('.f1-button, .f1-input-frame, .f1-segment')) {
+              if (control.offsetHeight !== height)
+                layout.push('inconsistent height: ' + control.className)
+            }
+          }
+          // Dialogs open outside the stage. Only check the resting thumbnail.
+          for (const demo of document.querySelectorAll('.catalog-render > *')) {
+            const rect = demo.getBoundingClientRect()
+            if (!rect.width || !rect.height) continue
+            const frame = demo.closest('.catalog-stage').getBoundingClientRect()
+            if (
+              rect.top < frame.top - 1 ||
+              rect.left < frame.left - 1 ||
+              rect.right > frame.right + 1 ||
+              rect.bottom > frame.bottom + 1
+            )
+              layout.push('clipped preview: ' + demo.parentElement.dataset.component)
+          }
           for (const el of document.querySelectorAll(
             '.f1-cut:not(.f1-menu), .f1-group, .f1-scene-index, .f1-scene, .f1-avatar, .f1-item',
           )) {
