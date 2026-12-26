@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "forceConsistentCasingInFileNames": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "paths": {
+      "f1glass-ui": ["./src/index.ts"],
+      "f1glass-ui/agent": ["./src/agent.ts"],
+      "f1glass-ui/*": ["./src/*", "./src/ui/*"]
+    }
+  },
+  "include": ["src", "web", "scripts", "tests", "*.config.ts"]
+}

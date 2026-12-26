@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN" data-f1-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>F1GlassUI</title>
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <script>
+      try {
+        const theme = localStorage.getItem('f1glass-appearance')
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.f1Theme = theme
+          document.querySelector('meta[name="theme-color"]').content =
+            theme === 'dark' ? '#0b0c10' : '#fff'
+        }
+      } catch {}
+    </script>
+    <!-- page-head -->
+  </head>
+  <body>
+    <div id="root"><!-- app --></div>
+    <!-- page-data -->
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>

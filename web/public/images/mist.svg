@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400">
+ <defs>
+  <linearGradient id="base" x1="0" y1="0" x2=".9" y2=".75"><stop stop-color="#121a36"/><stop offset=".55" stop-color="#7590c7"/><stop offset="1" stop-color="#cedbea"/></linearGradient>
+  <linearGradient id="film" x1=".1" y1=".2" x2=".9" y2=".8"><stop stop-color="#7590c7"/><stop offset=".55" stop-color="#536895"/><stop offset="1" stop-color="#121a36"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#cedbea"/><stop offset=".35" stop-color="#384f80"/><stop offset="1" stop-color="#1b2445"/></linearGradient>
+ </defs>
+ <path fill="url(#base)" d="M0 0H720V400H0Z"/>
+ <g transform="translate(0)">
+  <path fill="url(#film)" d="M0 43Q165 410 431 145T840 17V433H0Z"/>
+  <path fill="url(#base)" opacity=".77" d="M0 32Q158 455 455 158T812 103V450H0Z"/>
+  <path fill="url(#edge)" d="M0 83Q206 486 535 149T865 120V460H0Z"/>
+  <path fill="url(#film)" d="M0 255Q190 429 520 234T869 176V500H0Z"/>
+  <path fill="url(#edge)" d="M0 369Q318 264 516 300T800 210V460H0Z"/>
+ </g>
+</svg>

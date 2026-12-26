@@ -1,0 +1,5 @@
+interface:
+  display_name: 'F1GlassUI'
+  short_description: 'Build angled glass interfaces in React'
+  brand_color: '#ED2423'
+  default_prompt: 'Use $f1glass-ui to build a localized React settings drawer with a mode selector and accessible switches.'

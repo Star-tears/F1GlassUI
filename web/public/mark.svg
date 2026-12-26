@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="silver" x1="8" y1="1" x2="31" y2="21" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a6abb5"/><stop offset=".37" stop-color="#515660"/><stop offset=".73" stop-color="#30323a"/><stop offset="1" stop-color="#17191f"/>
+    </linearGradient>
+    <linearGradient id="ruby" x1="2" y1="18" x2="38" y2="25" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff766b"/><stop offset=".45" stop-color="#f8372c"/><stop offset=".51" stop-color="#d91711"/><stop offset="1" stop-color="#ff3726"/>
+    </linearGradient>
+    <linearGradient id="frost" x1="2" x2="38" y1="25" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d4d8df"/><stop offset=".46" stop-color="#a9aebb"/><stop offset=".5" stop-color="#616673"/><stop offset="1" stop-color="#878d98"/>
+    </linearGradient>
+  </defs>
+  <path d="m2.5 26 17-8.1h1L37.5 26v2.5l-17 8.3h-1l-17-8.3Z" fill="url(#frost)" stroke="#747989" stroke-width=".65"/>
+  <path d="m2.5 26 17 8.2h1l17-8.2" stroke="white" stroke-opacity=".85" stroke-width=".9"/>
+  <path d="m2.5 18.3 17-8.2h1l17 8.2v3.4l-17 8.1h-1l-17-8.1Z" fill="url(#ruby)"/>
+  <path d="m2.5 18.3 17 8.2h1l17-8.2" stroke="#ffc7be" stroke-width=".75"/>
+  <path d="M2.5 11.3 19.5 3h1l17 8.3v3.1l-17 8.1h-1l-17-8.1Z" fill="url(#silver)" stroke="#a3a6b0" stroke-width=".65"/>
+  <path d="m2.5 11.3 17 8.2h1l17-8.2" stroke="white" stroke-opacity=".8" stroke-width=".92"/>
+  <path d="m19.9 19.8v2.5" stroke="#a6afbc"/>
+  <path d="M8 10.5 20 5l6 2.8-7.5-1.3Z" fill="#fff" opacity=".28"/>
+</svg>

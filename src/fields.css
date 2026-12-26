@@ -1,0 +1,717 @@
+.f1-field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  width: 100%;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--f1-ink);
+}
+.f1-field-label {
+  font-weight: 600;
+  justify-self: start;
+}
+.f1-field-label > span,
+.f1-field[data-error] .f1-hint {
+  color: var(--f1-negative);
+}
+.f1-hint {
+  font-size: 12px;
+  color: var(--f1-muted);
+  overflow-wrap: anywhere;
+}
+.f1-input-frame {
+  --h: 42px;
+  --fill: var(--f1-material-fill, var(--f1-recess));
+  --frame: inset 0 0 0 1px var(--f1-line);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  color: var(--f1-muted);
+  padding: 0 calc(var(--h) * 0.44);
+  min-width: 0;
+  min-height: var(--h);
+  cursor: text;
+}
+.f1-input-frame[data-size='sm'] {
+  --h: 34px;
+  font-size: 13px;
+}
+.f1-input-frame[data-size='lg'] {
+  --h: 50px;
+  font-size: 16px;
+}
+.f1-input-frame:focus-within,
+.f1-select[data-state='open'],
+.f1-input-frame:has([aria-expanded='true']) {
+  --frame: inset 0 0 0 1px color-mix(in srgb, var(--f1-ink) 38%, transparent);
+  color: var(--f1-ink);
+}
+.f1-input-frame:has([aria-invalid='true']),
+.f1-select[aria-invalid='true'] {
+  --frame: var(--f1-edge);
+}
+.f1-input-frame > .f1-button:first-child {
+  margin-left: -10px;
+}
+.f1-input-frame > .f1-button:last-child {
+  margin-right: -10px;
+}
+.f1-input {
+  appearance: none;
+  box-sizing: border-box;
+  display: block;
+  flex: 1;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--f1-ink);
+  height: var(--h);
+  min-width: 0;
+  width: 100%;
+  line-height: 1.5;
+  accent-color: var(--f1-accent);
+  outline: none;
+}
+.f1-input::placeholder {
+  opacity: 1;
+  color: var(--f1-dim);
+}
+.f1-input[type='number'] {
+  appearance: textfield;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.f1-input[type='number']::-webkit-inner-spin-button,
+.f1-input[type='number']::-webkit-outer-spin-button {
+  appearance: none;
+}
+.f1-input[type='color'] {
+  padding-block: 8px;
+  cursor: pointer;
+}
+.f1-input:is([type='date'], [type='time']) {
+  appearance: auto;
+}
+.f1-input:disabled {
+  cursor: not-allowed;
+}
+.f1-textarea {
+  padding: 11px 14px;
+  min-height: 76px;
+  resize: vertical;
+  background: linear-gradient(var(--f1-accent) 0 0) left bottom / 0% 2px no-repeat var(--f1-recess);
+  transition: background-size var(--f1-draw-short) var(--f1-ease);
+  border: 1px solid var(--f1-line);
+  line-height: 1.6;
+}
+.f1-textarea:focus {
+  background-size: 100% 2px;
+}
+.f1-textarea[aria-invalid='true'] {
+  border-color: var(--f1-negative);
+}
+.f1-check-list {
+  display: flex;
+  align-items: flex-start;
+  gap: 1em;
+  flex-wrap: wrap;
+}
+.f1-check-list[data-orientation='vertical'] {
+  flex-direction: column;
+}
+.f1-check,
+.f1-radio {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  gap: 0.68em;
+  min-height: 32px;
+  font: 500 14px/1.5 var(--f1-font);
+  cursor: pointer;
+  color: var(--f1-ink);
+  user-select: none;
+}
+.f1-check[data-size='sm'] {
+  font-size: 12px;
+}
+.f1-check[data-size='lg'] {
+  font-size: 16px;
+}
+.f1-check[data-disabled],
+.f1-upload[data-disabled],
+.f1-rating:has(:disabled) label {
+  cursor: not-allowed;
+}
+.f1-check > input,
+.f1-rating input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: inherit;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+.f1-check-box,
+.f1-radio > span:first-child {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.33em;
+  height: 1.33em;
+  box-sizing: border-box;
+  border: 1px solid var(--f1-dim);
+  background: var(--f1-plate);
+  transform: skewX(-10deg);
+  color: var(--f1-on-accent);
+  transition:
+    background var(--f1-quick),
+    border-color var(--f1-quick);
+}
+.f1-check-box > svg {
+  width: 1.08em;
+  height: 1.08em;
+  transform: skewX(10deg);
+  opacity: 0;
+  stroke-width: 3;
+}
+.f1-check:not(.f1-switch) > input:is(:checked, :indeterminate) + span {
+  background: var(--f1-accent);
+  border-color: transparent;
+}
+.f1-check > input:is(:checked, :indeterminate) + span > svg {
+  opacity: 1;
+}
+.f1-radio > span:first-child {
+  transform: none;
+  border-radius: 50%;
+}
+.f1-radio[data-state='checked'] > span:first-child {
+  border-color: var(--f1-accent);
+}
+.f1-radio[data-state='checked'] > span:first-child::before {
+  content: '';
+  width: 0.7em;
+  height: 0.7em;
+  background: var(--f1-accent);
+  border-radius: 50%;
+}
+.f1-switch {
+  padding-inline: 3px;
+}
+.f1-switch[data-side='left'] {
+  flex-direction: row-reverse;
+}
+.f1-switch > input + .f1-check-box {
+  width: 3.45em;
+  height: 1.5em;
+  border: 0;
+  transform: skewX(var(--f1-lean));
+  background: transparent;
+  /* Keep the rim outside both colors. An inset white rim shortens only the red half visually. */
+  box-shadow: 0 0 0 1px var(--f1-line);
+  transition: scale var(--f1-enter) var(--f1-spring);
+}
+/* Slide a single strip under a fixed window. Its middle quarter occupies
+   half the track, with room at both ends for the spring's overshoot. */
+.f1-switch > .f1-check-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      to right,
+      var(--f1-accent) 37.5%,
+      #f6f7fa 37.5% 62.5%,
+      var(--f1-track-color) 62.5%
+    )
+    75% 0 / 200% 100% no-repeat;
+  transition: background-position var(--f1-enter) var(--f1-spring);
+}
+.f1-switch > input:checked + span::before {
+  background-position: 25% 0;
+}
+@media (forced-colors: active) {
+  .f1-switch > input + .f1-check-box {
+    outline: 1px solid ButtonText;
+  }
+  .f1-switch > .f1-check-box::before {
+    forced-color-adjust: none;
+    background-image: linear-gradient(to right, Highlight 37.5%, Canvas 37.5% 62.5%, GrayText 62.5%);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .f1-switch:hover > input:enabled + .f1-check-box {
+    scale: 1.045 1.075;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .f1-switch > input:enabled:active + .f1-check-box {
+    scale: 1.08 1.1;
+  }
+}
+.f1-slider {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  /* The transparent canvas extends beyond the track. Clip it at the field's
+     perimeter, leaving room for the held lens and its keyboard outline. */
+  padding-bottom: 4px;
+  overflow: clip;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--f1-ink);
+}
+.f1-slider > span[aria-hidden] {
+  margin-left: auto;
+  font: italic 700 16px var(--f1-timing);
+  font-variant-numeric: tabular-nums;
+}
+.f1-range-surface > input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  transform: skewX(var(--f1-lean));
+  cursor: pointer;
+  accent-color: var(--f1-accent);
+  background: linear-gradient(
+      to right,
+      var(--f1-accent) var(--position),
+      var(--f1-track-color) var(--position)
+    )
+    no-repeat center / 100% 6px;
+}
+/* Match the resting WebGL lens so the first frame can replace this fallback in place. */
+.f1-range-surface > input::-webkit-slider-thumb {
+  appearance: none;
+  width: 17px;
+  height: 21px;
+  background: #f8f9fc;
+  box-shadow: inset 0 0 0 1px #0b152610;
+}
+.f1-range-surface > input::-moz-range-thumb {
+  width: 17px;
+  height: 21px;
+  border: 0;
+  border-radius: 0;
+  background: #f8f9fc;
+  box-shadow: inset 0 0 0 1px #0b152610;
+}
+.f1-otp {
+  display: flex;
+  cursor: text;
+  min-width: 0;
+  position: relative;
+  gap: 5px;
+  max-width: 100%;
+  padding: 0 4px;
+}
+.f1-otp > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  width: 42px;
+  height: 48px;
+  background: var(--f1-plate);
+  border-bottom: 2px solid var(--f1-line);
+  font: 700 23px var(--f1-timing);
+  color: var(--f1-ink);
+  transform: skewX(-8deg);
+}
+.f1-otp > input,
+.f1-upload > input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  cursor: inherit;
+  opacity: 0;
+}
+.f1-upload {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 20px 12px;
+  border: 1px dashed var(--f1-dim);
+  font-size: 14px;
+  color: var(--f1-ink);
+}
+.f1-upload:focus-within,
+.f1-upload:hover {
+  background: var(--f1-plate);
+  border-color: var(--f1-focus);
+}
+.f1-upload > svg {
+  width: 25px;
+  height: 25px;
+}
+.f1-upload > span {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  color: var(--f1-muted);
+}
+.f1-rating {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.f1-rating > label {
+  position: relative;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  color: var(--f1-muted);
+}
+.f1-rating > label[data-filled] {
+  color: var(--f1-accent);
+}
+.f1-rating > label[data-filled] svg {
+  fill: currentColor;
+}
+.f1-rating > label:hover {
+  color: var(--f1-focus);
+}
+.f1-segment {
+  --h: 42px;
+  --gap: 3px;
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-columns: repeat(var(--items), minmax(0, 1fr));
+  max-width: 100%;
+  /* Keep the sliding plate's rebound out of a parent's scrollable area. */
+  overflow: clip;
+  overflow-clip-margin: 3px;
+  touch-action: pan-y;
+  gap: var(--gap);
+  padding-inline: var(--f1-inset);
+  vertical-align: middle;
+}
+.f1-segment[data-size='sm'] {
+  --h: 33px;
+}
+.f1-segment[data-size='lg'] {
+  --h: 48px;
+}
+.f1-segment-item {
+  min-height: var(--h);
+  padding: 0 calc(var(--h) * 0.44);
+  line-height: 1.3;
+  white-space: nowrap;
+  user-select: none;
+  gap: 0.46em;
+}
+.f1-segment-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: skewX(var(--f1-lean));
+  background: color-mix(in srgb, var(--f1-solid) 72%, transparent);
+  z-index: -1;
+  transition: background-color var(--f1-quick);
+}
+.f1-segment[data-size='sm'] .f1-segment-item {
+  font-size: 12px;
+}
+.f1-segment[data-size='lg'] .f1-segment-item {
+  font-size: 15px;
+}
+.f1-segment-item:hover::before {
+  background: var(--f1-hover);
+}
+.f1-segment-item[aria-checked='true']::before {
+  background: transparent;
+}
+.f1-segment-item[aria-checked='true'] {
+  color: var(--f1-bg);
+}
+.f1-segment-active {
+  position: absolute;
+  z-index: -1;
+  left: var(--f1-inset);
+  inset-block: 0;
+  width: calc((100% - var(--f1-inset) * 2 + var(--gap)) / var(--items) - var(--gap));
+  translate: calc(var(--index) * (100% + var(--gap)));
+  transform: skewX(var(--f1-lean));
+  background: var(--f1-ink);
+  transition:
+    translate var(--f1-enter) var(--f1-spring),
+    scale var(--f1-quick) var(--f1-spring);
+}
+.f1-segment[data-variant='accent'] {
+  --gap: 0px;
+}
+.f1-segment[data-variant='accent'] > .f1-segment-active {
+  background: var(--f1-action-fill);
+  box-shadow: var(--f1-edge);
+}
+.f1-segment[data-variant='accent'] > .f1-segment-item[aria-checked='true'] {
+  color: var(--f1-on-accent);
+}
+.f1-scenes {
+  --shift: 18px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  padding-right: var(--shift);
+  gap: 5px;
+  width: 100%;
+  min-height: 112px;
+  overflow: clip;
+}
+.f1-scene {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-right: calc(-1 * var(--shift));
+  animation: f1-arrive var(--f1-enter) var(--f1-ease) calc(42ms * var(--order)) backwards;
+}
+@keyframes f1-arrive {
+  from {
+    opacity: 0;
+    translate: 14px -6px;
+  }
+}
+.f1-scene > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 76% center;
+  z-index: -1;
+  transition: transform var(--f1-enter) var(--f1-ease);
+  filter: brightness(0.83);
+}
+.f1-scene:is(:hover, :focus-visible, [aria-checked='true']) > img {
+  transform: scale(1.065);
+  filter: none;
+}
+.f1-scene-choice {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding-right: 14px;
+  height: 35px;
+  background: rgba(15, 23, 38, 0.74);
+  color: #fff;
+  font-size: 13px;
+  backdrop-filter: blur(12px);
+}
+.f1-scene[aria-checked='true'] .f1-scene-choice {
+  background: var(--f1-action-fill);
+  color: var(--f1-on-accent);
+}
+.f1-scene-check {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 30px;
+  height: 24px;
+  background: var(--f1-action-fill);
+  color: var(--f1-on-accent);
+  display: grid;
+  place-items: center;
+  transform: skewX(var(--f1-lean)) translateY(-110%);
+  transition: transform var(--f1-quick) var(--f1-ease);
+}
+.f1-scene-check svg {
+  transform: skewX(calc(-1 * var(--f1-lean)));
+  stroke-width: 2.4;
+}
+.f1-scene[aria-checked='true'] .f1-scene-check {
+  transform: skewX(var(--f1-lean));
+}
+.f1-select {
+  justify-content: space-between;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--f1-ink);
+  text-align: left;
+}
+.f1-select[data-placeholder] {
+  color: var(--f1-dim);
+}
+.f1-select > span:first-child,
+.f1-select > .f1-item {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.f1-menu {
+  z-index: var(--f1-layer);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-width: 150px;
+  padding: 6px;
+  color: var(--f1-ink);
+  background: var(--f1-material-fill, var(--f1-menu));
+  backdrop-filter: var(--f1-material-filter, var(--f1-filter));
+  -webkit-backdrop-filter: var(--f1-material-filter, var(--f1-filter));
+  box-shadow:
+    var(--f1-edge),
+    inset 0 0 0 1px var(--f1-line);
+  font-size: 14px;
+  --f1-cut: 9px;
+}
+/* A long option wraps inside the field width instead of sizing the portal. */
+.f1-select-menu {
+  min-width: 0;
+  width: min(var(--radix-select-trigger-width), var(--radix-select-content-available-width));
+  max-height: min(320px, var(--radix-select-content-available-height));
+}
+.f1-combo-list {
+  min-width: 0;
+  width: min(var(--radix-popover-trigger-width), var(--radix-popover-content-available-width));
+  max-height: min(300px, var(--radix-popover-content-available-height));
+}
+.f1-menu > .f1-hint {
+  padding: 12px;
+}
+.f1-item {
+  --h: 38px;
+  --f1-cut: 6px;
+  --f1-contour: transparent;
+  display: flex;
+  justify-content: flex-start;
+  gap: 9px;
+  text-align: left;
+  padding: 9px 14px;
+  min-height: var(--h);
+  font-weight: 500;
+  user-select: none;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  transition:
+    background-color 110ms,
+    scale var(--f1-quick) var(--f1-spring);
+}
+.f1-item:is([data-highlighted], :focus-visible),
+.f1-listbox .f1-item[aria-selected='true'] {
+  --f1-contour: var(--f1-line);
+  background: var(--f1-plate);
+}
+.f1-item::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--f1-cut) - 3px) auto 0 0;
+  width: 3px;
+  background: var(--f1-accent);
+  pointer-events: none;
+  transform-origin: top;
+  scale: 1 0;
+  transition: scale var(--f1-stroke-time, var(--f1-draw-short)) var(--f1-ease);
+}
+.f1-item:is([data-highlighted], :focus-visible)::before,
+.f1-listbox .f1-item[aria-selected='true']::before {
+  scale: 1 var(--f1-stroke-height, 100%);
+}
+.f1-item:active:not([aria-disabled='true'], [data-disabled]) {
+  scale: 0.99 0.945;
+}
+.f1-item-end {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+}
+@media (pointer: coarse) {
+  .f1-input {
+    font-size: 16px;
+  }
+  .f1-item {
+    --h: 42px;
+  }
+  .f1-check,
+  .f1-radio {
+    min-height: 42px;
+  }
+}
+
+.f1-switch > input {
+  touch-action: pan-y;
+}
+/* Reserve space for a pressed lens. The larger transparent GPU canvas must
+   never become a scrollable part of a dialog or a narrow form. */
+.f1-range-surface {
+  display: flex;
+  position: relative;
+  width: calc(100% - 24px);
+  margin-inline: 12px;
+  min-width: 0;
+  height: 28px;
+  align-items: center;
+  transition: opacity var(--f1-quick) var(--f1-ease);
+}
+.f1-slider:has(input:disabled),
+.f1-range-surface > input:disabled {
+  cursor: not-allowed;
+}
+.f1-optic {
+  position: absolute;
+  display: block;
+  left: calc(-1 * var(--pad, 0px));
+  top: calc(-1 * var(--pad, 0px));
+  width: calc(100% + 2 * var(--pad, 0px));
+  height: calc(100% + 2 * var(--pad, 0px));
+  max-width: none;
+  pointer-events: none;
+  visibility: hidden;
+}
+.f1-optic[data-drawn] {
+  visibility: visible;
+}
+.f1-switch > .f1-check-box:has(.f1-optic) {
+  overflow: clip;
+  overflow-clip-margin: 7px;
+}
+.f1-switch > .f1-check-box:has(.f1-optic[data-drawn])::before {
+  visibility: hidden;
+}
+.f1-range-surface:has(.f1-optic[data-drawn]) > input {
+  opacity: 0;
+}
+.f1-range-surface > .f1-optic {
+  transform: skewX(var(--f1-lean));
+}
+.f1-range-surface:has(input:disabled) {
+  opacity: 0.48;
+}
+
+.f1-field-error {
+  color: var(--f1-negative);
+}
+.f1-menu-label {
+  padding: 8px 12px 4px;
+  font-size: 12px;
+  color: var(--f1-muted);
+}

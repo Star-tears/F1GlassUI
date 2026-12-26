@@ -1,0 +1,138 @@
+/* Draw keyboard focus on the painted surface. Its skew and press motion then
+   apply to the ring too, without enlarging the hit area or the scrollport. */
+:is(.f1-button, .f1-skew, .f1-segment-item, .f1-radio):focus-visible,
+.f1-steps button:focus-visible,
+.f1-chip > button:focus-visible,
+.f1-range-surface > input:focus-visible {
+  outline: none;
+}
+:is(.f1-button, .f1-skew, .f1-segment-item):focus-visible::before,
+.f1-input-frame:has(> .f1-input:focus-visible)::before,
+.f1-chip:has(> button:focus-visible)::before,
+.f1-steps button:focus-visible .f1-step-num,
+.f1-check > input:focus-visible + .f1-check-box,
+.f1-radio:focus-visible > span:first-child,
+.f1-otp:has(> input:focus-visible) > span[data-cursor] {
+  outline: 2px solid var(--f1-focus);
+  outline-offset: 2px;
+}
+.f1-tab:focus-visible::before,
+.f1-page:focus-visible::before {
+  outline-offset: 1px;
+}
+.f1-input-frame:focus-visible::before,
+.f1-input-frame:has(> .f1-input:focus-visible)::before {
+  outline-offset: -2px;
+  box-shadow: none;
+}
+.f1-tabs[data-variant='line'] .f1-tab:focus-visible::before,
+:is(.f1-group, .f1-scene-index) > .f1-button:focus-visible::before,
+.f1-segment-item:focus-visible::before,
+.f1-otp:has(> input:focus-visible) > span[data-cursor] {
+  outline-offset: -2px;
+}
+/* A selected accent plate needs separation from the focus colour. */
+.f1-segment[data-variant='accent'] .f1-segment-item[aria-checked='true']:focus-visible::before,
+.f1-group .f1-button[data-variant='primary']:focus-visible::before {
+  outline-color: var(--f1-on-accent);
+  outline-offset: -4px;
+}
+
+/* Use the same inset polygon as the idle stroke. Listboxes hold DOM focus
+   while arrow keys move aria-activedescendant between the options. */
+:is(.f1-cut, .f1-scene, .f1-item, .f1-avatar):focus-visible,
+.f1-listbox[aria-activedescendant]:focus-visible,
+.f1-prompt-text:focus-visible {
+  outline: none;
+}
+:is(.f1-cut, .f1-scene, .f1-item, .f1-avatar):focus-visible,
+.f1-prompt:has(.f1-prompt-text:focus-visible),
+.f1-listbox:focus-visible .f1-item[data-current] {
+  --f1-stroke: 2px;
+  --f1-contour: var(--f1-focus);
+}
+@media not (forced-colors: active) {
+  .f1-menu[data-f1-pointer]:focus-visible,
+  .f1-menu[data-f1-pointer] .f1-item:focus-visible {
+    --f1-stroke: 1px;
+    --f1-contour: var(--f1-line);
+  }
+}
+
+/* Match the lens travel. A percentage offset on the 17px thumb accounts
+   for the half-thumb inset at both ends, including for the native fallback. */
+.f1-range-surface:has(> input:focus-visible)::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  width: 17px;
+  height: 21px;
+  left: var(--position);
+  top: 50%;
+  translate: calc(-1 * var(--position)) -50%;
+  transform: skewX(var(--f1-lean));
+  outline: 2px solid var(--f1-focus);
+  outline-offset: 3px;
+}
+.f1-rating input:focus-visible + svg {
+  stroke: var(--f1-focus);
+  stroke-width: 2.5;
+  scale: 1.2;
+  filter: drop-shadow(0 0 1px var(--f1-bg));
+}
+.f1-rating label::after {
+  content: '';
+  position: absolute;
+  inset: auto 4px 0;
+  height: 2px;
+  background: var(--f1-focus);
+  transform: skewX(var(--f1-lean));
+  transform-origin: left;
+  scale: 0 1;
+  transition: scale var(--f1-draw-short) var(--f1-ease);
+  pointer-events: none;
+}
+.f1-rating label:has(input:focus-visible)::after {
+  scale: 1;
+}
+.f1-upload:has(> input:focus-visible) {
+  border-style: solid;
+  box-shadow: inset 0 0 0 1px var(--f1-focus);
+}
+.f1-textarea:focus-visible {
+  border-color: var(--f1-focus);
+  box-shadow: inset 0 0 0 1px var(--f1-focus);
+}
+:is(.f1-link, .f1-nav-links a, .f1-breadcrumbs a, .f1-table th button):focus-visible {
+  outline: none;
+  text-decoration: underline 2px var(--f1-focus);
+  text-underline-offset: 0.3em;
+}
+.f1-expand:focus-visible,
+.f1-tab-content:focus-visible,
+.f1-trace summary:focus-visible {
+  outline: none;
+  box-shadow: inset 0 -2px var(--f1-focus);
+}
+@media (forced-colors: active) {
+  :is(.f1-cut, .f1-scene, .f1-item, .f1-avatar)::after {
+    forced-color-adjust: none;
+  }
+  :is(.f1-cut, .f1-scene, .f1-item, .f1-avatar):focus-visible,
+  .f1-prompt:has(.f1-prompt-text:focus-visible),
+  .f1-listbox:focus-visible .f1-item[data-current] {
+    --f1-contour: Highlight;
+  }
+  .f1-expand:focus-visible,
+  .f1-tab-content:focus-visible,
+  .f1-trace summary:focus-visible,
+  .f1-textarea:focus-visible,
+  .f1-upload:has(> input:focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .f1-rating input:focus-visible + svg {
+    stroke: Highlight;
+    forced-color-adjust: none;
+  }
+}

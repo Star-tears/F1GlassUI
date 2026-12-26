@@ -1,0 +1,127 @@
+/* All values can be overridden on a provider or on an individual component. */
+:root,
+[data-f1-theme] {
+  --f1-accent: #ed2423;
+  --f1-on-accent: #fff;
+  --f1-lean: -15deg;
+  --f1-cut: 12px;
+  --f1-font: 'Geist Variable', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --f1-timing: 'Chakra Petch', 'Arial Narrow', system-ui, sans-serif;
+  --f1-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --f1-blur: 24px;
+  --f1-filter: blur(var(--f1-blur)) saturate(118%);
+  --f1-ease: cubic-bezier(0.19, 0.78, 0.25, 1);
+  --f1-spring: cubic-bezier(0.22, 0.86, 0.28, 1.13);
+  --f1-exit: cubic-bezier(0.4, 0, 0.82, 0.5);
+  --f1-quick: 180ms;
+  --f1-enter: 320ms;
+  --f1-draw: 220ms;
+  --f1-draw-short: 140ms;
+  --f1-layer: 1000;
+  --f1-edge: inset 0 0 0 1px var(--f1-line);
+  --f1-scroll-thumb: color-mix(in srgb, var(--f1-ink) 32%, transparent);
+}
+/* Sample a damped spring (damping ratio 0.73) with one gentle rebound. */
+@supports (animation-timing-function: linear(0, 1)) {
+  :root,
+  [data-f1-theme] {
+    --f1-spring: linear(
+      0,
+      0.073,
+      0.235,
+      0.424,
+      0.602,
+      0.75,
+      0.863,
+      0.942,
+      0.992,
+      1.02,
+      1.032,
+      1.035,
+      1.031,
+      1.025,
+      1.019,
+      1.013,
+      1.008,
+      1.004,
+      1.002,
+      1,
+      1
+    );
+  }
+}
+:root,
+[data-f1-theme='dark'] {
+  --f1-bg: #0b0c10;
+  --f1-track-color: #505461;
+  --f1-ink: #f8f9fc;
+  --f1-muted: #b8bdc9;
+  --f1-dim: #959eae;
+  --f1-frost: rgb(15 20 32 / 68%);
+  --f1-glass-fill: rgb(18 23 35 / 64%);
+  --f1-tint: rgb(14 18 29 / 56%);
+  --f1-rim: rgb(238 245 255 / 14%);
+  --f1-reflection: 0.035;
+  --f1-highlight: 0.08;
+  --f1-menu: rgb(17 21 31 / 92%);
+  --f1-solid: #1a1d26;
+  --f1-plate: rgba(255, 255, 255, 0.085);
+  --f1-hover: rgba(255, 255, 255, 0.155);
+  --f1-recess: rgba(3, 5, 12, 0.46);
+  --f1-line: rgba(227, 235, 255, 0.17);
+  --f1-focus: #ff9189;
+  --f1-accent-ink: #ff7771;
+  --f1-positive: #60e6ac;
+  --f1-warning: #ffcb70;
+  --f1-negative: #ff8a86;
+  --f1-info: #8dcaff;
+}
+[data-f1-theme='light'] {
+  --f1-bg: #f6f7f9;
+  --f1-track-color: #b6bdca;
+  --f1-ink: #11131c;
+  --f1-muted: #505969;
+  --f1-dim: #5b6577;
+  --f1-frost: rgb(249 251 255 / 74%);
+  --f1-glass-fill: rgb(250 251 255 / 67%);
+  --f1-tint: rgb(247 249 255 / 64%);
+  --f1-rim: rgb(22 35 61 / 12%);
+  --f1-reflection: 0.085;
+  --f1-highlight: 0.26;
+  --f1-menu: rgb(250 251 254 / 94%);
+  --f1-solid: #fff;
+  --f1-plate: rgba(16, 31, 57, 0.065);
+  --f1-hover: rgba(16, 31, 57, 0.13);
+  --f1-recess: rgba(29, 36, 60, 0.08);
+  --f1-line: rgba(10, 22, 47, 0.17);
+  --f1-focus: #b4111b;
+  --f1-accent-ink: #be151b;
+  --f1-positive: #086446;
+  --f1-warning: #854800;
+  --f1-negative: #bd1525;
+  --f1-info: #165ab1;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root,
+  [data-f1-theme] {
+    --f1-menu: var(--f1-solid);
+    --f1-frost: var(--f1-solid);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  [data-f1-theme] {
+    --f1-menu: var(--f1-solid);
+    --f1-frost: var(--f1-solid);
+    --f1-filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-f1-theme] {
+    --f1-quick: 0ms;
+    --f1-enter: 0ms;
+    --f1-draw: 0ms;
+    --f1-draw-short: 0ms;
+  }
+}

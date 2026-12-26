@@ -1,0 +1,41 @@
+# Release notes
+
+**English** · [简体中文](changes.zh-CN.md) · [README](../README.md) · [Rollback](operations.md)
+
+## 0.3.1 · December 26, 2026
+
+- Version tags trigger npm trusted publishing through GitHub Actions. The workflow downloads the public package and compares its SHA-256 digest with the tested CI artifact.
+- Updated the installation and site archive paths. Component APIs, styles and runtime dependencies are unchanged from `0.3.0`.
+
+## 0.3.0 · December 26, 2026
+
+- Compose dialogs, drawers, tabs, accordions, selects, menus and other families from individual parts. The previous `items`, `options`, `title` and `trigger` presets still work. When migrating to children, move preset values to the corresponding parts.
+- `f1glass-ui/headless` exposes unstyled primitives and chat state. The main entry offers `Headless` and `F1Provider unstyled` for scoped opt-out of the skin and optics. Compose `AgentChatMessages`, `AgentChatStatus` and `AgentChatPrompt` as needed.
+- All 96 families have individual import paths. Run `npx f1glass-ui add dialog` after installation to copy editable TSX. Component pages now include a source viewer, part props and shadcn registry items.
+- CI verifies the archive, React 18 and 19 consumers and the npm dry run. Read the [publishing guide](publishing.md) before uploading a version.
+
+## 0.2.0 · December 25, 2026
+
+### Upgrading from 0.1.0
+
+Install the new archive and keep the existing CSS import. Liquid glass is now the default. To keep a steady blurred surface, set `glass="frosted"` on `F1Provider`. For opaque surfaces use `glass="solid"`. A nested provider can override the surrounding material. The settings travel with dialogs, select menus and popovers.
+
+The library now exports its own icons from `f1glass-ui/icons`. It no longer installs `lucide-react`. If your application imports that package directly, declare it as a dependency or update those imports to the new icon names.
+
+### Library
+
+- Switches and sliders use a shared WebGL2 renderer. Glass panels and controls refract the live backdrop on supported browsers. Native controls and CSS remain available when graphics features are unavailable.
+- Dragging the active plate of a segmented control updates the form once on release. Cancelling a drag or releasing on a disabled item leaves its value intact.
+- All 90 SVG components accept size, stroke weight, accent and depth. Decorative icons stay out of the accessibility tree by default.
+- The two project skills include Chinese usage guides alongside their English instructions.
+
+### Website
+
+- The bilingual homepage includes live controls, a local agent lookup and downloadable starter projects.
+- Navigation preserves the header, documentation rail and browser history. Reduced motion skips the page animation.
+- The design guide includes a draggable lens. In 34 previews the droplet menu changes the material, URL and copied example together.
+- Search for an icon by its English name or Chinese label, adjust its appearance, then copy React or SVG code or download an SVG.
+
+## 0.1.0 · December 25, 2026
+
+The first private baseline includes 64 core components, 32 agent components, two skills, interactive examples, a theme editor and a static bilingual documentation site. The Git tag is `v0.1.0`.

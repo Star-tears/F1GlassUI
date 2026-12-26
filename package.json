@@ -1,0 +1,145 @@
+{
+  "name": "f1glass-ui",
+  "version": "0.3.1",
+  "description": "Composable React components with headless primitives, liquid glass styles, SVG icons and agent workflows",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Star-tears/F1GlassUI.git"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./agent": {
+      "types": "./dist/agent.d.ts",
+      "import": "./dist/agent.js"
+    },
+    "./styles.css": {
+      "types": "./dist/styles.css.d.ts",
+      "default": "./dist/styles.css"
+    },
+    "./tokens.css": {
+      "types": "./dist/tokens.css.d.ts",
+      "default": "./dist/tokens.css"
+    },
+    "./package.json": "./package.json",
+    "./fonts.css": {
+      "types": "./dist/fonts.css.d.ts",
+      "default": "./dist/fonts.css"
+    },
+    "./icons": {
+      "types": "./dist/icons.d.ts",
+      "import": "./dist/icons.js"
+    },
+    "./headless": {
+      "types": "./dist/headless.d.ts",
+      "import": "./dist/headless.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "import": "./dist/runtime.js"
+    },
+    "./*": {
+      "types": "./dist/ui/*.d.ts",
+      "import": "./dist/ui/*.js"
+    },
+    "./_*": null
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "skills",
+    "scripts/skills.mjs",
+    "scripts/ui.mjs",
+    "README.md",
+    "README.zh-CN.md",
+    "docs",
+    "licenses"
+  ],
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "preview": "vite preview --host 127.0.0.1",
+    "build:lib": "tsx scripts/build-lib.ts",
+    "build": "npm run build:lib && npm run build:site",
+    "build:site": "tsx scripts/resources.ts && vite build && tsx scripts/prerender.tsx",
+    "prepack": "npm run build:lib",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "resources": "tsx scripts/resources.ts",
+    "predev": "npm run build:lib && npm run resources",
+    "verify:package": "tsx scripts/verify-package.mjs",
+    "verify:site": "node scripts/verify-site.mjs",
+    "verify": "npm run format:check && npm run check && npm test && npm run build && npm run verify:site && npm run verify:package && npm run verify:package -- --react18 && npm run verify:publish",
+    "bundle:site": "node scripts/bundle-site.mjs",
+    "verify:publish": "node scripts/verify-publish.mjs"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1 || ^19.0.0",
+    "react-dom": "^18.3.1 || ^19.0.0"
+  },
+  "dependencies": {
+    "@radix-ui/react-accordion": "^1.3.7",
+    "@radix-ui/react-avatar": "^1.3.6",
+    "@radix-ui/react-compose-refs": "^1.1.7",
+    "@radix-ui/react-dialog": "^1.3.7",
+    "@radix-ui/react-dropdown-menu": "^2.3.2",
+    "@radix-ui/react-popover": "^1.5.0",
+    "@radix-ui/react-progress": "^1.2.6",
+    "@radix-ui/react-radio-group": "^1.5.7",
+    "@radix-ui/react-select": "^2.5.2",
+    "@radix-ui/react-slot": "^1.5.5",
+    "@radix-ui/react-tabs": "^1.2.7",
+    "@radix-ui/react-toast": "^1.3.7",
+    "@radix-ui/react-tooltip": "^1.5.2"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource/chakra-petch": "5.3.1",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "axe-core": "^4.11.0",
+    "fflate": "^0.8.4",
+    "jsdom": "^27.4.0",
+    "prettier": "^3.8.1",
+    "prism-react-renderer": "^2.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "bin": {
+    "f1glass-ui": "scripts/ui.mjs",
+    "f1glass-skills": "scripts/skills.mjs"
+  },
+  "keywords": [
+    "react",
+    "typescript",
+    "ui",
+    "headless",
+    "radix-ui",
+    "shadcn",
+    "liquid-glass",
+    "agent-ui"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

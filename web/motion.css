@@ -1,0 +1,95 @@
+/* Initial HTML and direct entries have their own arrival. Client routes use
+   Web Animations so a second click can interrupt a transition immediately. */
+#main:focus {
+  outline: none;
+}
+.site-header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  inset-inline: 0;
+  height: 2px;
+  transform-origin: left center;
+  scale: 0 1;
+  background: var(--f1-accent);
+  transition: scale var(--f1-draw-short) var(--f1-ease);
+}
+:root[data-pending] .site-header::after {
+  scale: 0.87 1;
+  transition: scale 2s 0.18s cubic-bezier(0.13, 0.68, 0.4, 0.99);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Only the outgoing article retracts. The persistent header and sidebar
+     can finish their own selection changes across the route commit. */
+  [data-f1-leaving] {
+    --f1-stroke-x: inset(0 100% 0 0);
+    --f1-stroke-y: inset(0 0 100%);
+    --f1-stroke-height: 0%;
+    --f1-stroke-time: 100ms;
+  }
+  [data-f1-leaving] .section-title::before,
+  [data-f1-leaving] .page-nav a[aria-current]::before {
+    scale: 1 0;
+    transition-duration: 100ms;
+  }
+  [data-f1-leaving] .filter-row button[aria-pressed='true']::before {
+    background-size: 0% 3px;
+    transition-duration: 100ms;
+  }
+  [data-f1-leaving] .preview-modes button[aria-pressed='true'] {
+    background-size: 0% 2px;
+    transition-duration: 100ms;
+  }
+  [data-f1-leaving] .side-block > a[aria-current]::before {
+    background-size: 3px 0%;
+    transition-duration: 100ms;
+  }
+  :root:not([data-navigated]) main {
+    animation: f1-enter-first 0.48s cubic-bezier(0.19, 0.78, 0.25, 1) both;
+  }
+  :root[data-travel] .page-nav {
+    animation: f1-side-in 0.36s cubic-bezier(0.19, 0.78, 0.25, 1);
+  }
+  .section-title::before {
+    transform-origin: top;
+    transition: scale var(--f1-draw) var(--f1-ease);
+  }
+  @starting-style {
+    .section-title::before,
+    .page-nav a[aria-current]::before {
+      scale: 1 0;
+    }
+    .desktop-navigation a[aria-current]::after {
+      clip-path: inset(0 100% 0 0);
+    }
+    .side-block > a[aria-current]::before {
+      background-size: 3px 0%;
+    }
+    .preview-modes button[aria-pressed='true'] {
+      background-size: 0% 2px;
+    }
+    .filter-row button[aria-pressed='true']::before {
+      background-size: 0% 3px;
+    }
+  }
+}
+@keyframes f1-enter-first {
+  from {
+    opacity: 0.05;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+@keyframes f1-side-in {
+  from {
+    opacity: 0.46;
+    translate: 5px 0;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}

@@ -1,0 +1,69 @@
+.quick-palette {
+  width: min(100%, 420px);
+  container-type: inline-size;
+  --f1-frost: rgb(12 17 28 / 79%);
+}
+.quick-palette .f1-panel-head {
+  margin-bottom: 14px;
+}
+.quick-palette .f1-badge {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 66px;
+  border-top: 1px solid var(--f1-line);
+}
+.swatch-row:last-child {
+  margin-bottom: -9px;
+}
+.swatch-color {
+  width: clamp(32px, 15cqi, 60px);
+  height: 36px;
+  transform: skewX(var(--f1-lean));
+  margin-inline: 5px 10px;
+  box-shadow: inset 0 0 0 1px #ffffff35;
+}
+.swatch-label {
+  display: grid;
+  margin-right: auto;
+  line-height: 1.5;
+}
+.swatch-label strong {
+  font-weight: 600;
+}
+.swatch-label code {
+  font: 12px/1.6 var(--f1-mono);
+  color: var(--f1-muted);
+  user-select: all;
+}
+.swatch-row [aria-pressed='true'] {
+  color: var(--f1-warning);
+}
+.swatch-row [aria-pressed='true']::before {
+  box-shadow: none;
+}
+.swatch-row .f1-button[aria-pressed]::after {
+  content: none;
+}
+@container (max-width: 270px) {
+  .quick-palette .f1-title {
+    font-size: 17px;
+  }
+  .quick-palette .f1-panel-head {
+    gap: 4px;
+  }
+  .swatch-row {
+    gap: 3px;
+  }
+  .swatch-color {
+    height: 31px;
+    margin-inline: 4px 6px;
+  }
+  .swatch-label strong {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,221 @@
+import { describe, it, vi, expect } from 'vitest'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { F1Provider } from 'f1glass-ui'
+import { useConfiguration, Configure } from '../web/configure'
+import { Workflow } from '../web/Workflow'
+import { Shell } from '../web/shell'
+import { Hero } from '../web/Landing'
+import { Guide } from '../web/guides'
+import { paletteKey } from '../web/recipes'
+import { pageMeta } from '../web/meta'
+import { ThemeEditor } from '../web/ThemeEditor'
+import { basics, agents, catalog, href, parseURL, routes } from '../web/catalog'
+import { demoFor } from '../web/demos'
+import { renderToString } from 'react-dom/server'
+
+describe('documentation as a consumer', () => {
+  it('keeps the chosen volume when the popover is reopened', async () => {
+    const user = userEvent.setup()
+    const Demo = demoFor('Popover')
+    render(<Demo />)
+    const trigger = screen.getByRole('button', { name: 'Audio' })
+    await user.click(trigger)
+    const volume = await screen.findByRole('slider', { name: 'Volume' })
+    expect(volume).toHaveValue('60')
+    fireEvent.change(volume, { target: { value: '87' } })
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('slider')).toBeNull()
+    await user.click(trigger)
+    expect(await screen.findByRole('slider')).toHaveValue('87')
+  })
+  it.each(['zh', 'en'] as const)('starts with a stable Preference in %s', async (locale) => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <Shell path="/docs/" locale={locale}>
+        <Guide />
+      </Shell>,
+    )
+    const row = container.querySelector<HTMLElement>('.quick-preview .f1-preference')!
+    const toggle = within(row).getByRole('switch', {
+      name: locale === 'zh' ? '桌面通知' : 'Notifications',
+    })
+    expect(toggle).toBeChecked()
+    await user.click(toggle)
+    expect(toggle).not.toBeChecked()
+    await user.keyboard(' ')
+    expect(toggle).toBeChecked()
+    expect(within(row).getByRole('switch')).toBe(toggle)
+    expect(container.querySelector('pre[aria-label="App.tsx"]')).toHaveTextContent('<Preference')
+  })
+  it.each(['zh', 'en'] as const)('saves and copies colors in the %s quick start', async (locale) => {
+    const user = userEvent.setup()
+    const zh = locale === 'zh'
+    function open() {
+      const { container, unmount } = render(
+        <Shell path="/docs/" locale={locale}>
+          <Guide />
+        </Shell>,
+      )
+      fireEvent.click(container.querySelector('.type-details summary')!)
+      return { controls: within(container.querySelector<HTMLElement>('.quick-palette')!), unmount }
+    }
+    const favorite = zh ? '收藏钴蓝' : 'Save Cobalt'
+    const copy = zh ? '复制色值 #2762D8' : 'Copy #2762D8'
+    const { controls, unmount } = open()
+    const star = controls.getByRole('button', { name: favorite })
+    const button = controls.getByRole('button', { name: copy })
+    await user.click(star)
+    expect(star).toHaveAttribute('aria-pressed', 'true')
+    expect(controls.getByText(zh ? '已收藏 1' : '1 saved')).toBeVisible()
+    expect(controls.getByRole('button', { name: copy })).toBe(button)
+    await user.click(button)
+    expect(await navigator.clipboard.readText()).toBe('#2762D8')
+    expect(button).toHaveAccessibleName(zh ? '已复制' : 'Copied')
+    expect(localStorage.getItem(paletteKey)).toBe('#2762D8')
+    unmount()
+    const restored = open().controls.getByRole('button', { name: favorite })
+    expect(restored).toHaveAttribute('aria-pressed', 'true')
+    await user.click(restored)
+    expect(restored).toHaveAttribute('aria-pressed', 'false')
+    expect(localStorage.getItem(paletteKey)).toBe('')
+  })
+  it('keeps the hex value selectable when storage and clipboard access are restricted', async () => {
+    const user = userEvent.setup()
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('Private session')
+    })
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('Private session')
+    })
+    vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValueOnce(new Error('Denied'))
+    const { container } = render(
+      <Shell path="/docs/" locale="en">
+        <Guide />
+      </Shell>,
+    )
+    await user.click(container.querySelector('.type-details summary')!)
+    const controls = within(container.querySelector<HTMLElement>('.quick-palette')!)
+    const star = controls.getByRole('button', { name: 'Save Racing red' })
+    await user.click(star)
+    expect(star).toHaveAttribute('aria-pressed', 'true')
+    const button = controls.getByRole('button', { name: 'Copy #ED2423' })
+    await user.click(button)
+    expect(button).toHaveAccessibleName('Copy failed. Select the text manually.')
+    expect(controls.getByText('#ED2423')).toBeVisible()
+  })
+  it.each(['zh', 'en'] as const)('uses the same F1 and Liquid Glass title in %s', (locale) => {
+    render(
+      <Shell path="/" locale={locale}>
+        <Hero />
+      </Shell>,
+    )
+    const headline = screen.getByRole('heading', { level: 1 })
+    expect(headline).toHaveAttribute('lang', 'en')
+    expect(headline.textContent).toBe('F1-inspired Liquid Glass Components')
+    expect(headline.firstElementChild?.textContent).toBe('F1-inspired')
+    expect(pageMeta('/', locale).title).toBe('F1GlassUI · ' + headline.textContent)
+  })
+  it('round trips both languages for every page', () => {
+    expect(new Set(routes).size).toBe(routes.length)
+    expect(basics.length + agents.length).toBe(catalog.length)
+    for (const path of routes)
+      for (const locale of ['zh', 'en'] as const) {
+        expect(parseURL(href(path, locale) + 'index.html')).toEqual({ path, locale })
+      }
+  })
+  it('keeps the configured example and URL context across locales', async () => {
+    const user = userEvent.setup()
+    history.replaceState(null, '', '/components/button/?view=code#variants')
+    function Page() {
+      const model = useConfiguration('Button')!
+      return <Configure name="Button" model={model} />
+    }
+    render(
+      <Shell path="/components/button/" locale="zh">
+        <Page />
+      </Shell>,
+    )
+    await user.click(screen.getByRole('switch', { name: 'loading' }))
+    await user.click(screen.getByRole('link', { name: /切换到英文/ }))
+    expect(location.pathname + location.search + location.hash).toBe(
+      '/en/components/button/?view=code#variants',
+    )
+    expect(document.documentElement.lang).toBe('en')
+    expect(screen.getByRole('button', { name: 'Save changes' })).toBeDisabled()
+    history.replaceState(null, '', '/')
+  })
+  it('renders every public preview on a server', () => {
+    for (const entry of catalog) {
+      const Demo = demoFor(entry.key)
+      expect(
+        renderToString(
+          <F1Provider locale="zh">
+            <Demo />
+          </F1Provider>,
+        ),
+      ).toContain('f1-')
+    }
+  })
+  it('synchronizes the props editor with the displayed source', async () => {
+    const user = userEvent.setup()
+    function Preview() {
+      const model = useConfiguration('Button')!
+      return <Configure name="Button" model={model} />
+    }
+    const { container } = render(<Preview />)
+    await user.click(screen.getByRole('switch', { name: 'disabled' }))
+    expect(screen.getByRole('button', { name: 'Save changes' })).toBeDisabled()
+    expect(container.querySelector('pre')?.textContent).toContain('disabled={true}')
+    await user.click(screen.getByRole('button', { name: 'Reset props' }))
+    expect(screen.getByRole('button', { name: 'Save changes' })).toBeEnabled()
+    expect(container.querySelector('pre')?.textContent).toContain('disabled={false}')
+  })
+  it('keeps a theme preview isolated and exports the same tokens', async () => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <F1Provider locale="en" theme="dark">
+        <ThemeEditor />
+      </F1Provider>,
+    )
+    const preview = container.querySelector('.theme-demo') as HTMLElement
+    await user.click(screen.getByRole('button', { name: /Preset 4/ }))
+    await user.click(screen.getByRole('radio', { name: 'Light' }))
+    fireEvent.change(screen.getByRole('slider', { name: 'Blur' }), { target: { value: 36 } })
+    expect(preview.style.getPropertyValue('--f1-accent')).toBe('#2762d8')
+    expect(preview.getAttribute('data-f1-theme')).toBe('light')
+    expect(preview.style.getPropertyValue('--f1-blur')).toBe('36px')
+    expect(container.firstElementChild?.getAttribute('data-f1-theme')).toBe('dark')
+    const css = decodeURIComponent(
+      screen.getByRole('link', { name: 'Download CSS' }).getAttribute('href')!,
+    )
+    expect(css).toContain('--f1-accent: #2762d8')
+    expect(css).toContain('--f1-blur: 36px')
+    await user.click(screen.getByRole('button', { name: 'Reset' }))
+    expect(preview.style.getPropertyValue('--f1-blur')).toBe('24px')
+  })
+  it('never generates a download until an approved workflow completes', () => {
+    vi.useFakeTimers()
+    try {
+      const { container } = render(<Workflow />)
+      const root = within(container)
+      const click = (name: string) => fireEvent.click(root.getByRole('button', { name }))
+      click('Deny')
+      act(() => vi.advanceTimersByTime(2000))
+      expect(root.queryByRole('link')).toBeNull()
+      click('Try again')
+      click('Allow once')
+      click('Stop')
+      act(() => vi.advanceTimersByTime(2000))
+      expect(root.queryByRole('link')).toBeNull()
+      click('Try again')
+      click('Allow once')
+      act(() => vi.advanceTimersByTime(2000))
+      const link = root.getByRole('link', { name: 'Download CSV' })
+      expect(link).toHaveAttribute('download', 'tasks.csv')
+      expect(decodeURIComponent(link.getAttribute('href')!)).toContain('Studio,9,12')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+})

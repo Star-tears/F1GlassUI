@@ -1,0 +1,5 @@
+interface:
+  display_name: 'F1GlassUI Agent'
+  short_description: 'Wire streaming chat and tool approvals'
+  brand_color: '#ED2423'
+  default_prompt: 'Use $f1glass-agent to add a cancellable chat and a tool approval step to my React app.'

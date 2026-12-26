@@ -1,0 +1,49 @@
+# Design and interaction
+
+**English** · [简体中文](design.zh-CN.md) · [README](../README.md)
+
+## Design principles
+
+F1GlassUI uses angled edges to frame controls and contrast to show which option is selected. These conventions apply to the glass skin. To supply your own styling, use the primitives in `f1glass-ui/headless` or wrap existing components in `<Headless>`.
+
+| Design decision                                    | Application                                                                                         |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Skew the backing plate by 15°                      | Text, icons and interactive hit areas stay upright. Larger panels use two opposing clipped corners. |
+| Select with a contrasting plate and a red baseline | Compact secondary choices can use a solid fill. State is exposed to the accessibility tree.         |
+| Use a 24px blur token and a tint                   | Surface type sets the final strength. Dense content and popovers use stronger tints.                |
+| Keep numbers stable                                | Timing and position labels use tabular numbers. Body text follows the user's language.              |
+| Group by action                                    | Toolbars, fields, switch rows and the responsive drawer share visual rules.                         |
+
+A clipped panel has a one-pixel stroke along the entire silhouette, including the two cut corners. In scrollable menus the stroke stays attached to the frame. Menu options have vertical sides with small cuts at the top left and bottom right, keeping labels aligned when they wrap.
+
+## Optics
+
+Use `<F1Provider glass="liquid">` for the default treatment. Select `frosted` for a steady blurred surface or `solid` for an opaque surface. Set `theme` and `locale` separately. The theme editor generates a scoped React example.
+
+- **Switches and sliders** share a lazy WebGL2 renderer. An elastic spring changes lens width, refraction, frost, highlights and shadow when the user presses or drags. The native form input remains in place. The GPU layer appears after its first successful draw. A missing or lost context leaves the CSS control available.
+- **Buttons and panels** use real backdrop content. An SVG displacement field bends the edges in supporting browsers. Maps are shared by dimensions, limited to 384 × 192 samples, and released when no longer used. Buttons swell on hover, with width and height settling at different speeds. Light follows the pointer only during a press. Dragging gently stretches the plate, and keyboard activation centers the highlight. A button group moves as one surface.
+- **Custom surfaces** can bind `useLiquidGlass<HTMLDivElement>()` to the ref of an element with class `f1-glass`. The default surface only refracts its backdrop. Cards, panels, menus and dialogs stay still while their controls respond to presses. For a custom button, use `useLiquidGlass<HTMLButtonElement>(undefined, 'action')`.
+
+The switch and slider shaders and spring model in `src/optics/` are adapted from [Liquid Glass](https://github.com/bilalgursen/liquid-glass) by Bilal Abdullah Gürşen. The package and the site include its [MIT notice](../licenses/liquid-glass.txt). The plate displacement field is implemented separately.
+
+## Motion and accessibility
+
+Selection lines draw in 220ms (`--f1-draw`). Short marks and retractions take 140ms (`--f1-draw-short`). When you switch tabs, the previous underline retracts as the new one draws in place. In manual activation mode the line stays on the selected tab until you confirm with Space or Enter.
+
+Keyboard outlines appear immediately. The volume example sizes the entire slider so the native track and the liquid lens share a single width.
+
+Dialogs and the command palette unfold from a short section of the top edge. Menus and option lists open from the edge nearest the trigger, including when a collision changes the placement. The outline expands over 320ms and folds back over 180ms. Tooltips use a shorter transition. Drawers slide from the side.
+
+`Dialog`, `Drawer`, `CommandPalette`, `Popover`, `DropdownMenu`, `Tooltip`, `Select`, `Combobox`, `MultiSelect` and `ModelPicker` support `animated={false}` to disable both transitions. When controlling a layer, keep it mounted and update `open` so the exit can finish. Try the switch in the [dialog preview](http://127.0.0.1:5173/en/components/dialog/#preview) and copy the matching example.
+
+Keyboard focus follows the visible plate, thumb or icon. In `Listbox` and `SkillPicker`, the outline tracks the active row while a check marks the saved selection. Use the arrow keys to move, then Space or Enter to select.
+
+A resting switch has two equal halves with a shared top and bottom edge. The outline sits outside the fill, so the accent and off-white thumb have the same visible height in both WebGL and CSS. Switches and buttons share a press spring. Segmented controls use `--f1-spring` for the rebound. Scroll areas pair a transparent track with a themed `--f1-scroll-thumb`. The command palette keeps its input in place while results change or scroll.
+
+The website enhances ordinary links after hydration. Sections arrive and depart using transform and opacity, preserving the header, URL, browser history and active language. Direct links still work as static HTML. Navigation can be interrupted without committing a stale page.
+
+Reduced-motion preferences disable page transitions and spring travel. Reduced transparency and forced colors bypass GPU lenses. Always verify text contrast against the real backdrop. Name icon-only buttons with `label`. The icons are decorative unless a title or an accessible name is supplied.
+
+## Assets
+
+The 90 SVG components share a 24-unit grid and support a separate accent plane. The [artwork record](artwork.md) contains the exact prompts for the site's still images.
