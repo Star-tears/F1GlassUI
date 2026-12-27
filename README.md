@@ -1,8 +1,8 @@
 <h1 align="center">
   <a href="https://f1glass-ui.sky-crafting.com/en/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Star-tears/F1GlassUI/main/.github/assets/banner-dark.webp">
-      <img src="https://raw.githubusercontent.com/Star-tears/F1GlassUI/main/.github/assets/banner-light.webp" alt="F1GlassUI · Liquid glass components for React, with a switch, theme picker and button" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Star-tears/F1GlassUI/refs/heads/main/.github/assets/banner-dark.webp">
+      <img src="https://raw.githubusercontent.com/Star-tears/F1GlassUI/refs/heads/main/.github/assets/banner-light.webp" alt="F1GlassUI" width="100%">
     </picture>
   </a>
 </h1>

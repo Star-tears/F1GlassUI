@@ -1,8 +1,8 @@
 <h1 align="center">
   <a href="https://f1glass-ui.sky-crafting.com/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Star-tears/F1GlassUI/main/.github/assets/banner-dark.zh-CN.webp">
-      <img src="https://raw.githubusercontent.com/Star-tears/F1GlassUI/main/.github/assets/banner-light.zh-CN.webp" alt="F1GlassUI · 适用于 React 的液态玻璃组件库，展示自动同步、主题切换和新建项目按钮" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Star-tears/F1GlassUI/refs/heads/main/.github/assets/banner-dark.zh-CN.webp">
+      <img src="https://raw.githubusercontent.com/Star-tears/F1GlassUI/refs/heads/main/.github/assets/banner-light.zh-CN.webp" alt="F1GlassUI" width="100%">
     </picture>
   </a>
 </h1>
