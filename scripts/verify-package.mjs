@@ -47,9 +47,12 @@ try {
     '--fetch-timeout=60000',
   ])
   const installed = read(join(folder, 'node_modules/f1glass-ui/package.json'))
+  const license = readFileSync('LICENSE', 'utf8')
+  assert.equal(readFileSync(join(folder, 'node_modules/f1glass-ui/LICENSE'), 'utf8'), license)
   for (const field of [
     'name',
     'version',
+    'license',
     'exports',
     'bin',
     'peerDependencies',
@@ -96,6 +99,7 @@ try {
   ui('add', 'dialog')
   assert.equal(readFileSync(join(folder, local), 'utf8'), saved)
   ui('add', '--all', '--dir', 'ui')
+  assert(readFileSync(join(folder, 'ui/button.tsx'), 'utf8').includes(license.trim()))
   const publicExports = {}
   let examples = 0,
     variants = 0,
@@ -264,6 +268,7 @@ for (const [slug, names] of Object.entries(` +
   const bin = join(folder, 'node_modules/.bin/f1glass-skills')
   run(bin, ['add', 'all'])
   for (const skill of ['f1glass-ui', 'f1glass-agent']) {
+    assert.equal(readFileSync(join(folder, '.agents/skills', skill, 'LICENSE'), 'utf8'), license)
     for (const file of ['SKILL.md', 'agents/openai.yaml', 'references/zh-CN.md']) {
       const source = join('skills', skill, file)
       assert.deepEqual(readFileSync(join(folder, '.agents', source)), readFileSync(source), source)

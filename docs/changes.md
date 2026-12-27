@@ -2,6 +2,12 @@
 
 **English** · [简体中文](changes.zh-CN.md) · [README](../README.md) · [Rollback](operations.md)
 
+## 0.4.1 · December 27, 2026
+
+- Adopt the [MIT License](../LICENSE) for original code, documentation, examples, icons and skills. Rights in [brand assets](../licenses/brand.txt) are reserved separately.
+- Include the license in copied TSX, skills, icon archives and starters. Starters now use the reusable Ocean scene.
+- Prevent overlapping calendar days on touchscreens and improve selected favorites. The site defaults to English, serves Chinese at `/zh/` and defers offscreen artwork and demos.
+
 ## 0.4.0 · December 27, 2026
 
 - `Button` and `IconButton` now accept `shape="skew"` or `shape="cut"`. Text buttons keep slanted sides. Standalone icon buttons now have top-left and bottom-right cuts. To keep the previous silhouette, set `shape="skew"` on those buttons. Groups still share one plate.

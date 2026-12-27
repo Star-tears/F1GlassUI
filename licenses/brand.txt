@@ -1,0 +1,30 @@
+F1GlassUI brand and artwork
+Copyright (c) 2026 Star-tears
+
+The MIT license in LICENSE applies to the original F1GlassUI software,
+documentation, examples, starter code, CLIs, project skills, UI icons and
+the mist.svg, ember.svg and ocean.svg example scenes. You may use these
+materials in commercial products under the terms of the MIT license.
+
+Reserved assets
+
+Star-tears reserves all rights it holds in the following brand assets.
+They are excluded from the project's MIT license, including when they
+appear in a compiled site, a screenshot or an archive.
+
+- The F1GlassUI name as a brand, the logo and the stylized wordmark
+  (web/public/mark.svg and web/public/fonts/f1glass-display.woff2).
+- Website artwork in web/public/images/ matching ribbon-*.avif,
+  ribbon-*.webp, glass-*.webp and caustic.webp.
+- README banners in .github/assets/ and site previews in docs/previews/.
+
+The MIT license does not grant trademark rights or permission to present
+a product as official, sponsored or endorsed by F1GlassUI. You may name
+F1GlassUI to identify the library, describe compatibility and give credit.
+For a separately branded site or product, supply your own branding and
+artwork. For permission to reuse reserved assets, contact Star-tears
+through https://github.com/Star-tears/F1GlassUI.
+
+This policy does not limit rights in the MIT-licensed materials or rights
+provided by applicable law. Third-party names, marks, fonts and code remain
+subject to their respective rights and licenses.

@@ -14,6 +14,7 @@
 </div>
 
 <p align="center">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-242933"></a>
   <a href="https://www.npmjs.com/package/f1glass-ui"><img alt="npm" src="https://img.shields.io/npm/v/f1glass-ui?color=e32429&amp;logo=npm&amp;logoColor=white"></a>
   <a href="https://github.com/Star-tears/F1GlassUI/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Star-tears/F1GlassUI/ci.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white"></a>
   <a href="https://f1glass-ui.sky-crafting.com/docs/installation/"><img alt="React 18.3.1 &amp; 19" src="https://img.shields.io/badge/React-18.3.1%20%7C%2019-087EA4?logo=react&amp;logoColor=white"></a>
@@ -267,4 +268,8 @@ Open the URL printed by Vite. Press **⌘K** or **Ctrl+K** to search the docs. R
 
 ## License
 
-The package is marked `UNLICENSED`. See the [third-party notices](https://f1glass-ui.sky-crafting.com/notices.txt) for font and optics licenses.
+Copyright © 2026 Star-tears
+
+The original code, documentation, examples, icons, CLIs and skills are available under the [MIT License](LICENSE). Commercial and closed-source use is welcome. Keep the copyright and permission notices with copies or substantial portions of the software.
+
+Rights in the brand name, logo, wordmark and site artwork are reserved separately. See the [brand policy](licenses/brand.txt) for the asset list and the [third-party notices](https://f1glass-ui.sky-crafting.com/notices.txt) for the adapted optics and fonts.

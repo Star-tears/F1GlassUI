@@ -6,7 +6,7 @@ import { notices } from './notices'
 import { starters } from './starter'
 import { writeRegistry } from './component-sources'
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, readdirSync, writeFileSync, readFileSync, rmSync, existsSync } from 'node:fs'
+import { mkdirSync, writeFileSync, readFileSync, rmSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { zipSync, type Zippable } from 'fflate'
 import { format } from 'prettier'
@@ -27,11 +27,17 @@ execFileSync('npm', ['pack', '--ignore-scripts', '--silent', '--pack-destination
 })
 starters(downloads)
 writeRegistry(pub)
+const license = readFileSync('LICENSE')
+const legal = join(pub, 'licenses')
+mkdirSync(legal, { recursive: true })
+writeFileSync(join(legal, 'MIT.txt'), license)
+for (const file of ['brand.txt', 'brand.zh-CN.txt'])
+  writeFileSync(join(legal, file), readFileSync(join('licenses', file)))
 for (const file of ['palette.css', 'session.css'])
   writeFileSync(join(downloads, file), readFileSync('web/' + file))
 // Plain-text viewers may guess a legacy encoding when static hosts omit the charset.
 writeFileSync(join(pub, 'notices.txt'), '\uFEFF' + notices(), 'utf8')
-const symbols: Zippable = {}
+const symbols: Zippable = { LICENSE: license }
 for (const name of iconNames) {
   const svg = renderToStaticMarkup(createElement(Icons[name], { size: 24 })).replace(
     / data-f1-icon="[^"]*"/,
@@ -42,7 +48,8 @@ for (const name of iconNames) {
 writeFileSync(join(downloads, 'f1glass-icons.zip'), zipSync(symbols))
 const zip: Zippable = {}
 for (const name of ['f1glass-ui', 'f1glass-agent']) {
-  const files: Zippable = {}
+  const files: Zippable = { [name + '/LICENSE']: license }
+  zip[name + '/LICENSE'] = license
   for (const path of ['SKILL.md', 'agents/openai.yaml', 'references/zh-CN.md']) {
     files[name + '/' + path] = readFileSync('skills/' + name + '/' + path)
     zip[name + '/' + path] = files[name + '/' + path]
@@ -52,13 +59,15 @@ for (const name of ['f1glass-ui', 'f1glass-agent']) {
 writeFileSync(join(downloads, 'skills.zip'), zipSync(zip))
 writeFileSync(
   join(downloads, 'scenes.zip'),
-  zipSync(
-    Object.fromEntries(
-      readdirSync(join(pub, 'images'))
-        .filter((f) => f.endsWith('.svg'))
-        .map((f) => ['images/' + f, readFileSync(join(pub, 'images', f))]),
+  zipSync({
+    LICENSE: license,
+    ...Object.fromEntries(
+      ['mist', 'ember', 'ocean'].map((scene) => {
+        const file = 'images/' + scene + '.svg'
+        return [file, readFileSync(join(pub, file))]
+      }),
     ),
-  ),
+  }),
 )
 
 const program = ts.createProgram(['src/index.ts', 'web/demos/basic.tsx', 'web/demos/agent.tsx'], {
@@ -384,6 +393,7 @@ const introduction = `# F1GlassUI ${version}
 
 > React 18.3 / 19 UI library with liquid glass controls, SVG icons and agent interactions. Import f1glass-ui/styles.css once for the glass skin. For localized strings, wrap in F1Provider with locale="zh" or "en".
 
+- [MIT license](/licenses/MIT.txt) for the code, docs, examples, icons and skills. [Brand assets](/licenses/brand.txt) are reserved. [Third-party notices](/notices.txt).
 - [Installation](/docs/installation/): npm install f1glass-ui or npm install ./${archive}
 - [Composition](/docs/installation/#compose): import individual parts, copy editable TSX with npx f1glass-ui add dialog, or build from f1glass-ui/headless without the glass styles.
 - [shadcn registry](/r/registry.json)

@@ -6,6 +6,11 @@ import { unzipSync } from 'fflate'
 
 const root = resolve('site')
 const read = (file) => readFileSync(join(root, file), 'utf8')
+const license = readFileSync('LICENSE', 'utf8')
+assert.match(license, /^MIT License\s+Copyright \(c\) 2026 Star-tears/)
+assert.equal(read('licenses/MIT.txt'), license)
+for (const file of ['brand.txt', 'brand.zh-CN.txt'])
+  assert.equal(read('licenses/' + file), readFileSync('licenses/' + file, 'utf8'))
 // These faces determine the first layout. Check the actual built stylesheet
 // so a bundler change can't quietly move the fonts back to late requests.
 const home = new JSDOM(read('index.html')).window.document
@@ -51,6 +56,7 @@ for (const entry of index.components) {
     assert.equal(type, 'registry:ui')
     assert.match(path, /^ui\/_?[a-z0-9-]+\.tsx$/)
     assert(content.startsWith("'use client'"), path)
+    assert(content.includes(license.trim()), 'Missing MIT notice in ' + path)
     for (const [, module] of content.matchAll(/from ['"]([^'"]+)['"]/g)) {
       if (module.startsWith('./'))
         assert(paths.has('ui/' + module.slice(2) + '.tsx'), path + ' → ' + module)
@@ -80,6 +86,11 @@ for (const file of readdirSync(root, { recursive: true }).filter((f) => f.endsWi
   assert.equal(doc.documentElement.lang, locale === 'en' ? 'en' : 'zh-CN', file)
   assert.equal(doc.querySelectorAll('main').length, 1, file)
   assert.equal(doc.querySelectorAll('h1').length, 1, file)
+  assert(doc.querySelector('footer a[href="/licenses/MIT.txt"]'), file)
+  assert(
+    doc.querySelector('footer a[href="/licenses/brand' + (locale === 'zh' ? '.zh-CN' : '') + '.txt"]'),
+    file,
+  )
   assert(doc.title.includes('F1GlassUI'), file)
   assert(doc.querySelector('meta[name=description]')?.content, file)
   for (const lang of ['en', 'zh-CN', 'x-default']) {
@@ -189,7 +200,19 @@ for (const dir of ['.', 'docs']) {
 }
 const icons = unzipSync(readFileSync(join(root, 'downloads/f1glass-icons.zip')))
 const sprite = await import('../dist/icons.js')
-assert.equal(Object.keys(sprite).length, Object.keys(icons).length)
+assert.equal(Buffer.from(icons.LICENSE).toString(), license)
+assert.equal(
+  Object.keys(sprite).length,
+  Object.keys(icons).filter((name) => name.endsWith('.svg')).length,
+)
+const scenes = unzipSync(readFileSync(join(root, 'downloads/scenes.zip')))
+assert.equal(Buffer.from(scenes.LICENSE).toString(), license)
+assert.deepEqual(Object.keys(scenes).sort(), [
+  'LICENSE',
+  'images/ember.svg',
+  'images/mist.svg',
+  'images/ocean.svg',
+])
 const xml = new JSDOM('')
 const parser = new xml.window.DOMParser()
 for (const name of Object.keys(sprite)) {
@@ -205,6 +228,8 @@ assert(notices.includes(readFileSync('licenses/liquid-glass.txt', 'utf8').trim()
 const skills = unzipSync(readFileSync(join(root, 'downloads/skills.zip')))
 for (const name of ['f1glass-ui', 'f1glass-agent']) {
   const individual = unzipSync(readFileSync(join(root, 'downloads/' + name + '-skill.zip')))
+  assert.equal(Buffer.from(individual[name + '/LICENSE']).toString(), license)
+  assert.deepEqual(individual[name + '/LICENSE'], skills[name + '/LICENSE'])
   for (const path of ['SKILL.md', 'agents/openai.yaml', 'references/zh-CN.md']) {
     const file = name + '/' + path
     assert.equal(Buffer.from(skills[file]).toString(), readFileSync('skills/' + file, 'utf8'))
@@ -234,11 +259,14 @@ for (const lang of ['zh', 'en']) {
       starterCode.get(lang + path.split('/')[1]),
       'Quick start and downloaded starter must show the same source in ' + lang,
     )
+  assert.equal(Buffer.from(files[name + '/LICENSE']).toString(), license)
+  assert(!Object.keys(files).some((path) => /\.(webp|avif|woff2)$|\/mark\.svg$/.test(path)))
   assert(
-    Buffer.from(files[name + '/public/images/caustic.webp']).equals(
-      readFileSync(join(root, 'images/caustic.webp')),
-    ),
+    Buffer.from(files[name + '/src/style.css'])
+      .toString()
+      .includes('/images/ocean.svg'),
   )
+  assert.deepEqual(files[name + '/public/images/ocean.svg'], scenes['images/ocean.svg'])
 }
 console.log(
   pages.size +

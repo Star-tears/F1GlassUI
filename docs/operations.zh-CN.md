@@ -92,7 +92,7 @@ npm run verify:site
 npm run bundle:site
 ```
 
-托管时提供 `site/` 内的内容，或在站点根目录解压 `release/0.4.0/f1glass-ui-site-0.4.0.zip`。静态服务需要支持各目录的 `index.html` 和根目录的 `404.html`。带内容哈希的 `assets/` 可以长缓存，HTML、示例索引与下载物使用重新验证。支持 `_headers` 的静态服务可以读取构建自带的缓存配置。
+托管时提供 `site/` 内的内容，或在站点根目录解压 `release/0.4.1/f1glass-ui-site-0.4.1.zip`。静态服务需要支持各目录的 `index.html` 和根目录的 `404.html`。带内容哈希的 `assets/` 可以长缓存，HTML、示例索引与下载物使用重新验证。支持 `_headers` 的静态服务可以读取构建自带的缓存配置。
 
 官网的 `downloads/` 包含安装包、起步工程、图标、Skills 和示例素材。`r/` 包含可安装的组件源码。私有 GitHub 权限不会自动延伸到独立的静态托管目录，验收期间应将访问限制在本地或受控环境中。对外开放前确认下载范围及授权。
 

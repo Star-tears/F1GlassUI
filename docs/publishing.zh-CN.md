@@ -6,7 +6,7 @@
 
 `f1glass-ui` 是[不带作用域的公开包](https://docs.npmjs.com/creating-and-publishing-unscoped-public-packages/)。上传后，任何人都可以下载安装包，包括组件实现、可编辑的 TSX、CSS、字体、图标、CLI、Skills 和随包文档。GitHub 仓库可以保持私有。发布流程不会部署官网。
 
-当前版本见 `package.json`。项目沿用原来的 `UNLICENSED` 标记。首次发布前请核对包内文件和授权意图，保留 `licenses/` 与字体对应的许可文件。项目不会自动选择开源许可证。
+从 `0.4.1` 起，组件库采用 [MIT 许可证](../LICENSE)。发布时保留根目录的 `LICENSE`、`licenses/` 中的[品牌资产说明](../licenses/brand.zh-CN.txt)与第三方许可，以及字体随附的 OFL 声明。官网专属图片和字标字体不随 npm 包发布。
 
 ## 一次完整的本地演练
 
@@ -44,8 +44,8 @@ GitHub 托管的发布任务通过 OIDC 申请短期凭证，无需设置 `NPM_T
 
 - PR 和手动运行 CI 会验证并归档。推送到 `main` 还会部署官网。它们没有发布用的 `id-token: write` 权限。
 - 如需演练发布，在 `main` 上手动运行 **Publish to npm**。它会下载并核对 CI 产物，执行 `npm publish --dry-run --offline`，不会申请 OIDC 凭证或上传包。
-- 维护者在已合并、已验证的提交上创建与 `package.json` 一致的标签，例如 `v0.4.0`。推送标签会触发真实发布。版本不匹配会在上传前失败。
-- 发布工作流复用完整 CI。单独的发布任务只下载当前运行的压缩包，核对文件名和 SHA-256 后执行 `npm publish`。正式版本使用 `latest`，预发布版本如 `v0.4.0-beta.1` 使用 `next`。
+- 维护者在已合并、已验证的提交上创建与 `package.json` 一致的标签，例如 `v0.4.1`。推送标签会触发真实发布。版本不匹配会在上传前失败。
+- 发布工作流复用完整 CI。单独的发布任务只下载当前运行的压缩包，核对文件名和 SHA-256 后执行 `npm publish`。正式版本使用 `latest`，预发布版本如 `v0.4.1-beta.1` 使用 `next`。
 
 发布后，`Verify public npm download` 会通过发布标签从官方源拉取包并校验 SHA-256。npm 处理期间可能会暂时返回旧版本，工作流会等待并重试。手动演练已发布的版本时，勾选 `verify_public_package` 可执行相同的只读检查。
 

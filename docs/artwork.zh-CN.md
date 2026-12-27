@@ -2,6 +2,8 @@
 
 [English](artwork.md) · **简体中文** · [设计说明](design.zh-CN.md)
 
+官网专属素材的范围见[品牌资产说明](../licenses/brand.zh-CN.txt)。90 枚界面图标和三个 SVG 示例场景采用 [MIT 许可证](../LICENSE)。
+
 以下静态背景由内置 ImageGen 生成，在 `web/public/images/` 中以 AVIF 和 WebP 提供。顶栏、正文、控件、折射效果和图标均独立渲染。首页标题使用 `web/public/fonts/f1glass-display.woff2` 中的定制斜体字形。使用组件库无需引入这些官网素材。
 
 | 文件                                          | 使用位置                           |
@@ -13,7 +15,7 @@
 
 品牌图形位于 `web/public/mark.svg`。90 枚 React 图标的 SVG 路径在 `src/icons.tsx` 中独立绘制。以下提示词按生成时的原文保留。
 
-[英文首页](previews/home.webp)和[中文首页](previews/home.zh-CN.webp)来自 Ego Browser 中实际运行的生产构建。
+[英文首页](https://github.com/Star-tears/F1GlassUI/blob/main/docs/previews/home.webp)和[中文首页](https://github.com/Star-tears/F1GlassUI/blob/main/docs/previews/home.zh-CN.webp)来自 Ego Browser 中实际运行的生产构建。
 
 README 的中英文横幅各有深浅两版，保存在 `.github/assets/`。项目名使用官网标题字体，开关、主题选择器和按钮使用组件库实际渲染，搭配首页玻璃背景后由 Ego Browser 截图。
 

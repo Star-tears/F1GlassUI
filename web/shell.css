@@ -466,14 +466,21 @@ svg {
     transform: translateY(8px);
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 620px) {
   .foot-end {
-    flex-direction: column;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 4px 8px;
   }
   .foot-end a {
+    min-height: 34px;
     padding: 0;
     border: 0;
+  }
+}
+@media (max-width: 360px) {
+  .foot-end a > svg {
+    display: none;
   }
 }
 .missing {

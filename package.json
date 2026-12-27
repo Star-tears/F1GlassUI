@@ -1,8 +1,8 @@
 {
   "name": "f1glass-ui",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Composable React components with headless primitives, liquid glass styles, SVG icons and agent workflows",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "homepage": "https://f1glass-ui.sky-crafting.com",
   "repository": {
     "type": "git",
@@ -61,8 +61,9 @@
     "scripts/ui.mjs",
     "README.md",
     "README.zh-CN.md",
-    "docs",
-    "licenses"
+    "docs/*.md",
+    "licenses",
+    "LICENSE"
   ],
   "scripts": {
     "dev": "vite --host 127.0.0.1",

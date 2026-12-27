@@ -14,6 +14,7 @@
 </div>
 
 <p align="center">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-242933"></a>
   <a href="https://www.npmjs.com/package/f1glass-ui"><img alt="npm" src="https://img.shields.io/npm/v/f1glass-ui?color=e32429&amp;logo=npm&amp;logoColor=white"></a>
   <a href="https://github.com/Star-tears/F1GlassUI/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Star-tears/F1GlassUI/ci.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white"></a>
   <a href="https://f1glass-ui.sky-crafting.com/zh/docs/installation/"><img alt="React 18.3.1 &amp; 19" src="https://img.shields.io/badge/React-18.3.1%20%7C%2019-087EA4?logo=react&amp;logoColor=white"></a>
@@ -267,4 +268,8 @@ npm run dev
 
 ## 许可
 
-F1GlassUI 当前标记为 `UNLICENSED`。字体和光学代码的第三方许可见[署名与许可清单](https://f1glass-ui.sky-crafting.com/notices.txt)。
+Copyright © 2026 Star-tears
+
+原创代码、文档、示例、图标、CLI 和项目技能采用 [MIT 许可证](LICENSE)。可在商业和闭源项目中使用。复制或分发软件及其实质性部分时，请保留版权声明与许可文本。
+
+品牌名称、Logo、专属字标和官网视觉素材单独保留权利，范围见[品牌资产说明](licenses/brand.zh-CN.txt)。改编的光学代码和第三方字体沿用[各自的许可](https://f1glass-ui.sky-crafting.com/notices.txt)。

@@ -7,6 +7,7 @@ import { catalog, github, version } from '../web/catalog'
 type Source = { content: string; dependencies: string[] }
 type Sources = { version: string; components: Record<string, string[]>; sources: Record<string, Source> }
 const manifest = 'dist/registry.json'
+const license = readFileSync('LICENSE', 'utf8').trim()
 
 // Parse module specifiers only. Leave comments, string literals and application code intact.
 function toSource(file: string): Source {
@@ -25,7 +26,11 @@ function toSource(file: string): Source {
     const path = local ? './' + local[1] : 'f1glass-ui/' + shared![1]
     content = content.slice(0, spec.getStart(source)) + "'" + path + "'" + content.slice(spec.getEnd())
   }
-  return { content, dependencies: [...dependencies].sort() }
+  // Keep the client directive first. Both the CLI and shadcn copy this text.
+  return {
+    content: content.trimEnd() + '\n\n/*\n' + license + '\n*/\n',
+    dependencies: [...dependencies].sort(),
+  }
 }
 
 export function buildSources() {

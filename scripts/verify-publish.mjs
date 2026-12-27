@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'))
 const { name, version } = pkg
 const registry = 'https://registry.npmjs.org/'
 assert.equal(name, 'f1glass-ui')
@@ -14,7 +15,9 @@ assert(!pkg.private, 'A private package cannot be published to npm')
 assert.equal(pkg.publishConfig.registry, registry)
 assert.equal(pkg.publishConfig.access, 'public')
 assert.equal(pkg.repository.url, 'git+https://github.com/Star-tears/F1GlassUI.git')
-assert.equal(JSON.parse(readFileSync('package-lock.json', 'utf8')).packages[''].version, version)
+assert.equal(lock.packages[''].version, version)
+assert.equal(pkg.license, 'MIT')
+assert.equal(lock.packages[''].license, pkg.license)
 const release = process.env.GITHUB_REF_TYPE === 'tag'
 if (release)
   assert.equal(process.env.GITHUB_REF_NAME, 'v' + version, 'Git tag must equal v + package.json version')
@@ -54,11 +57,13 @@ assert.equal(result.integrity, 'sha512-' + createHash('sha512').update(bytes).di
 const paths = new Set(result.files.map((file) => file.path))
 for (const file of paths) {
   assert(
-    /^(?:dist\/|skills\/|licenses\/|docs\/|scripts\/(?:ui|skills)\.mjs$|README(?:\.zh-CN)?\.md$|package\.json$)/.test(
+    /^(?:dist\/|skills\/|licenses\/|docs\/[^/]+\.md$|scripts\/(?:ui|skills)\.mjs$|README(?:\.zh-CN)?\.md$|package\.json$|LICENSE$)/.test(
       file,
     ),
     'Unexpected file: ' + file,
   )
+  assert(!/\.(?:webp|avif)$|f1glass-display\.woff2$|\/mark\.svg$/.test(file), 'Reserved asset: ' + file)
+  if (file.endsWith('.woff2')) assert(paths.has(file.replace(/\.woff2$/, '.LICENSE.txt')), file)
   assert(
     !/(^|\/)(?:\.|node_modules\/)|\.(?:tgz|zip|pem|key)$/.test(file),
     'Unsafe archive entry: ' + file,
@@ -79,7 +84,14 @@ for (const target of Object.values(pkg.exports)) {
     }
   }
 }
-for (const file of ['dist/registry.json', 'licenses/liquid-glass.txt', 'README.md'])
+for (const file of [
+  'LICENSE',
+  'dist/registry.json',
+  'licenses/liquid-glass.txt',
+  'licenses/brand.txt',
+  'licenses/brand.zh-CN.txt',
+  'README.md',
+])
   assert(paths.has(file), file)
 if (process.env.GITHUB_OUTPUT)
   appendFileSync(

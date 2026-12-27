@@ -2,6 +2,8 @@
 
 **English** · [简体中文](artwork.zh-CN.md) · [Design notes](design.md)
 
+The [brand policy](../licenses/brand.txt) identifies the reserved artwork. The 90 UI icons and three SVG sample scenes use the [MIT License](../LICENSE).
+
 The built-in ImageGen tool produced the still images below. AVIF and WebP versions live in `web/public/images/`. The header, text, controls, refraction effects and icons are rendered separately. The homepage uses custom italic lettering from `web/public/fonts/f1glass-display.woff2` for its title. The component library works without these site assets.
 
 | Files                                         | Application                                             |
@@ -11,7 +13,7 @@ The built-in ImageGen tool produced the still images below. AVIF and WebP versio
 | `caustic.webp`                                | Optical texture behind live examples and theme controls |
 | `glass-light.webp`, `glass-dark.webp`         | Glass stack used in the theme link and sharing preview  |
 
-The [English](previews/home.webp) and [Chinese](previews/home.zh-CN.webp) homepage screenshots were captured from the built site in Ego Browser.
+The [English](https://github.com/Star-tears/F1GlassUI/blob/main/docs/previews/home.webp) and [Chinese](https://github.com/Star-tears/F1GlassUI/blob/main/docs/previews/home.zh-CN.webp) homepage screenshots were captured from the built site in Ego Browser.
 
 The light and dark README banners in `.github/assets/` are Ego Browser captures of the library’s switch, theme selector and buttons over the homepage ribbons. The wordmark uses the display font.
 

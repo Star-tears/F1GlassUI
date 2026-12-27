@@ -1,0 +1,26 @@
+F1GlassUI 品牌与视觉素材
+Copyright (c) 2026 Star-tears
+
+项目根目录 LICENSE 中的 MIT 许可证适用于 F1GlassUI 的原创软件、文档、
+示例、起步工程代码、命令行工具、项目技能、界面图标和 mist.svg、ember.svg、
+ocean.svg 三个示例场景。遵守 MIT 许可条款即可用于商业项目。
+
+保留权利的素材
+
+Star-tears 保留其对以下品牌资产享有的全部权利。这些资产不在项目的 MIT
+许可范围内，即使它们出现在构建后的站点、截图或压缩包中。
+
+- 用作品牌标识的 F1GlassUI 名称、标志和专属字标，包括 web/public/mark.svg
+  和 web/public/fonts/f1glass-display.woff2。
+- web/public/images/ 目录中的官网视觉素材，包括 ribbon-*.avif、
+  ribbon-*.webp、glass-*.webp 和 caustic.webp。
+- .github/assets/ 中的 README 横幅和 docs/previews/ 中的官网预览图。
+
+MIT 许可证不授予商标权，也不授权将其他产品宣称为 F1GlassUI 官方产品，
+或暗示其获得了 F1GlassUI 的赞助或认可。可以使用 F1GlassUI 名称指明所用
+组件库、说明兼容性和署名。发布自己的品牌站点或产品时，请使用自己的标识
+和视觉素材。如需使用上述保留资产，请通过项目仓库联系 Star-tears。
+https://github.com/Star-tears/F1GlassUI
+
+本说明不限制使用者依照 MIT 许可证或适用法律享有的权利。第三方名称、商标、
+字体和代码仍受各自的权利及许可条款约束。

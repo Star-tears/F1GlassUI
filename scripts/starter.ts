@@ -26,6 +26,7 @@ export function starters(folder: string) {
     add('package.json', {
       name,
       version,
+      license: 'MIT',
       private: true,
       type: 'module',
       scripts: { dev: 'vite', build: 'tsc --noEmit && vite build' },
@@ -77,7 +78,7 @@ createRoot(document.getElementById('root')!).render(<App />)`,
     add(
       'src/style.css',
       `body { margin:0; display:grid; min-height:100dvh; place-items:center;
-  background: linear-gradient(140deg, #070c2159, #18243847), #101218 url('/images/caustic.webp') center / cover no-repeat;
+  background: linear-gradient(140deg, #070c2159, #18243847), #101218 url('/images/ocean.svg') center / cover no-repeat;
 }
 #root { width:min(420px,90vw); }`,
     )
@@ -95,7 +96,7 @@ createRoot(document.getElementById('root')!).render(<App />)`,
         : '# F1GlassUI starter\n\nUse Node.js 24. Run `npm install` and `npm run dev` in this directory. Edit `src/App.tsx`.\n\nThis project includes the library archive. See `examples/Headless.tsx` for the primitive API. Run `npx f1glass-ui add dialog` to copy editable source to `src/components/ui`. Run `npx --no-install f1glass-skills add all` for both optional skills. The optional `examples/AgentChat.tsx` needs a plain-text `/api/chat` endpoint.',
     )
     files[name + '/' + archive] = readFileSync(join(folder, archive))
-    files[name + '/public/images/caustic.webp'] = readFileSync('web/public/images/caustic.webp')
+    files[name + '/LICENSE'] = readFileSync('LICENSE')
     for (const scene of ['mist', 'ember', 'ocean']) {
       const path = 'public/images/' + scene + '.svg'
       files[name + '/' + path] = readFileSync('web/' + path)

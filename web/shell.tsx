@@ -278,7 +278,15 @@ function SiteFooter() {
         </div>
       </div>
       <div className="wrap foot-end">
-        <span>© 2026 F1GlassUI</span>
+        <span>© 2026 Star-tears</span>
+        <a href="/licenses/MIT.txt" target="_blank" rel="noreferrer">
+          {t('MIT 许可', 'MIT License')}
+          <ArrowUpRight size={13} />
+        </a>
+        <a href={t('/licenses/brand.zh-CN.txt', '/licenses/brand.txt')} target="_blank" rel="noreferrer">
+          {t('品牌资产', 'Brand assets')}
+          <ArrowUpRight size={13} />
+        </a>
         <a href="/notices.txt" target="_blank" rel="noreferrer">
           {t('第三方许可', 'Third-party notices')}
           <ArrowUpRight size={13} />

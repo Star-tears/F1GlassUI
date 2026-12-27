@@ -42,6 +42,10 @@ async function install() {
         errorOnExist: true,
       })
     }
+    await cp(new URL('../LICENSE', import.meta.url), join(dest, 'LICENSE'), {
+      force: false,
+      errorOnExist: true,
+    })
     console.log('Added ' + dest)
   }
 }
