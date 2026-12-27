@@ -7,6 +7,7 @@ export const github = 'https://github.com/Star-tears/F1GlassUI'
 export const archive = 'f1glass-ui-' + version + '.tgz'
 export const install = 'npm install f1glass-ui'
 export const installArchive = 'npm install ./' + archive
+export const installDialog = 'npx shadcn@latest add ' + pkg.homepage + '/r/dialog.json'
 
 export const groups = {
   actions: ['基础操作', 'Actions'],

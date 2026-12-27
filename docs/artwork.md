@@ -11,7 +11,9 @@ The built-in ImageGen tool produced the still images below. AVIF and WebP versio
 | `caustic.webp`                                | Optical texture behind live examples and theme controls |
 | `glass-light.webp`, `glass-dark.webp`         | Glass stack used in the theme link and sharing preview  |
 
-The [English](previews/home.webp) and [Chinese](previews/home.zh-CN.webp) README screenshots were captured from the built site in Ego Browser.
+The [English](previews/home.webp) and [Chinese](previews/home.zh-CN.webp) homepage screenshots were captured from the built site in Ego Browser.
+
+The light and dark README banners in `.github/assets/` are Ego Browser captures of the library’s switch, theme selector and buttons over the homepage ribbons. The wordmark uses the display font.
 
 The brand SVG is in `web/public/mark.svg`. The 90 React SVG components in `src/icons.tsx` use original paths. The following prompts are reproduced in their original language.
 

@@ -1,29 +1,73 @@
-# F1GlassUI
+<h1 align="center">
+  <a href="https://f1glass-ui.sky-crafting.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Star-tears/F1GlassUI/main/.github/assets/banner-dark.zh-CN.webp">
+      <img src="https://raw.githubusercontent.com/Star-tears/F1GlassUI/main/.github/assets/banner-light.zh-CN.webp" alt="F1GlassUI · 适用于 React 的液态玻璃组件库，展示自动同步、主题切换和新建项目按钮" width="100%">
+    </picture>
+  </a>
+</h1>
 
-[官网](https://f1glass-ui.1370443225.workers.dev/) · [English](README.md) · **简体中文** · [设计语言](docs/design.zh-CN.md) · [构建与回滚](docs/operations.zh-CN.md) · [验收记录](docs/verification.zh-CN.md) · [版本记录](docs/changes.zh-CN.md) · [发布到 npm](docs/publishing.zh-CN.md)
+<div align="center">
 
-F1GlassUI 提供可组合的 React 组件和无样式交互原语。可以直接使用液态玻璃外观，按需引入子组件，也可以把 TSX 源码复制到项目中自行修改。支持 TypeScript、React 18.3.1 和 React 19。
+[官网](https://f1glass-ui.sky-crafting.com/) &nbsp;·&nbsp; [快速开始](https://f1glass-ui.sky-crafting.com/docs/installation/) &nbsp;·&nbsp; [基础组件](https://f1glass-ui.sky-crafting.com/components/) &nbsp;·&nbsp; [Agent UI](https://f1glass-ui.sky-crafting.com/agents/) &nbsp;·&nbsp; [主题编辑器](https://f1glass-ui.sky-crafting.com/themes/) &nbsp;·&nbsp; [English](README.md)
 
-![F1GlassUI 中文首页与可操作的按钮、分段选择器和开关](docs/previews/home.zh-CN.webp)
+</div>
 
-| 内容     | 覆盖范围                                        |
-| -------- | ----------------------------------------------- |
-| 基础组件 | 64 个，涵盖表单、导航、浮层、展示与反馈         |
-| Agent UI | 32 个，涵盖对话、流式响应、工具审批、任务与产物 |
-| 图标     | 90 枚原创 SVG，可调线宽、副面透明度和强调色     |
-| Skills   | 两份本地技能，用于搭建界面和接入智能体          |
+<p align="center">
+  <a href="https://www.npmjs.com/package/f1glass-ui"><img alt="npm" src="https://img.shields.io/npm/v/f1glass-ui?color=e32429&amp;logo=npm&amp;logoColor=white"></a>
+  <a href="https://github.com/Star-tears/F1GlassUI/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Star-tears/F1GlassUI/ci.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white"></a>
+  <a href="https://f1glass-ui.sky-crafting.com/docs/installation/"><img alt="React 18.3.1 &amp; 19" src="https://img.shields.io/badge/React-18.3.1%20%7C%2019-087EA4?logo=react&amp;logoColor=white"></a>
+</p>
 
-## 安装
+**F1GlassUI** 提供 64 个基础组件、32 个 Agent 组件和 90 枚 SVG 图标。可以直接使用液态玻璃样式，也可以只引入交互逻辑，或把 TSX 源码复制到项目里修改。
 
-在已有 React 项目中使用相同版本的 React 和 React DOM。安装 npm 发布版时运行以下命令。
+## 快速开始
+
+在 React 项目中安装组件库。React 和 React DOM 需使用相同版本，支持 18.3.1 和 19。
 
 ```sh
 npm install f1glass-ui
 ```
 
-试用未发布版本时，先在仓库中运行 `npm ci` 和 `npm pack`。把生成的压缩包放在应用的 package.json 旁，执行 `npm install ./f1glass-ui-0.4.0.tgz`。后续命令两种安装方式通用。
+先试试横幅里的「自动同步」开关。在应用入口引入一次样式即可，无需 Tailwind。
 
-## 组合组件
+```tsx
+'use client'
+
+import { F1Provider, Preference, Switch } from 'f1glass-ui'
+import { Cloud } from 'f1glass-ui/icons'
+import 'f1glass-ui/styles.css'
+
+export default function SyncPreference() {
+  return (
+    <F1Provider locale="zh" glass="liquid">
+      <Preference icon={<Cloud />} label="自动同步">
+        <Switch aria-label="自动同步" defaultChecked />
+      </Preference>
+    </F1Provider>
+  )
+}
+```
+
+把开关放在有纹理的背景上，拖动时可以看到折射。将 `glass` 改为 `"frosted"` 或 `"solid"`，即可切换为磨砂或不透明外观。
+
+[体验开关](https://f1glass-ui.sky-crafting.com/components/switch/#preview) · [对比三种材质](https://f1glass-ui.sky-crafting.com/docs/design/#glass) · [下载起步项目](https://f1glass-ui.sky-crafting.com/downloads/f1glass-starter-zh.zip)
+
+## 交互示例
+
+| 从这里开始                                                  | 可以试什么                                                                                                     |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| [基础组件](https://f1glass-ui.sky-crafting.com/components/) | 在[按钮预览](https://f1glass-ui.sky-crafting.com/components/button/#preview)中切换斜边和切角，复制对应的 JSX。 |
+| [Agent UI](https://f1glass-ui.sky-crafting.com/agents/)     | 在[工具审批示例](https://f1glass-ui.sky-crafting.com/docs/agent/)中允许或拒绝请求，查看导出结果。              |
+| [图标库](https://f1glass-ui.sky-crafting.com/icons/)        | 调整线宽、立体感和强调色，下载独立 SVG。                                                                       |
+| [主题编辑器](https://f1glass-ui.sky-crafting.com/themes/)   | 调整颜色和模糊强度，导出 CSS 变量。                                                                            |
+
+## 按需接入
+
+展开示例查看完整代码。
+
+<details>
+<summary><strong>组合对话框与按钮</strong></summary>
 
 从主入口或按组件名从子路径导入。玻璃外观只需在应用入口引入一次 CSS，无需 Tailwind。`asChild` 把行为、属性和 ref 传给唯一子元素。
 
@@ -68,7 +112,10 @@ export function Settings() {
 
 `TabsList`、`TabsTrigger`、`TabsContent` 等子组件也支持这种写法。已有的 `items`、`options`、`title` 和 `trigger` 简写仍可使用。组件页的“子组件”列出各部分的属性。
 
-## 无样式入口
+</details>
+
+<details>
+<summary><strong>用无样式组件搭建选项卡</strong></summary>
 
 直接使用 `f1glass-ui/headless` 时，由应用决定外观和弹层的挂载位置。以下示例不需要引入组件库的 CSS。可根据 `[data-state="active"]`、`:focus-visible` 和 `:disabled` 设置样式。
 
@@ -92,7 +139,10 @@ export function Session() {
 
 已有页面可用主入口的 `<Headless>` 包裹任意一组组件。它不增加 DOM 层级，会停用范围内的 F1 类名和玻璃特效，包括弹层。`<F1Provider unstyled>` 也可以保留本地化设置。通过 `className`、`data-slot` 和原生状态属性设置样式，嵌套 `<F1Provider unstyled={false}>` 可以恢复默认外观。
 
-## 添加可编辑的 TSX
+</details>
+
+<details>
+<summary><strong>用 CLI 或 shadcn 添加可编辑的 TSX</strong></summary>
 
 先安装包，再在应用目录运行内置命令。它从已安装的版本复制组件和相关依赖，不需要启动官网。
 
@@ -104,9 +154,16 @@ npx f1glass-ui add dialog button
 
 有 `src/` 时默认写入 `src/components/ui/`，否则写入 `components/ui/`。用 `--dir` 自定义路径，`add --all` 复制全部组件。已有同名文件会保留。把示例的导入路径改成 `./components/ui/dialog` 和 `./components/ui/button` 即可修改本地实现。共享交互、光学效果和图标仍通过 `f1glass-ui` 提供。
 
-使用 shadcn 的项目也可从本站的 [registry](http://127.0.0.1:5173/r/registry.json) 按 URL 添加组件。npm 对应版本发布后，在本机文档服务运行时可执行 `npx shadcn@latest add http://127.0.0.1:5173/r/dialog.json`。
+使用 shadcn 的项目也可以从[组件目录](https://f1glass-ui.sky-crafting.com/r/registry.json)安装对话框。
 
-## 创建玻璃面板
+```sh
+npx shadcn@latest add https://f1glass-ui.sky-crafting.com/r/dialog.json
+```
+
+</details>
+
+<details>
+<summary><strong>定制玻璃面板、字体和动效</strong></summary>
 
 ```tsx
 'use client'
@@ -131,14 +188,17 @@ export default function Workspace() {
 
 把面板放在有纹理的背景上可以看到折射。按住或拖动开关、滑块时，透镜会放大。设置 `glass="frosted"` 只保留模糊，设置 `glass="solid"` 使用不透明面板。浏览器不支持 GPU 透镜时保留 CSS 控件。[设计说明](docs/design.zh-CN.md)记录了光学实现、无障碍设置与原始 MIT 授权。
 
-对话框、抽屉等浮层默认带有进出场动画，传入 `animated={false}` 可关闭。可在[对话框预览](http://127.0.0.1:5173/components/dialog/#preview)中切换动画，复制或下载对应代码。
+对话框、抽屉等浮层默认带有进出场动画，传入 `animated={false}` 可关闭。可在[对话框预览](https://f1glass-ui.sky-crafting.com/components/dialog/#preview)中切换动画，复制或下载对应代码。
 
 - 在入口引入一次 `f1glass-ui/styles.css`，其中已包含设计变量。可选的 `f1glass-ui/fonts.css` 加载随包提供的 Geist 和 Chakra Petch 拉丁字体。中文使用系统字体。
 - 为现有设计系统单独使用变量时，可只引入 `f1glass-ui/tokens.css`。
 - 通过 `tokens={{ '--f1-accent': '#ed2423', '--f1-blur': '18px' }}` 作用于局部区域，Provider 会向浮层同步配置。
 - SVG 从 `f1glass-ui/icons` 具名导入，例如 `<Cloud size={24} strokeWidth={1.7} depth={0.15} />`。图标页还支持下载独立 SVG。
 
-## 接入智能体
+</details>
+
+<details>
+<summary><strong>为 AgentChat 接入流式回复</strong></summary>
 
 ```tsx
 'use client'
@@ -171,9 +231,12 @@ export function Preview() {
 
 只传 `transport` 可使用默认布局。在自定义子组件中调用 `useAgentChatContext()` 可以访问当前会话。完全自行渲染时可单独使用 `useAgentChat`。
 
-模型、工具、鉴权和请求处理由接入方负责。传输函数可以返回字符串或异步文本增量。`useAgentChat` 支持主动重试和取消。实际执行前应在服务端核对请求标识和授权。[本地工作流示例](http://127.0.0.1:5173/docs/agent/)可以试用允许、拒绝、停止和 CSV 导出。
+模型、工具、鉴权和请求处理由接入方负责。传输函数可以返回字符串或异步文本增量。`useAgentChat` 支持主动重试和取消。实际执行前应在服务端核对请求标识和授权。[交互示例](https://f1glass-ui.sky-crafting.com/docs/agent/)可以试用允许、拒绝、停止和 CSV 导出。
 
-## 安装项目技能
+</details>
+
+<details>
+<summary><strong>安装项目技能</strong></summary>
 
 在已经安装组件包的项目目录中执行以下命令。
 
@@ -187,29 +250,21 @@ npx --no-install f1glass-skills add all
 - [`$f1glass-ui`](skills/f1glass-ui/references/zh-CN.md) 创建双语设置抽屉，包含密度选择、玻璃开关和键盘导航。
 - [`$f1glass-agent`](skills/f1glass-agent/references/zh-CN.md) 接入现有的文本流，处理取消，并在导出文件前请求授权。
 
-## 本地查看
+</details>
 
-在源码仓库中使用 Node.js 24 和 npm。
+## 本地开发
+
+在仓库根目录使用 Node.js 24 和 npm。
 
 ```sh
 npm ci
 npm run dev
 ```
 
-打开 Vite 打印的本机地址。默认端口下，[中文首页](http://127.0.0.1:5173/)和[英文首页](http://127.0.0.1:5173/en/)共享相同示例。按 **⌘K** 或 **Ctrl+K** 搜索。
+打开 Vite 输出的地址，按 **⌘K** 或 **Ctrl+K** 搜索文档。运行 `npm run verify` 检查类型、测试、双语站点和 React 18、19 示例。
 
-[基础组件](http://127.0.0.1:5173/components/) · [Agent UI](http://127.0.0.1:5173/agents/) · [图标库](http://127.0.0.1:5173/icons/) · [主题编辑器](http://127.0.0.1:5173/themes/) · [Skills](http://127.0.0.1:5173/skills/)
+[设计说明](docs/design.zh-CN.md) · [构建与回滚](docs/operations.zh-CN.md) · [验收记录](docs/verification.zh-CN.md) · [版本记录](docs/changes.zh-CN.md) · [发布到 npm](docs/publishing.zh-CN.md)
 
-在[材质对照](http://127.0.0.1:5173/docs/design/#glass)中拖动透镜，观察文字边缘的折射。打开[按钮预览](http://127.0.0.1:5173/components/button/)，点击水滴菜单切换材质，链接与示例代码会同步更新。
+## 许可
 
-## 验收与打包
-
-```sh
-npm run verify
-npm run bundle:site
-npm run preview
-```
-
-`dist/` 存放组件库与类型，`site/` 存放双语静态官网。`release/0.4.0/` 包含经过校验的站点 ZIP、起步项目、SVG 图标与技能压缩包、组件包和校验清单。站点使用支持目录索引的独立域名根路径。[维护说明](docs/operations.zh-CN.md)介绍构建、域名元数据和回滚。构建过程不会发布站点或更改 DNS。
-
-新版本通过 GitHub Actions 验收并按版本标签发布。首次上传与后续 OIDC 配置见[发布指南](docs/publishing.zh-CN.md)。项目目前保留 `UNLICENSED` 标记，第三方字体和光学代码的许可随包提供。
+F1GlassUI 当前标记为 `UNLICENSED`。字体和光学代码的第三方许可见[署名与许可清单](https://f1glass-ui.sky-crafting.com/notices.txt)。

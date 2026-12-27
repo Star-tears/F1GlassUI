@@ -72,7 +72,7 @@ Check focus restoration, search, language switching, browser history, repeated n
 
 ## Website deployment
 
-After a push to `main`, GitHub Actions verifies the project, archives `site/` and deploys that exact artifact to [Cloudflare Workers](https://f1glass-ui.1370443225.workers.dev/en/). The deploy job skips commits that another push has superseded. Pull requests, manual checks and npm tags do not deploy the site.
+After a push to `main`, GitHub Actions verifies the project, archives `site/` and deploys that exact artifact to [Cloudflare Workers](https://f1glass-ui.sky-crafting.com/en/). The deploy job skips commits that another push has superseded. Pull requests, manual checks and npm tags do not deploy the site.
 
 The repository variable `SITE_URL` sets the HTTPS origin without a trailing slash for canonical links and the sitemap. Only `main` can use the `website` environment. It holds `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Scope the token to Individual Workers Editor on `f1glass-ui`. Keep both values out of Git.
 
@@ -80,10 +80,10 @@ To check the upload locally, run the build below and then `npx --no-install cf d
 
 ## Static hosting
 
-The default output uses root-relative links. To generate absolute canonical links and a sitemap, replace `https://ui.example.com` with your site's origin before building.
+The default output uses root-relative links. Set the production origin at build time to generate canonical links and a sitemap. Cloudflare manages the custom domain separately from the deployment credentials.
 
 ```sh
-SITE_URL=https://ui.example.com npm run build
+SITE_URL=https://f1glass-ui.sky-crafting.com npm run build
 npm run verify:site
 npm run bundle:site
 ```

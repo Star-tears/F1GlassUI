@@ -3,6 +3,7 @@
   "version": "0.4.0",
   "description": "Composable React components with headless primitives, liquid glass styles, SVG icons and agent workflows",
   "license": "UNLICENSED",
+  "homepage": "https://f1glass-ui.sky-crafting.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Star-tears/F1GlassUI.git"

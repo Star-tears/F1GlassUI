@@ -72,7 +72,7 @@ for (const locale of ['zh', 'en']) {
 
 ## 官网自动部署
 
-推送到 `main` 后，GitHub Actions 会验证项目、归档 `site/`，再将同一份产物部署到 [Cloudflare 上的官网](https://f1glass-ui.1370443225.workers.dev/)。如果已有更新的主线提交，旧任务会跳过部署。拉取请求、手动验证和 npm 版本标签不会部署官网。
+推送到 `main` 后，GitHub Actions 会验证项目、归档 `site/`，再将同一份产物部署到 [Cloudflare 上的官网](https://f1glass-ui.sky-crafting.com/)。如果已有更新的主线提交，旧任务会跳过部署。拉取请求、手动验证和 npm 版本标签不会部署官网。
 
 仓库变量 `SITE_URL` 填写不带末尾斜杠的 HTTPS 地址，用于生成规范链接和站点地图。GitHub 的 `website` 环境只允许 `main` 部署。将 `CLOUDFLARE_ACCOUNT_ID` 和 `CLOUDFLARE_API_TOKEN` 保存在该环境的 Secrets 中，令牌只授予 `f1glass-ui` 的 Individual Workers Editor 权限。请勿将这两个值提交到 Git。
 
@@ -80,10 +80,10 @@ for (const locale of ['zh', 'en']) {
 
 ## 静态托管准备
 
-默认产物使用根相对链接。要生成绝对规范链接和站点地图，请将示例中的 `https://ui.example.com` 替换为实际站点地址后再构建。
+默认产物使用根相对链接。构建时设置官网地址即可生成规范链接和站点地图。自定义域名在 Cloudflare 单独绑定，日常部署无需修改 DNS。
 
 ```sh
-SITE_URL=https://ui.example.com npm run build
+SITE_URL=https://f1glass-ui.sky-crafting.com npm run build
 npm run verify:site
 npm run bundle:site
 ```

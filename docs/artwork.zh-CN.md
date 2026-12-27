@@ -13,7 +13,9 @@
 
 品牌图形位于 `web/public/mark.svg`。90 枚 React 图标的 SVG 路径在 `src/icons.tsx` 中独立绘制。以下提示词按生成时的原文保留。
 
-README 中的[英文首页](previews/home.webp)和[中文首页](previews/home.zh-CN.webp)来自 Ego Browser 中实际运行的生产构建。
+[英文首页](previews/home.webp)和[中文首页](previews/home.zh-CN.webp)来自 Ego Browser 中实际运行的生产构建。
+
+README 的中英文横幅各有深浅两版，保存在 `.github/assets/`。项目名使用官网标题字体，开关、主题选择器和按钮使用组件库实际渲染，搭配首页玻璃背景后由 Ego Browser 截图。
 
 ## `web/public/images/ribbon-light.webp`
 

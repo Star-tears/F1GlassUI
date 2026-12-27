@@ -1,29 +1,73 @@
-# F1GlassUI
+<h1 align="center">
+  <a href="https://f1glass-ui.sky-crafting.com/en/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Star-tears/F1GlassUI/main/.github/assets/banner-dark.webp">
+      <img src="https://raw.githubusercontent.com/Star-tears/F1GlassUI/main/.github/assets/banner-light.webp" alt="F1GlassUI · Liquid glass components for React, with a switch, theme picker and button" width="100%">
+    </picture>
+  </a>
+</h1>
 
-[Website](https://f1glass-ui.1370443225.workers.dev/en/) · **English** · [简体中文](README.zh-CN.md) · [Design](docs/design.md) · [Build and rollback](docs/operations.md) · [Verification](docs/verification.md) · [Release notes](docs/changes.md) · [Publish to npm](docs/publishing.md)
+<div align="center">
 
-F1GlassUI is a collection of composable React components and unstyled primitives. Use the liquid glass skin, import individual parts, or copy editable TSX into your app. It supports TypeScript and React 18.3.1 and 19.
+[Website](https://f1glass-ui.sky-crafting.com/en/) &nbsp;·&nbsp; [Get started](https://f1glass-ui.sky-crafting.com/en/docs/installation/) &nbsp;·&nbsp; [Components](https://f1glass-ui.sky-crafting.com/en/components/) &nbsp;·&nbsp; [Agent UI](https://f1glass-ui.sky-crafting.com/en/agents/) &nbsp;·&nbsp; [Themes](https://f1glass-ui.sky-crafting.com/en/themes/) &nbsp;·&nbsp; [简体中文](README.zh-CN.md)
 
-![F1GlassUI homepage with live buttons, segmented controls and switches](docs/previews/home.webp)
+</div>
 
-| Collection | Included                                                                 |
-| ---------- | ------------------------------------------------------------------------ |
-| Core UI    | 64 components for forms, navigation, overlays, data display and feedback |
-| Agent UI   | 32 components for chat, streams, tool decisions, tasks and artifacts     |
-| Icons      | 90 original SVG components, with adjustable stroke, depth and accent     |
-| Skills     | Two local skills for building interfaces and connecting agents           |
+<p align="center">
+  <a href="https://www.npmjs.com/package/f1glass-ui"><img alt="npm" src="https://img.shields.io/npm/v/f1glass-ui?color=e32429&amp;logo=npm&amp;logoColor=white"></a>
+  <a href="https://github.com/Star-tears/F1GlassUI/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Star-tears/F1GlassUI/ci.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white"></a>
+  <a href="https://f1glass-ui.sky-crafting.com/en/docs/installation/"><img alt="React 18.3.1 &amp; 19" src="https://img.shields.io/badge/React-18.3.1%20%7C%2019-087EA4?logo=react&amp;logoColor=white"></a>
+</p>
 
-## Install
+**F1GlassUI** brings together 64 core components, 32 agent components and 90 SVG icons. Use the glass styles, bring your own CSS with headless primitives, or copy the TSX into your project.
 
-Use matching React and React DOM versions. For a release available on npm, run this in your app.
+## Quick start
+
+Install the package in a React app with matching versions of React and React DOM (18.3.1 or 19).
 
 ```sh
 npm install f1glass-ui
 ```
 
-To try an unpublished version, run `npm ci` and `npm pack` in a checkout. Put the archive beside your app's package.json and run `npm install ./f1glass-ui-0.4.0.tgz`. Both installation methods support the same CLI and imports.
+Try the auto-sync switch from the banner. Import the stylesheet once at the app root. Tailwind is optional.
 
-## Compose the parts
+```tsx
+'use client'
+
+import { F1Provider, Preference, Switch } from 'f1glass-ui'
+import { Cloud } from 'f1glass-ui/icons'
+import 'f1glass-ui/styles.css'
+
+export default function SyncPreference() {
+  return (
+    <F1Provider locale="en" glass="liquid">
+      <Preference icon={<Cloud />} label="Auto sync">
+        <Switch aria-label="Auto sync" defaultChecked />
+      </Preference>
+    </F1Provider>
+  )
+}
+```
+
+Drag the switch over a textured background to see the refraction. Set `glass` to `"frosted"` for blur or `"solid"` for an opaque surface.
+
+[Try the switch](https://f1glass-ui.sky-crafting.com/en/components/switch/#preview) · [Compare materials](https://f1glass-ui.sky-crafting.com/en/docs/design/#glass) · [Download the starter](https://f1glass-ui.sky-crafting.com/downloads/f1glass-starter-en.zip)
+
+## Explore the library
+
+| Collection                                                            | Try it in the browser                                                                                                                       |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Core components](https://f1glass-ui.sky-crafting.com/en/components/) | Change the [button shape](https://f1glass-ui.sky-crafting.com/en/components/button/#preview) from skewed to cut corners and copy the JSX.   |
+| [Agent UI](https://f1glass-ui.sky-crafting.com/en/agents/)            | Approve or decline a tool request in the [interactive workflow](https://f1glass-ui.sky-crafting.com/en/docs/agent/) and inspect the export. |
+| [Icons](https://f1glass-ui.sky-crafting.com/en/icons/)                | Adjust stroke, depth and accent color, then download an SVG.                                                                                |
+| [Theme editor](https://f1glass-ui.sky-crafting.com/en/themes/)        | Tune colors and blur, then export the CSS variables.                                                                                        |
+
+## Integration examples
+
+Expand an example for the full code.
+
+<details>
+<summary><strong>Compose a dialog with a button</strong></summary>
 
 Import from the main entry or a component subpath. For the glass skin, load the CSS once at your app boundary. Tailwind is optional. Use `asChild` to forward behavior, props and the ref to one child.
 
@@ -68,7 +112,10 @@ export function Settings() {
 
 Families such as `TabsList`, `TabsTrigger` and `TabsContent` follow the same pattern. Existing `items`, `options`, `title` and `trigger` presets remain available. Each component page documents its parts.
 
-## Headless primitives
+</details>
+
+<details>
+<summary><strong>Style headless tabs with your own CSS</strong></summary>
 
 Import `f1glass-ui/headless` for explicit control of markup, portal placement and styling. This example requires no F1 CSS. Style the triggers using `[data-state="active"]`, `:focus-visible` and `:disabled`.
 
@@ -92,7 +139,10 @@ export function Session() {
 
 For existing layouts, wrap any group from the main entry in `<Headless>`. It adds no DOM node and removes F1 classes and optical effects, including in portals. Use `<F1Provider unstyled>` to set the locale too. Apply your own `className`, target `data-slot` and native states, or opt back into the skin with a nested `<F1Provider unstyled={false}>`.
 
-## Add editable TSX
+</details>
+
+<details>
+<summary><strong>Copy editable TSX with the CLI or shadcn</strong></summary>
 
 After installing the package, run the bundled CLI in your app. It copies the selected components and local dependencies directly from the installed version. The documentation server can be offline.
 
@@ -104,9 +154,16 @@ npx f1glass-ui add dialog button
 
 The default is `src/components/ui/` if `src/` exists, otherwise `components/ui/`. Use `--dir` to change it or `add --all` for the full catalog. Existing files are kept. Change the imports to `./components/ui/dialog` and `./components/ui/button` to customize those local implementations. Keep `f1glass-ui` installed for shared behavior, optics and icons.
 
-Projects using shadcn can also install items from the [registry](http://127.0.0.1:5173/r/registry.json). With the docs running locally and the matching dependency published to npm, try `npx shadcn@latest add http://127.0.0.1:5173/r/dialog.json`.
+In a shadcn project, install the dialog from the [registry](https://f1glass-ui.sky-crafting.com/r/registry.json).
 
-## Build a glass panel
+```sh
+npx shadcn@latest add https://f1glass-ui.sky-crafting.com/r/dialog.json
+```
+
+</details>
+
+<details>
+<summary><strong>Customize a glass panel, fonts and motion</strong></summary>
 
 ```tsx
 'use client'
@@ -131,14 +188,17 @@ export default function Workspace() {
 
 Place glass over a textured surface to see the refraction. Press and drag a switch or slider to see the lens expand. Use `glass="frosted"` for blur alone or `glass="solid"` for opaque panels. CSS controls remain available when GPU lenses are unsupported. The [design notes](docs/design.md) describe the optics, accessibility settings and original MIT attribution.
 
-Dialogs, drawers and other overlays animate on entry and exit by default. Pass `animated={false}` to disable both transitions. The [dialog preview](http://127.0.0.1:5173/en/components/dialog/#preview) lets you switch animations on or off and copy or download the matching code.
+Dialogs, drawers and other overlays animate on entry and exit by default. Pass `animated={false}` to disable both transitions. The [dialog preview](https://f1glass-ui.sky-crafting.com/en/components/dialog/#preview) lets you switch animations on or off and copy or download the matching code.
 
 - Import `f1glass-ui/styles.css` once. It includes the tokens. Optional `f1glass-ui/fonts.css` loads the bundled Geist and Chakra Petch Latin fonts.
 - Import `f1glass-ui/tokens.css` alone to use the variables with an existing design system.
 - Customize a subtree with `tokens={{ '--f1-accent': '#ed2423', '--f1-blur': '18px' }}`. The provider forwards tokens to portals.
 - Use named imports from `f1glass-ui/icons`. For example, `<Cloud size={24} strokeWidth={1.7} depth={0.15} />`. Each icon can also be saved as standalone SVG.
 
-## Connect an agent
+</details>
+
+<details>
+<summary><strong>Stream responses into AgentChat</strong></summary>
 
 ```tsx
 'use client'
@@ -171,9 +231,12 @@ export function Preview() {
 
 Pass only `transport` for the preset layout. Use `useAgentChatContext()` inside custom parts, or call `useAgentChat` directly to render your own UI.
 
-The host owns the model, tools, authentication and request handling. Provide a string or an async stream of visible text deltas. `useAgentChat` supports explicit retry and cancellation. Verify each approval against its request ID on the server. Try the [local workflow](http://127.0.0.1:5173/en/docs/agent/) to see approval, rejection, stop and CSV export.
+Your app supplies the model, tools and authentication. Provide a string or an async stream of visible text deltas. `useAgentChat` supports explicit retry and cancellation. Verify each approval against its request ID on the server. Try the [interactive workflow](https://f1glass-ui.sky-crafting.com/en/docs/agent/) to see approval, rejection, stop and CSV export.
 
-## Install project skills
+</details>
+
+<details>
+<summary><strong>Install project skills</strong></summary>
 
 Run these commands in an app that already has the package.
 
@@ -187,29 +250,21 @@ The installer preserves existing folders. It writes to `.agents/skills/` by defa
 - [`$f1glass-ui`](skills/f1glass-ui/SKILL.md) Build a bilingual settings drawer with density options, glass switches and keyboard navigation.
 - [`$f1glass-agent`](skills/f1glass-agent/SKILL.md) Connect our text stream, handle cancellation and request approval before exporting a file.
 
-## Explore locally
+</details>
 
-Use Node.js 24 and npm in a source checkout.
+## Local development
+
+From the repository root, use Node.js 24 and npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the address printed by Vite. At the default port, [the English site](http://127.0.0.1:5173/en/) and [the Chinese site](http://127.0.0.1:5173/) share the same examples. Search with **⌘K** or **Ctrl+K**.
+Open the URL printed by Vite. Press **⌘K** or **Ctrl+K** to search the docs. Run `npm run verify` to check types, tests, the bilingual site and React 18 and 19 examples.
 
-[Components](http://127.0.0.1:5173/en/components/) · [Agent UI](http://127.0.0.1:5173/en/agents/) · [Icon browser](http://127.0.0.1:5173/en/icons/) · [Theme editor](http://127.0.0.1:5173/en/themes/) · [Skills](http://127.0.0.1:5173/en/skills/)
+[Design notes](docs/design.md) · [Build and rollback](docs/operations.md) · [Verification](docs/verification.md) · [Release notes](docs/changes.md) · [Publish to npm](docs/publishing.md)
 
-Open the [glass comparison](http://127.0.0.1:5173/en/docs/design/#glass) and drag the lens across the text. In the [Button playground](http://127.0.0.1:5173/en/components/button/), choose a surface with the droplet menu. The URL and the code sample reflect the selected material.
+## License
 
-## Verify and package
-
-```sh
-npm run verify
-npm run bundle:site
-npm run preview
-```
-
-The library and declarations are in `dist/`. The bilingual static site is in `site/`. The verified site ZIP, starters, icon and skill downloads, package and checksums are in `release/0.4.0/`. Serve the site at the root of a static host with directory indexes. The [operations guide](docs/operations.md) covers builds, optional domain metadata and rollback. Building the site makes no deployment or DNS changes.
-
-GitHub Actions verifies changes and publishes matching version tags. See the [publishing guide](docs/publishing.md) for the first upload and OIDC setup. The project retains its existing `UNLICENSED` designation. The package includes separate notices for fonts and adapted optics.
+The package is marked `UNLICENSED`. See the [third-party notices](https://f1glass-ui.sky-crafting.com/notices.txt) for font and optics licenses.

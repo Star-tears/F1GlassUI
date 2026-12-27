@@ -26,7 +26,17 @@ import {
 } from 'f1glass-ui'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from 'f1glass-ui/headless'
 import { Code, DocsFrame, DocTitle, DownloadButton, Heading } from './docs-ui'
-import { agents, basics, github, guides, install, installArchive, archive, version } from './catalog'
+import {
+  agents,
+  basics,
+  github,
+  guides,
+  install,
+  installArchive,
+  installDialog,
+  archive,
+  version,
+} from './catalog'
 import { useText } from './i18n'
 import { useLocation, usePath } from './shell'
 import { DrawerDemo as DrawerSample, PreferenceDemo } from './demos/basic'
@@ -309,11 +319,11 @@ export function Settings() {
       </Code>
       <p>
         {t(
-          '已有 shadcn 项目也可以在 npm 版本发布后，用 shadcn add 安装每个详情页的 JSON。以下示例假设本站在本机的 5173 端口运行。',
-          'If your project uses shadcn, pass an item URL from the component page to shadcn add after the npm release. This example assumes the local site is on port 5173.',
+          '在已有的 shadcn 项目中，可以从官网直接安装对话框。其他组件的安装链接可在各自的详情页找到。',
+          'In a shadcn project, install the dialog directly from the registry. Each component page links to its own registry item.',
         )}
       </p>
-      <Code language="bash">npx shadcn@latest add http://127.0.0.1:5173/r/dialog.json</Code>
+      <Code language="bash">{installDialog}</Code>
       <a className="inline-doc-link" href="/r/registry.json" target="_blank" rel="noreferrer">
         {t('查看 shadcn 目录', 'Browse the shadcn registry')} <ArrowUpRight />
       </a>
