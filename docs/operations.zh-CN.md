@@ -4,7 +4,7 @@
 
 ## npm 发布
 
-查看[首次上传与 GitHub Actions 可信发布](publishing.zh-CN.md)。拉取请求和主线提交只做验证与打包。推送匹配包版本的 `v*` 标签会触发实际上传。
+查看[首次上传与 GitHub Actions 可信发布](publishing.zh-CN.md)。拉取请求会验证并打包。推送到 `main` 还会在验证通过后部署官网。推送匹配包版本的 `v*` 标签会触发实际上传。
 
 ## 本地开发
 
@@ -69,6 +69,14 @@ for (const locale of ['zh', 'en']) {
 `checkTabOverflow` 在 Tabs、Artifact 和 Drawer 中逐帧检查按压、回弹及键盘切换时的横向和纵向溢出，同时检查焦点轮廓和红线划出、收回的过渡。开启系统减少动效后，红线应直接切换。
 
 另行手测键盘搜索、焦点恢复、中英文切换和浏览器前进后退，确认属性编辑和代码同步。对授权示例分别尝试拒绝、停止、允许及下载。自动检查无法替代真实屏幕阅读器和不同浏览器引擎下的评估。
+
+## 官网自动部署
+
+推送到 `main` 后，GitHub Actions 会验证项目、归档 `site/`，再将同一份产物部署到 [Cloudflare 上的官网](https://f1glass-ui.1370443225.workers.dev/)。如果已有更新的主线提交，旧任务会跳过部署。拉取请求、手动验证和 npm 版本标签不会部署官网。
+
+仓库变量 `SITE_URL` 填写不带末尾斜杠的 HTTPS 地址，用于生成规范链接和站点地图。GitHub 的 `website` 环境只允许 `main` 部署。将 `CLOUDFLARE_ACCOUNT_ID` 和 `CLOUDFLARE_API_TOKEN` 保存在该环境的 Secrets 中，令牌只授予 `f1glass-ui` 的 Individual Workers Editor 权限。请勿将这两个值提交到 Git。
+
+完成下方构建后，可以执行 `npx --no-install cf deploy ./site --dry-run` 在本机检查待上传内容。部署失败时查看 CI 的 deploy 任务。需要回滚时，在 Cloudflare 恢复上一版部署，并在下次部署前撤回主线上的对应改动。
 
 ## 静态托管准备
 

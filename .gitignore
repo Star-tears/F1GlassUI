@@ -11,6 +11,7 @@ coverage/
 !.env.example
 .vite/
 .wrangler/
+.cloudflare/
 .vercel/
 .local/
 web/public/downloads/

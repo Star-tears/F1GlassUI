@@ -4,7 +4,7 @@
 
 ## npm publishing
 
-See [first upload and GitHub Actions trusted publishing](publishing.md). Pull requests and main branch pushes only verify and archive the package. Pushing a matching `v*` version tag triggers a real upload.
+See [first upload and GitHub Actions trusted publishing](publishing.md). Pull requests verify the package. Pushes to `main` also deploy the verified website. Pushing a matching `v*` version tag triggers a real upload.
 
 ## Development
 
@@ -69,6 +69,14 @@ Each `checkTransitions` pass follows 107 links from the homepage. It checks the 
 `checkTabOverflow` samples both scroll axes during a press, spring return and keyboard navigation in Tabs, Artifact and Drawer. It checks the focus contour and both underline transitions. Reduced motion skips the transitions.
 
 Check focus restoration, search, language switching, browser history, repeated navigation, reduced motion, press lighting and prop editing manually. Inspect the approval example after declining, stopping and allowing an export. Test graphics fallbacks independently. Automated checks cover only some accessibility and rendering issues.
+
+## Website deployment
+
+After a push to `main`, GitHub Actions verifies the project, archives `site/` and deploys that exact artifact to [Cloudflare Workers](https://f1glass-ui.1370443225.workers.dev/en/). The deploy job skips commits that another push has superseded. Pull requests, manual checks and npm tags do not deploy the site.
+
+The repository variable `SITE_URL` sets the HTTPS origin without a trailing slash for canonical links and the sitemap. Only `main` can use the `website` environment. It holds `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Scope the token to Individual Workers Editor on `f1glass-ui`. Keep both values out of Git.
+
+To check the upload locally, run the build below and then `npx --no-install cf deploy ./site --dry-run`. Check the CI deploy job for errors. To roll back, restore the previous deployment in Cloudflare and revert the change on `main` before the next deployment.
 
 ## Static hosting
 
