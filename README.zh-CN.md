@@ -21,7 +21,7 @@ F1GlassUI 提供可组合的 React 组件和无样式交互原语。可以直接
 npm install f1glass-ui
 ```
 
-试用未发布版本时，先在仓库中运行 `npm ci` 和 `npm pack`。把生成的压缩包放在应用的 package.json 旁，执行 `npm install ./f1glass-ui-0.3.1.tgz`。后续命令两种安装方式通用。
+试用未发布版本时，先在仓库中运行 `npm ci` 和 `npm pack`。把生成的压缩包放在应用的 package.json 旁，执行 `npm install ./f1glass-ui-0.4.0.tgz`。后续命令两种安装方式通用。
 
 ## 组合组件
 
@@ -210,6 +210,6 @@ npm run bundle:site
 npm run preview
 ```
 
-`dist/` 存放组件库与类型，`site/` 存放双语静态官网。`release/0.3.1/` 包含经过校验的站点 ZIP、起步项目、SVG 图标与技能压缩包、组件包和校验清单。站点使用支持目录索引的独立域名根路径。[维护说明](docs/operations.zh-CN.md)介绍构建、域名元数据和回滚。构建过程不会发布站点或更改 DNS。
+`dist/` 存放组件库与类型，`site/` 存放双语静态官网。`release/0.4.0/` 包含经过校验的站点 ZIP、起步项目、SVG 图标与技能压缩包、组件包和校验清单。站点使用支持目录索引的独立域名根路径。[维护说明](docs/operations.zh-CN.md)介绍构建、域名元数据和回滚。构建过程不会发布站点或更改 DNS。
 
 新版本通过 GitHub Actions 验收并按版本标签发布。首次上传与后续 OIDC 配置见[发布指南](docs/publishing.zh-CN.md)。项目目前保留 `UNLICENSED` 标记，第三方字体和光学代码的许可随包提供。

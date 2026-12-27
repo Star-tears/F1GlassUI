@@ -2,6 +2,12 @@
 
 **English** · [简体中文](changes.zh-CN.md) · [README](../README.md) · [Rollback](operations.md)
 
+## 0.4.0 · December 27, 2026
+
+- `Button` and `IconButton` now accept `shape="skew"` or `shape="cut"`. Text buttons keep slanted sides. Standalone icon buttons now have top-left and bottom-right cuts. To keep the previous silhouette, set `shape="skew"` on those buttons. Groups still share one plate.
+- Send and Stop now use matching square controls with a full rectangular hit area. The default control heights are 26, 32 and 40px on desktop and 34, 40 and 46px on touch screens. Check any layouts that hard-code control heights.
+- Updated the `ArrowUpRight` icon and its link motion. The documentation site adds shape controls, sharper homepage artwork, a floating back-to-top button and UTF-8 third-party notices.
+
 ## 0.3.1 · December 26, 2026
 
 - Version tags trigger npm trusted publishing through GitHub Actions. The workflow downloads the public package and compares its SHA-256 digest with the tested CI artifact.

@@ -80,7 +80,7 @@ npm run verify:site
 npm run bundle:site
 ```
 
-Serve the contents of `site/` or extract `release/0.3.1/f1glass-ui-site-0.3.1.zip` at the host root. Enable directory indexes and use `404.html` for missing pages. Cache hashed files in `assets/` long term and revalidate HTML and downloads. A sample `_headers` file is included.
+Serve the contents of `site/` or extract `release/0.4.0/f1glass-ui-site-0.4.0.zip` at the host root. Enable directory indexes and use `404.html` for missing pages. Cache hashed files in `assets/` long term and revalidate HTML and downloads. A sample `_headers` file is included.
 
 The static directory contains the library package, starter ZIPs, icons, skill files, examples and installable TSX under `r/`. A private repository does not restrict access to a separate host. Choose the audience and access controls before deploying. No DNS or publication action is performed by the build.
 

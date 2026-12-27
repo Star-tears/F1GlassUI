@@ -21,7 +21,7 @@ Use matching React and React DOM versions. For a release available on npm, run t
 npm install f1glass-ui
 ```
 
-To try an unpublished version, run `npm ci` and `npm pack` in a checkout. Put the archive beside your app's package.json and run `npm install ./f1glass-ui-0.3.1.tgz`. Both installation methods support the same CLI and imports.
+To try an unpublished version, run `npm ci` and `npm pack` in a checkout. Put the archive beside your app's package.json and run `npm install ./f1glass-ui-0.4.0.tgz`. Both installation methods support the same CLI and imports.
 
 ## Compose the parts
 
@@ -210,6 +210,6 @@ npm run bundle:site
 npm run preview
 ```
 
-The library and declarations are in `dist/`. The bilingual static site is in `site/`. The verified site ZIP, starters, icon and skill downloads, package and checksums are in `release/0.3.1/`. Serve the site at the root of a static host with directory indexes. The [operations guide](docs/operations.md) covers builds, optional domain metadata and rollback. Building the site makes no deployment or DNS changes.
+The library and declarations are in `dist/`. The bilingual static site is in `site/`. The verified site ZIP, starters, icon and skill downloads, package and checksums are in `release/0.4.0/`. Serve the site at the root of a static host with directory indexes. The [operations guide](docs/operations.md) covers builds, optional domain metadata and rollback. Building the site makes no deployment or DNS changes.
 
 GitHub Actions verifies changes and publishes matching version tags. See the [publishing guide](docs/publishing.md) for the first upload and OIDC setup. The project retains its existing `UNLICENSED` designation. The package includes separate notices for fonts and adapted optics.

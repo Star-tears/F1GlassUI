@@ -44,7 +44,7 @@ The GitHub-hosted publish job uses OIDC for short-lived credentials and needs no
 
 - Pull requests, pushes to `main` and manual CI runs verify and archive the package without `id-token: write`.
 - To rehearse the release job, run **Publish to npm** manually on `main`. It downloads and checks the CI artifact and runs `npm publish --dry-run --offline` without OIDC or an upload.
-- Create a version tag such as `v0.3.1` on a reviewed commit. Pushing that tag triggers a real publish. It must match `package.json` exactly, including the leading `v` in the tag.
+- Create a version tag such as `v0.4.0` on a reviewed commit. Pushing that tag triggers a real publish. It must match `package.json` exactly, including the leading `v` in the tag.
 - The workflow runs CI again. An isolated job downloads the tarball from this run, checks its filename and SHA-256 digest, then publishes it. Stable versions use `latest` and prereleases such as `v0.4.0-beta.1` use `next`.
 
 After publication, `Verify public npm download` fetches the package from the registry by dist-tag and checks its SHA-256 digest. The job retries while npm processes the release. Select `verify_public_package` during a manual rehearsal to run the same read-only check for a version already on npm.
