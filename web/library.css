@@ -1,6 +1,24 @@
 .library-page {
   padding: var(--page-top) 0 48px;
-  min-height: 75vh;
+  min-height: calc(100svh - var(--header));
+}
+/* A filtered URL has no precomputed result set. Keep the heading and controls
+   available, but don't flash unrelated results before the first query. */
+[data-entry-filter] .library-page {
+  & .catalog-grid,
+  & .symbol-grid {
+    min-height: 180px;
+    background: repeating-linear-gradient(var(--plate) 0 30px, transparent 30px 46px) top left / 100%
+      180px no-repeat;
+  }
+  & .catalog-tile,
+  & .symbol-tile {
+    display: none;
+  }
+  & .view-switch > span,
+  & .gallery-next {
+    visibility: hidden;
+  }
 }
 .library-heading,
 .view-switch,
@@ -68,8 +86,12 @@
 }
 .view-switch > span {
   margin-right: 14px;
+  min-width: 6em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
-.view-switch > .f1-button[aria-pressed='true']::before {
+:root:not([data-entry-view='list']) .view-switch > .f1-button[aria-pressed='true']::before,
+[data-entry-view='list'] .view-switch > .f1-button:last-child::before {
   background: var(--f1-plate);
 }
 .filter-row {
@@ -108,25 +130,34 @@
 .filter-row button[aria-pressed='false']:hover::before {
   background-color: var(--f1-hover);
 }
-.catalog-grid {
+/* The static page includes both the preview and the description. Select
+   the requested layout before React takes over the view switch. */
+:root:not([data-entry-view='list']) .catalog-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 266px), 1fr));
   gap: var(--tile-gap);
+  & .catalog-go p {
+    display: none;
+  }
+  & .catalog-tile {
+    padding: 7px 7px 0;
+    border: 1px solid var(--line);
+    border-radius: var(--site-radius);
+    background: var(--page);
+    box-shadow: 0 1px 3px #0e1b3206;
+    transition: border-color var(--f1-quick);
+  }
+  & .catalog-tile:is(:hover, :focus-within) {
+    border-color: color-mix(in srgb, var(--f1-ink) 30%, transparent);
+  }
+  & .catalog-go {
+    min-height: 42px;
+    padding: 6px 9px;
+  }
 }
 .catalog-tile {
   position: relative;
   min-width: 0;
-}
-.catalog-grid .catalog-tile {
-  padding: 7px 7px 0;
-  border: 1px solid var(--line);
-  border-radius: var(--site-radius);
-  background: var(--page);
-  box-shadow: 0 1px 3px #0e1b3206;
-  transition: border-color var(--f1-quick);
-}
-.catalog-grid .catalog-tile:is(:hover, :focus-within) {
-  border-color: color-mix(in srgb, var(--f1-ink) 30%, transparent);
 }
 .catalog-tile:focus-within {
   outline: 2px solid var(--f1-focus);
@@ -251,10 +282,6 @@
   min-width: 0;
   flex-wrap: wrap;
 }
-.catalog-grid .catalog-go {
-  min-height: 42px;
-  padding: 6px 9px;
-}
 .catalog-go h2 {
   font-size: 13px;
   letter-spacing: -0.01em;
@@ -272,22 +299,40 @@
 .catalog-tile:hover .catalog-go > svg {
   color: var(--f1-accent-ink);
 }
-.catalog-list .catalog-tile {
-  border-bottom: 1px solid var(--line);
-}
-.catalog-list .catalog-go {
-  display: grid;
-  grid-template-columns: 240px 1fr auto;
-  padding: 12px 10px;
-  gap: 18px;
-}
-.catalog-list .catalog-go:hover {
-  background: var(--plate);
-}
-.catalog-list .catalog-go p {
-  font-size: var(--f1-text-md);
-  line-height: 1.55;
-  color: var(--soft);
+:is(.catalog-list, [data-entry-view='list'] .catalog-grid) {
+  & .catalog-stage {
+    display: none;
+  }
+  & .catalog-tile {
+    border-bottom: 1px solid var(--line);
+  }
+  & .catalog-go {
+    display: grid;
+    grid-template-columns: 240px 1fr auto;
+    padding: 12px 10px;
+    gap: 18px;
+  }
+  & .catalog-go:hover {
+    background: var(--plate);
+  }
+  & .catalog-go p {
+    font-size: var(--f1-text-md);
+    line-height: 1.55;
+    color: var(--soft);
+  }
+  @media (max-width: 760px) {
+    & .catalog-go {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px;
+    }
+    & .catalog-go p {
+      grid-column: 1/2;
+    }
+    & .catalog-go > svg {
+      grid-row: 1/2;
+      grid-column: 2/3;
+    }
+  }
 }
 .gallery-next {
   justify-content: flex-end;
@@ -311,17 +356,6 @@
     flex-wrap: wrap;
     gap: 12px;
     padding-bottom: 16px;
-  }
-  .catalog-list .catalog-go {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 4px;
-  }
-  .catalog-list .catalog-go p {
-    grid-column: 1/2;
-  }
-  .catalog-list .catalog-go > svg {
-    grid-row: 1/2;
-    grid-column: 2/3;
   }
   .view-switch > span {
     display: none;

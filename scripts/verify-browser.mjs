@@ -14,6 +14,92 @@ for(const level of ["warn","error"]){
   }
 }`
 
+// Observe the first styled frame, before fonts.ready and hydration can conceal a jump.
+function watchFirstLayout() {
+  const changes = (window.__f1LayoutChanges = [])
+  const initial = new Map()
+  const selectors = [
+    '.brand',
+    '.search-trigger',
+    'main h1',
+    '#product > span:last-child',
+    '.landing-actions',
+    '.install-line',
+    '.playground',
+    '.catalog-tile',
+  ]
+  function sample() {
+    if (
+      document.querySelector('main h1') &&
+      getComputedStyle(document.documentElement).getPropertyValue('--header')
+    ) {
+      for (const selector of selectors) {
+        const element = document.querySelector(selector)
+        if (!element?.offsetWidth) continue
+        const rect = element.getBoundingClientRect()
+        const box = [rect.left, rect.top, rect.width, rect.height]
+        if (!initial.has(selector)) initial.set(selector, box)
+        if (
+          !changes.includes(selector) &&
+          box.some((n, i) => Math.abs(n - initial.get(selector)[i]) > 1)
+        )
+          changes.push(selector)
+      }
+    }
+    if (!window.__f1LayoutDone) requestAnimationFrame(sample)
+  }
+  requestAnimationFrame(sample)
+}
+
+export async function checkFirstLayout(page, { port = 4173, width = 1366, height = 900 } = {}) {
+  const paths = [
+    '/',
+    '/en/',
+    '/en/docs/installation/',
+    '/en/components/?view=list',
+    '/components/button/?view=code',
+    '/en/components/switch/?view=code&glass=solid',
+    '/icons/?icon=Cloud',
+  ]
+  const problems = []
+  const { identifier } = await page.cdp('Page.addScriptToEvaluateOnNewDocument', {
+    source: checks + '\n(' + watchFirstLayout.toString() + ')()',
+  })
+  try {
+    await page.cdp('Network.setCacheDisabled', { cacheDisabled: true })
+    await page.cdp('Emulation.setDeviceMetricsOverride', {
+      width,
+      height,
+      deviceScaleFactor: 1,
+      mobile: width < 700,
+    })
+    for (const path of paths) {
+      await page.goto('http://127.0.0.1:' + Number(port) + path)
+      await page.waitForFunction(
+        () => document.documentElement.dataset.page && !document.documentElement.dataset.entryView,
+      )
+      const issues = await page.evaluate(async () => {
+        await document.fonts.ready
+        await Promise.all(
+          document
+            .getAnimations()
+            .filter((a) => a.effect?.getTiming().iterations === 1)
+            .map((a) => a.finished.catch(() => {})),
+        )
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+        window.__f1LayoutDone = true
+        return [...window.__f1Checks, ...window.__f1LayoutChanges]
+      })
+      if (issues.length) problems.push({ path, issues })
+    }
+  } finally {
+    await page.cdp('Page.removeScriptToEvaluateOnNewDocument', { identifier })
+    await page.cdp('Network.setCacheDisabled', { cacheDisabled: false })
+    await page.cdp('Emulation.clearDeviceMetricsOverride')
+  }
+  return { width, height, count: paths.length, problems }
+}
+
 export async function checkPages(
   page,
   { locale = 'zh', theme = 'dark', width = 1366, height = 900, port = 4173 } = {},

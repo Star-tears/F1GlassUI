@@ -354,7 +354,8 @@
   width: 15px;
   height: 15px;
 }
-.preview-modes button[aria-pressed='true'] {
+:root:not([data-entry-view='code']) .preview-modes button[aria-pressed='true'],
+[data-entry-view='code'] .preview-modes button:last-child {
   color: var(--f1-ink);
   background-size: 100% 2px;
   transition-duration: var(--f1-draw);
@@ -444,6 +445,25 @@
 .playground .snippet {
   border: 0;
   margin: 0;
+}
+.entry-code {
+  display: none;
+}
+/* A customized example also includes the F1Provider import and wrapper.
+   Measure those lines at the current code font size, including mobile. */
+[data-entry-wrapper='theme'] .entry-code code,
+[data-entry-wrapper='glass'] .entry-code[data-material] code {
+  display: block;
+  height: calc(var(--wrapped-lines) * 1lh);
+}
+[data-entry-view='code'] .playground {
+  & > .entry-code {
+    display: block;
+  }
+  & > .live-glass,
+  & .preview-tools > :not(:last-child) {
+    display: none;
+  }
 }
 .preview-motion {
   display: flex;

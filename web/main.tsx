@@ -1,4 +1,3 @@
-import 'f1glass-ui/fonts.css'
 import 'f1glass-ui/styles.css'
 import './site.css'
 import { flushSync } from 'react-dom'

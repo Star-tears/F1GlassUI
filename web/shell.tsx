@@ -70,7 +70,6 @@ function Header({
   const { locale, path } = useLocation(),
     t = useText(),
     url = usePath()
-  const [isMac, setMac] = useState(true)
   const [menuOpen, showMenu] = useState(false)
   useEffect(() => {
     showMenu(false)
@@ -78,9 +77,6 @@ function Header({
   const closeMenu = (e: React.MouseEvent<HTMLElement>) => {
     if ((e.target as Element).closest('a[href]')) showMenu(false)
   }
-  useEffect(() => {
-    setMac(/Mac|iPhone|iPad/i.test(navigator.platform))
-  }, [])
   const items = useMemo(() => {
     const all = [...nav, ...guides].filter(
       ([route], i, arr) => arr.findIndex(([r]) => r === route) === i,
@@ -132,7 +128,10 @@ function Header({
                 <Search />
                 <span>{t('搜索文档…', 'Search docs…')}</span>
                 <span className="search-mobile-label f1-sr">{t('搜索文档', 'Search docs')}</span>
-                <Kbd aria-hidden>{isMac ? <Command size={12} /> : 'Ctrl'} K</Kbd>
+                <Kbd aria-hidden>
+                  <Command size={12} />
+                  <span>Ctrl</span> K
+                </Kbd>
               </button>
             }
           />
@@ -169,7 +168,8 @@ function Header({
                 : t('切换为暗色主题', 'Use dark theme')
             }
           >
-            {theme === 'dark' ? <Sun /> : <Moon />}
+            <Sun className="to-light" />
+            <Moon className="to-dark" />
           </button>
           <span className="header-separator" />
           <a

@@ -64,7 +64,7 @@ const Tile = memo(function Tile({
           <h2>{item.key}</h2>
           {t(item.name, '') && <span>{item.name}</span>}
         </div>
-        {mode === 'list' && <p>{t(item.description.zh, item.description.en)}</p>}
+        <p>{t(item.description.zh, item.description.en)}</p>
         <ArrowUpRight aria-hidden />
       </a>
     </article>

@@ -44,8 +44,10 @@ Consumer verification can use the local npm cache or fetch dependencies. It inst
 Start the preview on port 4173. Run `ego-browser skill` and use a navigable page in the current Ego Browser task space. In this example `page` is that handle. Substitute your absolute checkout path.
 
 ```js
-const { checkPages, checkTransitions, checkOverlayMotion, checkTabOverflow } =
+const { checkFirstLayout, checkPages, checkTransitions, checkOverlayMotion, checkTabOverflow } =
   await import('file:///absolute/path/to/F1GlassUI/scripts/verify-browser.mjs')
+console.log(await checkFirstLayout(page))
+console.log(await checkFirstLayout(page, { width: 390, height: 844 }))
 const result = await checkPages(page, {
   locale: 'en',
   theme: 'dark',
@@ -61,6 +63,8 @@ for (const locale of ['zh', 'en']) {
 ```
 
 Try `locale: 'zh'`, `theme: 'light'`, `width: 390` and `height: 844` for a second pass. The script checks the local preview for browser errors, missing assets, overflow and axe violations. It needs the static build and development dependencies.
+
+`checkFirstLayout` disables the browser cache for a set of direct entries. It reports changes over one CSS pixel in the position or size of the header, headline, actions, catalog tile or playground from the first styled frame through hydration and the end of the opening animations.
 
 Each `checkTransitions` pass follows 107 links from the homepage. It checks the destination, animation count, header and documentation rail identity, and client errors. With reduced motion enabled it expects no page animations.
 

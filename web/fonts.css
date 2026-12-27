@@ -1,0 +1,24 @@
+/* The site needs these three faces at first layout. Keep them in a cached
+   stylesheet and leave the library's optional fonts.css independent. */
+@font-face {
+  font-family: 'Geist Variable';
+  src: url('../dist/fonts/geist-latin-wght-normal.woff2?inline') format('woff2');
+  font-weight: 100 900;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Chakra Petch';
+  src: url('../dist/fonts/chakra-petch-latin-700-italic.woff2?inline') format('woff2');
+  font-style: italic;
+  font-weight: 700;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'F1Glass Display';
+  src: url('./public/fonts/f1glass-display.woff2?inline') format('woff2');
+  font-style: italic;
+  font-weight: 700;
+  font-display: block;
+}

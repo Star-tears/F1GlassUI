@@ -7,6 +7,21 @@
     <title>F1GlassUI</title>
     <link rel="icon" type="image/svg+xml" href="/mark.svg" />
     <script>
+      {
+        const root = document.documentElement
+        if (/Mac|iPhone|iPad/i.test(navigator.platform)) root.dataset.apple = ''
+        // Static HTML has the default view. Reserve the requested layout on
+        // direct links until React has read the same URL.
+        const params = new URLSearchParams(location.search)
+        const view = params.get('view')
+        if (view === 'list' || view === 'code') root.dataset.entryView = view
+        if (params.get('q') || params.get('group')) root.dataset.entryFilter = ''
+        if (view === 'code') {
+          if (['dark', 'light'].includes(params.get('previewTheme'))) root.dataset.entryWrapper = 'theme'
+          else if (['solid', 'frosted'].includes(params.get('glass')))
+            root.dataset.entryWrapper = 'glass'
+        }
+      }
       try {
         const theme = localStorage.getItem('f1glass-appearance')
         if (theme === 'light' || theme === 'dark') {
@@ -17,8 +32,18 @@
       } catch {}
     </script>
     <!-- page-head -->
+    <link rel="stylesheet" href="/fonts.css" />
   </head>
   <body>
+    <script>
+      // Vite puts the stylesheet in the head. Start decoding the embedded
+      // faces before the parser reaches the pre-rendered text.
+      if (document.fonts) {
+        document.fonts.load('500 16px "Geist Variable"').catch(() => {})
+        document.fonts.load('italic 700 12px "Chakra Petch"').catch(() => {})
+        document.fonts.load('italic 700 48px "F1Glass Display"').catch(() => {})
+      }
+    </script>
     <div id="root"><!-- app --></div>
     <!-- page-data -->
     <script type="module" src="/main.tsx"></script>

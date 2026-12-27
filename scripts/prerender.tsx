@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync, readdirSync, rmSync, existsSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync, rmSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { renderToString } from 'react-dom/server'
 import { createApp } from '../web/App'
@@ -20,9 +20,6 @@ const origin = process.env.SITE_URL ? new URL(process.env.SITE_URL).origin : ''
 if (origin && !/^https?:\/\//.test(origin)) throw new Error('SITE_URL must be an HTTP(S) origin')
 const escape = (s: string) =>
   s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
-const latin = readdirSync(join(base, 'assets')).filter((n) =>
-  /^geist-latin-wght-(normal|italic)-.*\.woff2$/.test(n),
-)
 const rendered: string[] = []
 function preload(moduleName: string) {
   const assets = new Set<string>()
@@ -54,12 +51,6 @@ async function render(path: string, locale: Locale) {
     '<meta property="og:type" content="website">',
     '<meta property="og:locale" content="' + (locale === 'en' ? 'en_US' : 'zh_CN') + '">',
     '<link rel="alternate" type="text/plain" href="/llms.txt" title="F1GlassUI for agents">',
-    ...latin
-      .filter((font) => path === '/' || font.includes('-normal-'))
-      .map(
-        (font) =>
-          '<link rel="preload" href="/assets/' + font + '" as="font" type="font/woff2" crossorigin>',
-      ),
     preload(
       path === '/'
         ? 'Home'

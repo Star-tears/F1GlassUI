@@ -6,6 +6,19 @@ import { unzipSync } from 'fflate'
 
 const root = resolve('site')
 const read = (file) => readFileSync(join(root, file), 'utf8')
+// These faces determine the first layout. Check the actual built stylesheet
+// so a bundler change can't quietly move the fonts back to late requests.
+const home = new JSDOM(read('index.html')).window.document
+const styles = [...home.querySelectorAll('link[rel=stylesheet]')]
+  .map((link) => read(link.href))
+  .join('\n')
+for (const font of [
+  'web/public/fonts/f1glass-display.woff2',
+  'dist/fonts/geist-latin-wght-normal.woff2',
+  'dist/fonts/chakra-petch-latin-700-italic.woff2',
+]) {
+  assert(styles.includes(readFileSync(font).toString('base64')), 'Missing embedded font: ' + font)
+}
 const index = JSON.parse(read('registry/index.json'))
 const sourceIndex = JSON.parse(read('r/registry.json'))
 const { version } = JSON.parse(readFileSync('package.json', 'utf8'))
@@ -70,6 +83,7 @@ for (const file of readdirSync(root, { recursive: true }).filter((f) => f.endsWi
   assert(doc.title.includes('F1GlassUI'), file)
   assert(doc.querySelector('meta[name=description]')?.content, file)
   assert.equal(doc.querySelectorAll('link[hreflang]').length, 2, file)
+  assert(!doc.querySelector('link[rel=preload][as=font]'), 'Redundant font request in ' + file)
   const ids = Array.from(doc.querySelectorAll('[id]'), (n) => n.id)
   assert.equal(ids.length, new Set(ids).size, 'duplicate id on ' + path)
   pages.set(path, new Set(ids))

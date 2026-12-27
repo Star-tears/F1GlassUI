@@ -44,8 +44,10 @@
 先构建并在 4173 端口开启预览。执行 `ego-browser skill` 阅读本机版本用法。在本次任务的 Ego Browser 空间里使用一个可导航的测试页，以下代码中的 `page` 为该页，路径按本地检出位置替换。
 
 ```js
-const { checkPages, checkTransitions, checkOverlayMotion, checkTabOverflow } =
+const { checkFirstLayout, checkPages, checkTransitions, checkOverlayMotion, checkTabOverflow } =
   await import('file:///absolute/path/to/F1GlassUI/scripts/verify-browser.mjs')
+console.log(await checkFirstLayout(page))
+console.log(await checkFirstLayout(page, { width: 390, height: 844 }))
 const result = await checkPages(page, {
   locale: 'zh',
   theme: 'dark',
@@ -61,6 +63,8 @@ for (const locale of ['zh', 'en']) {
 ```
 
 检查英文和窄屏时传入 `locale: 'en'`、`theme: 'light'`、`width: 320`、`height: 720`。测试只访问本机预览，检查渲染错误、资源、边界与 axe 规则。它依赖本地构建产物和开发依赖。
+
+`checkFirstLayout` 在禁用浏览器缓存的情况下直接打开首页、文档和分享链接。从样式生效的第一帧到页面完成接管和入场动画，逐帧检查导航、标题、按钮、列表项和预览区，报告超过一个 CSS 像素的位置或尺寸变化。
 
 每次运行 `checkTransitions` 都会从首页出发，通过站内链接依次切换 107 次，核对目标、动画段数、顶栏与文档侧栏是否持续挂载，并捕获页面异常。减少动态效果模式下应记录零段动画。
 

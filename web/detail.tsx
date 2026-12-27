@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import { useQuery, setQuery } from './query'
 import { MaterialPicker, useMaterials } from './MaterialPicker'
 import { materialPreviews, previewSource } from './material'
@@ -92,7 +92,7 @@ function DownloadExample({ entry }: { entry: ExampleRecord }) {
 }
 function Playground({ entry }: { entry: ExampleRecord }) {
   const t = useText(),
-    { theme: siteTheme } = useLocation(),
+    { theme: siteTheme, locale } = useLocation(),
     Demo = demoFor(entry.key)
   const { params, hasMaterial, hasAnimation, animated, glass, theme, source } = useExample(entry)
   const code = params.get('view') === 'code'
@@ -230,6 +230,27 @@ function Playground({ entry }: { entry: ExampleRecord }) {
           <CopyButton label={t('复制示例', 'Copy example')} text={source} />
         </div>
       </div>
+      {/* Plain text gives a direct code link its real line count while the
+          highlighter loads. The live preview remains the default HTML. */}
+      {!code && (
+        <div className="snippet entry-code" data-material={hasMaterial || undefined}>
+          <div className="snippet-top">
+            <CodeBrackets />
+            {entry.key}Example.tsx
+          </div>
+          <pre>
+            <code
+              style={
+                {
+                  '--wrapped-lines': previewSource(entry, locale, 'solid').trimEnd().split('\n').length,
+                } as CSSProperties
+              }
+            >
+              {source}
+            </code>
+          </pre>
+        </div>
+      )}
       {code ? <Code file={entry.key + 'Example.tsx'}>{source}</Code> : preview}
       {hasAnimation && (
         <div className="preview-motion">
