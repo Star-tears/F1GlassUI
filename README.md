@@ -1,5 +1,5 @@
 <h1 align="center">
-  <a href="https://f1glass-ui.sky-crafting.com/en/">
+  <a href="https://f1glass-ui.sky-crafting.com/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Star-tears/F1GlassUI/refs/heads/main/.github/assets/banner-dark.webp">
       <img src="https://raw.githubusercontent.com/Star-tears/F1GlassUI/refs/heads/main/.github/assets/banner-light.webp" alt="F1GlassUI" width="100%">
@@ -9,14 +9,14 @@
 
 <div align="center">
 
-[Website](https://f1glass-ui.sky-crafting.com/en/) &nbsp;·&nbsp; [Get started](https://f1glass-ui.sky-crafting.com/en/docs/installation/) &nbsp;·&nbsp; [Components](https://f1glass-ui.sky-crafting.com/en/components/) &nbsp;·&nbsp; [Agent UI](https://f1glass-ui.sky-crafting.com/en/agents/) &nbsp;·&nbsp; [Themes](https://f1glass-ui.sky-crafting.com/en/themes/) &nbsp;·&nbsp; [简体中文](README.zh-CN.md)
+[Website](https://f1glass-ui.sky-crafting.com/) &nbsp;·&nbsp; [Get started](https://f1glass-ui.sky-crafting.com/docs/installation/) &nbsp;·&nbsp; [Components](https://f1glass-ui.sky-crafting.com/components/) &nbsp;·&nbsp; [Agent UI](https://f1glass-ui.sky-crafting.com/agents/) &nbsp;·&nbsp; [Themes](https://f1glass-ui.sky-crafting.com/themes/) &nbsp;·&nbsp; [简体中文](README.zh-CN.md)
 
 </div>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/f1glass-ui"><img alt="npm" src="https://img.shields.io/npm/v/f1glass-ui?color=e32429&amp;logo=npm&amp;logoColor=white"></a>
   <a href="https://github.com/Star-tears/F1GlassUI/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Star-tears/F1GlassUI/ci.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white"></a>
-  <a href="https://f1glass-ui.sky-crafting.com/en/docs/installation/"><img alt="React 18.3.1 &amp; 19" src="https://img.shields.io/badge/React-18.3.1%20%7C%2019-087EA4?logo=react&amp;logoColor=white"></a>
+  <a href="https://f1glass-ui.sky-crafting.com/docs/installation/"><img alt="React 18.3.1 &amp; 19" src="https://img.shields.io/badge/React-18.3.1%20%7C%2019-087EA4?logo=react&amp;logoColor=white"></a>
 </p>
 
 **F1GlassUI** brings together 64 core components, 32 agent components and 90 SVG icons. Use the glass styles, bring your own CSS with headless primitives, or copy the TSX into your project.
@@ -51,16 +51,16 @@ export default function SyncPreference() {
 
 Drag the switch over a textured background to see the refraction. Set `glass` to `"frosted"` for blur or `"solid"` for an opaque surface.
 
-[Try the switch](https://f1glass-ui.sky-crafting.com/en/components/switch/#preview) · [Compare materials](https://f1glass-ui.sky-crafting.com/en/docs/design/#glass) · [Download the starter](https://f1glass-ui.sky-crafting.com/downloads/f1glass-starter-en.zip)
+[Try the switch](https://f1glass-ui.sky-crafting.com/components/switch/#preview) · [Compare materials](https://f1glass-ui.sky-crafting.com/docs/design/#glass) · [Download the starter](https://f1glass-ui.sky-crafting.com/downloads/f1glass-starter-en.zip)
 
 ## Explore the library
 
-| Collection                                                            | Try it in the browser                                                                                                                       |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Core components](https://f1glass-ui.sky-crafting.com/en/components/) | Change the [button shape](https://f1glass-ui.sky-crafting.com/en/components/button/#preview) from skewed to cut corners and copy the JSX.   |
-| [Agent UI](https://f1glass-ui.sky-crafting.com/en/agents/)            | Approve or decline a tool request in the [interactive workflow](https://f1glass-ui.sky-crafting.com/en/docs/agent/) and inspect the export. |
-| [Icons](https://f1glass-ui.sky-crafting.com/en/icons/)                | Adjust stroke, depth and accent color, then download an SVG.                                                                                |
-| [Theme editor](https://f1glass-ui.sky-crafting.com/en/themes/)        | Tune colors and blur, then export the CSS variables.                                                                                        |
+| Collection                                                         | Try it in the browser                                                                                                                    |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| [Core components](https://f1glass-ui.sky-crafting.com/components/) | Change the [button shape](https://f1glass-ui.sky-crafting.com/components/button/#preview) from skewed to cut corners and copy the JSX.   |
+| [Agent UI](https://f1glass-ui.sky-crafting.com/agents/)            | Approve or decline a tool request in the [interactive workflow](https://f1glass-ui.sky-crafting.com/docs/agent/) and inspect the export. |
+| [Icons](https://f1glass-ui.sky-crafting.com/icons/)                | Adjust stroke, depth and accent color, then download an SVG.                                                                             |
+| [Theme editor](https://f1glass-ui.sky-crafting.com/themes/)        | Tune colors and blur, then export the CSS variables.                                                                                     |
 
 ## Integration examples
 
@@ -188,7 +188,7 @@ export default function Workspace() {
 
 Place glass over a textured surface to see the refraction. Press and drag a switch or slider to see the lens expand. Use `glass="frosted"` for blur alone or `glass="solid"` for opaque panels. CSS controls remain available when GPU lenses are unsupported. The [design notes](docs/design.md) describe the optics, accessibility settings and original MIT attribution.
 
-Dialogs, drawers and other overlays animate on entry and exit by default. Pass `animated={false}` to disable both transitions. The [dialog preview](https://f1glass-ui.sky-crafting.com/en/components/dialog/#preview) lets you switch animations on or off and copy or download the matching code.
+Dialogs, drawers and other overlays animate on entry and exit by default. Pass `animated={false}` to disable both transitions. The [dialog preview](https://f1glass-ui.sky-crafting.com/components/dialog/#preview) lets you switch animations on or off and copy or download the matching code.
 
 - Import `f1glass-ui/styles.css` once. It includes the tokens. Optional `f1glass-ui/fonts.css` loads the bundled Geist and Chakra Petch Latin fonts.
 - Import `f1glass-ui/tokens.css` alone to use the variables with an existing design system.
@@ -231,7 +231,7 @@ export function Preview() {
 
 Pass only `transport` for the preset layout. Use `useAgentChatContext()` inside custom parts, or call `useAgentChat` directly to render your own UI.
 
-Your app supplies the model, tools and authentication. Provide a string or an async stream of visible text deltas. `useAgentChat` supports explicit retry and cancellation. Verify each approval against its request ID on the server. Try the [interactive workflow](https://f1glass-ui.sky-crafting.com/en/docs/agent/) to see approval, rejection, stop and CSV export.
+Your app supplies the model, tools and authentication. Provide a string or an async stream of visible text deltas. `useAgentChat` supports explicit retry and cancellation. Verify each approval against its request ID on the server. Try the [interactive workflow](https://f1glass-ui.sky-crafting.com/docs/agent/) to see approval, rejection, stop and CSV export.
 
 </details>
 

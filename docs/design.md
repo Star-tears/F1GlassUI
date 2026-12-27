@@ -21,7 +21,7 @@ A clipped panel has a one-pixel stroke along the entire silhouette, including th
 
 ## Control sizes
 
-Buttons, inputs and segmented controls share three sizes and default to `md`. Switch sizes in the [toolbar preview](https://f1glass-ui.sky-crafting.com/en/docs/design/#density) to compare the text and control heights.
+Buttons, inputs and segmented controls share three sizes and default to `md`. Switch sizes in the [toolbar preview](https://f1glass-ui.sky-crafting.com/docs/design/#density) to compare the text and control heights.
 
 | size | Desktop height | Touch height | Font size |
 | ---- | -------------- | ------------ | --------- |
@@ -49,7 +49,7 @@ Keyboard outlines appear immediately. The volume example sizes the entire slider
 
 Dialogs and the command palette unfold from a short section of the top edge. Menus and option lists open from the edge nearest the trigger, including when a collision changes the placement. The outline expands over 320ms and folds back over 180ms. Tooltips use a shorter transition. Drawers slide from the side.
 
-`Dialog`, `Drawer`, `CommandPalette`, `Popover`, `DropdownMenu`, `Tooltip`, `Select`, `Combobox`, `MultiSelect` and `ModelPicker` support `animated={false}` to disable both transitions. When controlling a layer, keep it mounted and update `open` so the exit can finish. Try the switch in the [dialog preview](https://f1glass-ui.sky-crafting.com/en/components/dialog/#preview) and copy the matching example.
+`Dialog`, `Drawer`, `CommandPalette`, `Popover`, `DropdownMenu`, `Tooltip`, `Select`, `Combobox`, `MultiSelect` and `ModelPicker` support `animated={false}` to disable both transitions. When controlling a layer, keep it mounted and update `open` so the exit can finish. Try the switch in the [dialog preview](https://f1glass-ui.sky-crafting.com/components/dialog/#preview) and copy the matching example.
 
 Keyboard focus follows the visible plate, thumb or icon. In `Listbox` and `SkillPicker`, the outline tracks the active row while a check marks the saved selection. Use the arrow keys to move, then Space or Enter to select.
 

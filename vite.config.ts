@@ -1,11 +1,30 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, type PreviewServer, type ViteDevServer } from 'vite'
 import { fileURLToPath } from 'node:url'
 
 const source = (path: string) => fileURLToPath(new URL('./src/' + path, import.meta.url))
+
+// Match the static host's _redirects when opening old bookmarks in Vite.
+function redirectEnglish({ middlewares }: ViteDevServer | PreviewServer) {
+  middlewares.use((req, res, next) => {
+    const url = req.url ?? ''
+    if (!/^\/en(?:[/?]|$)/.test(url)) return next()
+    const destination = '/' + url.slice(3).replace(/^[/\\]+/, '')
+    res.writeHead(301, { Location: destination })
+    res.end()
+  })
+}
+
 export default defineConfig({
   root: 'web',
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'legacy-english-links',
+      configureServer: redirectEnglish,
+      configurePreviewServer: redirectEnglish,
+    },
+  ],
   resolve: {
     alias: [
       { find: 'f1glass-ui/fonts.css', replacement: source('../dist/fonts.css') },

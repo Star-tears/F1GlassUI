@@ -54,11 +54,11 @@ function watchFirstLayout() {
 export async function checkFirstLayout(page, { port = 4173, width = 1366, height = 900 } = {}) {
   const paths = [
     '/',
-    '/en/',
-    '/en/docs/installation/',
-    '/en/components/?view=list',
-    '/components/button/?view=code',
-    '/en/components/switch/?view=code&glass=solid',
+    '/zh/',
+    '/zh/docs/installation/',
+    '/components/?view=list',
+    '/zh/components/button/?view=code',
+    '/components/switch/?view=code&glass=solid',
     '/icons/?icon=Cloud',
   ]
   const problems = []
@@ -124,6 +124,7 @@ export async function checkPages(
   const problems = []
   const { identifier } = await page.cdp('Page.addScriptToEvaluateOnNewDocument', { source: checks })
   try {
+    if (width < 700) await page.cdp('Emulation.setTouchEmulationEnabled', { enabled: true })
     await page.cdp('Emulation.setDeviceMetricsOverride', {
       width,
       height,
@@ -131,7 +132,7 @@ export async function checkPages(
       mobile: width < 700,
     })
     for (const path of routes) {
-      const url = (locale === 'en' ? '/en' : '') + path
+      const url = (locale === 'zh' ? '/zh' : '') + path
       await page.goto(origin + url)
       if (new URL(await page.url()).origin !== origin) throw new Error('Unexpected preview origin')
       await page.evaluate(axe + ';void 0')
@@ -159,6 +160,26 @@ export async function checkPages(
               showcase.getBoundingClientRect().top + scrollY < innerHeight - 1
             )
               layout.push('home showcase visible above the fold')
+            // The card's decorative glass fill must not override the pressed
+            // plate. Check the computed colors, not just the toggle attribute.
+            for (const selector of ['.btn-demo', '.agent-live']) {
+              const star = document.querySelector(selector + ' button[aria-pressed]')
+              if (!star) {
+                layout.push('missing favorite: ' + selector)
+                continue
+              }
+              const idleInk = getComputedStyle(star).color
+              star.click()
+              await new Promise((resolve) => requestAnimationFrame(resolve))
+              for (const animation of star.getAnimations({ subtree: true })) {
+                if (animation.effect?.getTiming().iterations === 1) animation.finish()
+              }
+              const plate = getComputedStyle(star, '::before').backgroundColor
+              const ink = getComputedStyle(star.querySelector('svg')).fill
+              if (plate !== idleInk || ink === plate || ink === 'none')
+                layout.push('indistinct favorite: ' + selector)
+              star.click()
+            }
           }
           const sizing = document.querySelector('.size-preview')
           if (sizing) {
@@ -268,6 +289,16 @@ export async function checkPages(
           const toolbar = document.querySelector('.preview-bar')
           if (toolbar && toolbar.scrollWidth > toolbar.clientWidth + 1)
             layout.push('playground tools overflow')
+          for (const week of document.querySelectorAll('.f1-week')) {
+            if (week.scrollWidth > week.clientWidth + 1) layout.push('calendar row overflow')
+            const days = [...week.querySelectorAll('button')].map((day) => day.getBoundingClientRect())
+            if (
+              days.some(
+                (day, i) => i && day.top === days[i - 1].top && day.left < days[i - 1].right - 0.5,
+              )
+            )
+              layout.push('overlapping calendar days')
+          }
           const violations = report.violations.map((v) => ({
             rule: v.id,
             elements: v.nodes.map((n) => n.target),
@@ -280,6 +311,7 @@ export async function checkPages(
     }
   } finally {
     await page.cdp('Page.removeScriptToEvaluateOnNewDocument', { identifier })
+    if (width < 700) await page.cdp('Emulation.setTouchEmulationEnabled', { enabled: false })
     await page.cdp('Emulation.clearDeviceMetricsOverride')
   }
   return { locale, theme, width, height, count: routes.length, problems }
@@ -293,7 +325,7 @@ export async function checkTransitions(
 ) {
   const origin = 'http://127.0.0.1:' + Number(port)
   const registry = JSON.parse(await source('site/registry/index.json'))
-  const prefix = locale === 'en' ? '/en' : ''
+  const prefix = locale === 'zh' ? '/zh' : ''
   const paths = [
     '/icons/',
     '/components/',
@@ -408,7 +440,7 @@ export async function checkTransitions(
 // Radix uses the computed exit animation to defer unmounting. Verify the
 // visible transitions in a real browser, including portal teardown on Escape.
 export async function checkOverlayMotion(page, { locale = 'zh', port = 4173 } = {}) {
-  const origin = 'http://127.0.0.1:' + Number(port) + (locale === 'en' ? '/en' : '')
+  const origin = 'http://127.0.0.1:' + Number(port) + (locale === 'zh' ? '/zh' : '')
   const registry = JSON.parse(await source('site/registry/index.json'))
   const overlays = registry.components.filter(
     (c) =>
@@ -528,7 +560,7 @@ export async function checkTabOverflow(
   page,
   { locale = 'zh', port = 4173, width = 1366, height = 900 } = {},
 ) {
-  const origin = 'http://127.0.0.1:' + Number(port) + (locale === 'en' ? '/en' : '')
+  const origin = 'http://127.0.0.1:' + Number(port) + (locale === 'zh' ? '/zh' : '')
   const report = { count: 0, problems: [] }
   const frames = (count) =>
     page.evaluate(async (n) => {

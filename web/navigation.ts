@@ -95,7 +95,7 @@ export function updateMetadata(
   meta('property="og:description"', description)
   meta('property="og:locale"', locale === 'zh' ? 'zh_CN' : 'en_US')
   for (const link of document.querySelectorAll<HTMLLinkElement>('link[hreflang]')) {
-    const pathName = href(path, link.hreflang === 'en' ? 'en' : 'zh')
+    const pathName = href(path, link.hreflang === 'zh-CN' ? 'zh' : 'en')
     link.href = link.getAttribute('href')?.startsWith('/') ? pathName : new URL(pathName, link.href).href
   }
   const canonical = document.querySelector<HTMLLinkElement>('link[rel=canonical]')

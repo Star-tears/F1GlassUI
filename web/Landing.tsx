@@ -131,9 +131,9 @@ function ButtonsSample() {
         title={t('新建项目', 'New project')}
         description={t('项目仅保存在这个预览中。', 'This project lives in the preview.')}
         trigger={
-          <Button>
+          <Button title={title || undefined}>
             {title ? <Check /> : <Plus />}
-            {title || t('新建项目', 'New project')}
+            <span>{title || t('新建项目', 'New project')}</span>
           </Button>
         }
         footer={
@@ -151,7 +151,12 @@ function ButtonsSample() {
           onValueChange={setDraft}
         />
       </Dialog>
-      <IconButton label={t('收藏', 'Favorite')} aria-pressed={star} onClick={() => setStar(!star)}>
+      <IconButton
+        label={t('收藏', 'Favorite')}
+        title={star ? t('取消收藏', 'Remove from favorites') : t('添加收藏', 'Add to favorites')}
+        aria-pressed={star}
+        onClick={() => setStar((active) => !active)}
+      >
         <Star fill={star ? 'currentColor' : 'none'} />
       </IconButton>
     </div>

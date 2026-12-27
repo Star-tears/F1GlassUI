@@ -320,6 +320,9 @@
 }
 .f1-week button {
   aspect-ratio: 1.3;
+  /* A touch-sized minimum height must not push a day into the next column. */
+  min-width: 0;
+  max-width: 100%;
   min-height: var(--f1-control-sm);
   font-variant-numeric: tabular-nums;
   font-weight: 550;

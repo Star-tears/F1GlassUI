@@ -33,11 +33,11 @@ Consumer verification can use the local npm cache or fetch dependencies. It inst
 - Each family lives in `src/ui/<slug>.tsx`. `scripts/component-sources.ts` checks local dependencies and builds `dist/registry.json`. The CLI and `/r/<slug>.json` use the same sources and include the required sibling files. Register each new family in the main or agent entry, the catalog and the demos. Keep `use client` on individual interactive modules and leave it off wildcard re-export files.
 - `scripts/verify-package.mjs` checks each subpath’s ESM exports, compiles the copied sources and examples in consumer projects, and verifies that the unstyled bundle leaves out the glass renderer.
 - `src/tokens.css` defines theme tokens. `src/styles.css` composes the component styles. The optional Latin fonts load from the installed package. Keep [the Liquid Glass license](../licenses/liquid-glass.txt) with the adapted optics.
-- `web/catalog.ts` maps exported components to sections, routes and descriptions. Examples live in `web/demos/basic.tsx` and `web/demos/agent.tsx`.
+- `web/catalog.ts` maps exported components to sections, routes and descriptions. Examples live in `web/demos/basic.tsx` and `web/demos/agent.tsx`. The homepage imports `web/demos/button.tsx` directly for the initial preview. Keep its re-export in `basic.tsx` so the registry and the live example use the same source.
 - `scripts/resources.ts` derives examples, imports, prop signatures and referenced types from TypeScript. Use an exported `NameDemo` function, named imports and two literal strings in `t('中文', 'English')`. Keep local constants and hooks inside the demo.
 - During development, run `npm run build:lib && npm run resources` after editing APIs or examples to refresh generated copies. The production build already does this.
 - Generated content in `web/public/registry/`, `web/public/r/`, `web/public/downloads/`, `web/public/llms*.txt` and `web/public/notices.txt` is replaced on each build.
-- `scripts/prerender.tsx` produces complete HTML documents. Chinese routes start at `/` and English routes at `/en/`. The repository defaults to English. The browser preloads likely destinations and animates the article while preserving the navigation shell.
+- `scripts/prerender.tsx` produces complete HTML documents. English is served at `/` and Chinese at `/zh/`. Old `/en/` bookmarks redirect to the equivalent English page. The repository defaults to English. The browser preloads likely destinations and animates the article while preserving the navigation shell.
 
 ## Browser checks
 
@@ -76,7 +76,7 @@ Check focus restoration, search, language switching, browser history, repeated n
 
 ## Website deployment
 
-After a push to `main`, GitHub Actions verifies the project, archives `site/` and deploys that exact artifact to [Cloudflare Workers](https://f1glass-ui.sky-crafting.com/en/). The deploy job skips commits that another push has superseded. Pull requests, manual checks and npm tags do not deploy the site.
+After a push to `main`, GitHub Actions verifies the project, archives `site/` and deploys that exact artifact to [Cloudflare Workers](https://f1glass-ui.sky-crafting.com/). The deploy job skips commits that another push has superseded. Pull requests, manual checks and npm tags do not deploy the site.
 
 The repository variable `SITE_URL` sets the HTTPS origin without a trailing slash for canonical links and the sitemap. Only `main` can use the `website` environment. It holds `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Scope the token to Individual Workers Editor on `f1glass-ui`. Keep both values out of Git.
 

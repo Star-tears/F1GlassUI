@@ -360,6 +360,10 @@
   .view-switch > span {
     display: none;
   }
+  .view-switch > .f1-button {
+    min-width: 40px;
+    min-height: 40px;
+  }
   .filter-row button {
     padding-inline: 12px;
   }

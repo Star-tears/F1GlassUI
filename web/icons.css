@@ -205,8 +205,9 @@
     gap: 0;
   }
   .symbol-palette button {
-    width: 25px;
-    height: 25px;
+    width: clamp(32px, 10vw, 40px);
+    height: 40px;
+    border-radius: 8px;
   }
   .symbol-palette button > span {
     width: 16px;

@@ -34,6 +34,13 @@ function preload(moduleName: string) {
     .map((file) => '<link rel="modulepreload" href="/' + file + '" crossorigin>')
     .join('\n')
 }
+function pageModule(path: string, detail: boolean) {
+  if (path === '/') return 'Home'
+  if (path === '/icons/') return 'IconLibrary'
+  if (detail) return 'detail'
+  if (path === '/components/' || path === '/agents/') return 'library'
+  return 'guides'
+}
 async function render(path: string, locale: Locale) {
   const item = catalog.find((i) => i.path === path)
   const example: ExampleRecord | undefined = item
@@ -51,24 +58,13 @@ async function render(path: string, locale: Locale) {
     '<meta property="og:type" content="website">',
     '<meta property="og:locale" content="' + (locale === 'en' ? 'en_US' : 'zh_CN') + '">',
     '<link rel="alternate" type="text/plain" href="/llms.txt" title="F1GlassUI for agents">',
-    preload(
-      path === '/'
-        ? 'Home'
-        : path === '/icons/'
-          ? 'IconLibrary'
-          : item
-            ? 'detail'
-            : path === '/components/' || path === '/agents/'
-              ? 'library'
-              : 'guides',
-    ),
   ]
   if (path === '/404/') {
     head.push('<meta name="robots" content="noindex">')
   } else {
     rendered.push(pageURL)
     head.push(
-      ...(['zh', 'en'] as const).map(
+      ...(['en', 'zh'] as const).map(
         (lang) =>
           '<link rel="alternate" hreflang="' +
           (lang === 'zh' ? 'zh-CN' : 'en') +
@@ -76,6 +72,7 @@ async function render(path: string, locale: Locale) {
           escape(origin + href(path, lang)) +
           '">',
       ),
+      '<link rel="alternate" hreflang="x-default" href="' + escape(origin + href(path, 'en')) + '">',
     )
     if (origin)
       head.push(
@@ -90,9 +87,11 @@ async function render(path: string, locale: Locale) {
       '</script>'
     : ''
   const html = template
-    .replace('lang="zh-CN"', 'lang="' + (locale === 'zh' ? 'zh-CN' : 'en') + '"')
+    .replace('lang="en"', 'lang="' + (locale === 'zh' ? 'zh-CN' : 'en') + '"')
     .replace(titleMarker, () => '<title>' + escape(meta.title) + '</title>')
     .replace('<!-- page-head -->', () => head.join('\n'))
+    // Let the browser discover Vite's stylesheet before the optional route chunks.
+    .replace('</head>', () => preload(pageModule(path, !!item)) + '\n</head>')
     .replace('<!-- page-data -->', () => data)
     .replace('<!-- app -->', () => content)
   if (path === '/404/') {
@@ -103,8 +102,8 @@ async function render(path: string, locale: Locale) {
   mkdirSync(out, { recursive: true })
   writeFileSync(join(out, 'index.html'), html)
 }
-for (const path of routes) for (const locale of ['zh', 'en'] as const) await render(path, locale)
-await render('/404/', 'zh')
+for (const path of routes) for (const locale of ['en', 'zh'] as const) await render(path, locale)
+await render('/404/', 'en')
 if (new Set(rendered).size !== routes.length * 2) throw new Error('Duplicate route')
 if (origin) {
   writeFileSync(

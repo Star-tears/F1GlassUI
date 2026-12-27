@@ -72,8 +72,8 @@ for (const entry of index.components) {
 }
 for (const file of readdirSync(root, { recursive: true }).filter((f) => f.endsWith('index.html'))) {
   const path = '/' + file.slice(0, -'index.html'.length)
-  const locale = path.startsWith('/en/') ? 'en' : 'zh'
-  const route = locale === 'en' ? path.slice(3) : path
+  const locale = path.startsWith('/zh/') ? 'zh' : 'en'
+  const route = locale === 'zh' ? path.slice(3) : path
   const html = read(file)
   const dom = new JSDOM(html, { url: anchor + path })
   const doc = dom.window.document
@@ -82,11 +82,46 @@ for (const file of readdirSync(root, { recursive: true }).filter((f) => f.endsWi
   assert.equal(doc.querySelectorAll('h1').length, 1, file)
   assert(doc.title.includes('F1GlassUI'), file)
   assert(doc.querySelector('meta[name=description]')?.content, file)
-  assert.equal(doc.querySelectorAll('link[hreflang]').length, 2, file)
+  for (const lang of ['en', 'zh-CN', 'x-default']) {
+    const alternate = doc.querySelector('link[hreflang="' + lang + '"]')
+    assert(alternate, file + ' missing ' + lang)
+    assert.equal(
+      new URL(alternate.href).pathname,
+      lang === 'zh-CN' ? '/zh' + route : route,
+      file + ' ' + lang,
+    )
+  }
+  const languageLink = doc.querySelector('.header-tools .language')
+  assert.equal(languageLink?.pathname, locale === 'zh' ? route : '/zh' + route, file)
+  assert.equal(doc.querySelector('.brand')?.pathname, locale === 'zh' ? '/zh/' : '/', file)
+  assert.equal(
+    doc.querySelector('meta[property="og:locale"]')?.content,
+    locale === 'zh' ? 'zh_CN' : 'en_US',
+    file,
+  )
+  const canonical = doc.querySelector('link[rel=canonical]')
+  if (canonical) assert.equal(new URL(canonical.href).pathname, path, file)
   assert(!doc.querySelector('link[rel=preload][as=font]'), 'Redundant font request in ' + file)
   const ids = Array.from(doc.querySelectorAll('[id]'), (n) => n.id)
   assert.equal(ids.length, new Set(ids).size, 'duplicate id on ' + path)
   pages.set(path, new Set(ids))
+  if (route === '/') {
+    const preload = doc.querySelector('link[rel=modulepreload]')
+    const css = doc.querySelector('link[rel=stylesheet]')
+    assert(
+      css &&
+        preload &&
+        css.compareDocumentPosition(preload) & dom.window.Node.DOCUMENT_POSITION_FOLLOWING,
+      'The homepage stylesheet must precede route preloads: ' + file,
+    )
+    for (const link of doc.querySelectorAll('link[rel=modulepreload]')) {
+      assert(
+        !/\/(basic|demos)-[^/]+\.js$/.test(link.href),
+        'Unexpected homepage demo preload: ' + link.href,
+      )
+    }
+    assert(doc.querySelector('.agent-live .f1-button'), 'Missing initial assistant preview: ' + file)
+  }
   if (route === '/docs/') {
     assert(doc.querySelector('.quick-preview .f1-preference [role="switch"]'))
     for (const file of ['App.tsx', 'Palette.tsx'])
@@ -127,7 +162,7 @@ for (const { path, hash, from } of links) {
   } else assert(existsSync(join(root, path)), from + ' → ' + path)
 }
 for (const path of pages.keys()) {
-  const peer = path.startsWith('/en/') ? path.slice(3) : '/en' + path
+  const peer = path.startsWith('/zh/') ? path.slice(3) : '/zh' + path
   assert(pages.has(peer), 'Missing translation for ' + path)
 }
 for (const path of urls) assert(pages.has(path), 'No page for ' + path)

@@ -459,8 +459,17 @@
 .btn-demo {
   gap: 6px;
   position: relative;
+  max-width: 100%;
 }
-.btn-demo > .f1-button[data-variant='glass'] {
+.btn-demo > .f1-button:not(.f1-icon-button) {
+  min-width: 0;
+  flex-shrink: 1;
+}
+.btn-demo > .f1-button > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.btn-demo > .f1-button[data-variant='glass']:not([aria-pressed='true']) {
   --fill: rgba(255, 255, 255, 0.32);
 }
 .sample-SegmentedControl .show-visual {
@@ -506,6 +515,15 @@
 }
 .sample-Card .show-visual {
   background: #1b1628 url('/images/ribbon-dark.webp') 100% 48%/365% auto;
+}
+/* Preserve the static gradients and tile geometry. Fetch the textures only
+   as their tiles enter the viewport (including the horizontal carousel). */
+@media (scripting: enabled) {
+  .landing .show-tile:not([data-art]).sample-SegmentedControl .show-visual::before,
+  .landing .show-tile:not([data-art]):is(.sample-Switch, .sample-Card) .show-visual,
+  .landing .home-theme-render:not([data-art]) {
+    background-image: none;
+  }
 }
 .live-tile {
   padding: 12px 16px;
@@ -862,6 +880,9 @@
   .hero-fluid {
     --ribbon-outset: 13vw;
   }
+  .hero-core {
+    width: 100%;
+  }
   .hero-release {
     min-height: 27px;
     font-size: 12px;
@@ -882,16 +903,6 @@
     font-size: 13px;
     gap: 6px;
     padding-inline: 16px;
-  }
-  .install-command {
-    font-size: 11px;
-    padding-left: 10px;
-  }
-  .install-command .f1-button {
-    margin-left: 3px;
-  }
-  .install-line > a {
-    width: 33px;
   }
   .feature-nav .text-link {
     display: none;
@@ -914,19 +925,40 @@
     font-size: 12px;
   }
 }
+@media (max-width: 760px), (pointer: coarse) {
+  .install-command {
+    padding: 0 0 0 8px;
+  }
+  .install-command > span:first-child {
+    margin-right: 0;
+  }
+  .install-command select {
+    min-width: 40px;
+    min-height: 40px;
+    text-align: center;
+  }
+  .install-command .f1-button,
+  .install-line > a {
+    margin-left: 0;
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .feature-nav > button {
+    width: 40px;
+    height: 40px;
+  }
+}
 @media (max-width: 365px) {
   .landing-actions > .f1-button {
     padding-inline: 13px;
     font-size: 13px;
   }
   .install-command {
-    font-size: 10px;
+    font-size: 11px;
+    padding-left: 0;
   }
   .install-command > span:first-child {
     display: none;
-  }
-  .install-line > a {
-    width: 30px;
   }
   .show-visual {
     padding-inline: 10px;
@@ -934,7 +966,7 @@
   .sample-SegmentedControl .f1-segment-item {
     padding-inline: 9px;
   }
-  .btn-demo .f1-button {
+  .btn-demo > .f1-button:not(.f1-icon-button) {
     padding-inline: 16px;
     font-size: 13px;
   }
@@ -990,9 +1022,6 @@
     max-width: 78vw;
     line-height: 1.55;
     font-size: 12px;
-  }
-  .install-command {
-    padding-left: 9px;
   }
   .inline-artifact .f1-artifact {
     padding-inline: 10px;

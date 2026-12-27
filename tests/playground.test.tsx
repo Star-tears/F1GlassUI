@@ -17,7 +17,7 @@ const entry: ExampleRecord = {
   code: { zh: code, en: code },
 }
 function mount(search = '', example = entry) {
-  history.replaceState(null, '', '/en' + example.path + search)
+  history.replaceState(null, '', example.path + search)
   return render(
     <Shell path={example.path} locale="en">
       <Detail entry={example} />

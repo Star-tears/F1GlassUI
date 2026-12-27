@@ -657,11 +657,14 @@
     right: 0;
     z-index: 1;
   }
+  .doc-mobile-open .f1-button {
+    min-height: 40px;
+  }
   .doc-page {
     padding-top: 16px;
   }
   .doc-crumb {
-    min-height: var(--f1-control-sm);
+    min-height: 40px;
     padding-right: 7em;
   }
   .doc-crumb:lang(en) {
@@ -692,20 +695,29 @@
     font-size: 13px;
   }
   .preview-bar {
-    padding: 0 6px 0 12px;
+    padding-inline: 8px;
+    gap: 0 6px;
+    flex-wrap: wrap;
   }
   .preview-modes {
-    gap: 12px;
+    gap: 8px;
   }
   .preview-modes button {
     font-size: 12px;
-    min-height: 40px;
+    min-width: 40px;
+    min-height: 42px;
+    justify-content: center;
   }
   .preview-modes button svg {
     display: none;
   }
-  .preview-tools > .f1-button {
-    min-width: 31px;
+  .preview-tools {
+    margin-inline-start: auto;
+  }
+  .preview-tools > .f1-button,
+  .preview-tools .material-trigger {
+    min-width: clamp(36px, (100vw - 146px) / 6, 40px);
+    min-height: 40px;
   }
   .preview-tools > .f1-button > svg {
     width: 15px;
@@ -744,13 +756,36 @@
     padding-inline: 8px;
   }
 }
-@media (max-width: 380px) {
-  .preview-tools > .f1-button {
-    min-width: 27px;
+@media (max-width: 390px) {
+  .preview-bar {
+    padding-inline: 6px;
   }
   .preview-modes {
-    gap: 10px;
+    gap: 6px;
   }
+}
+@media (max-width: 359px) {
+  :root:not([data-entry-view='code']) .preview-bar:has(.preview-tools > button + button) {
+    & .preview-modes,
+    & .preview-tools {
+      width: 100%;
+      justify-content: space-around;
+    }
+    & .preview-modes button {
+      flex: 1;
+    }
+    & .preview-modes button svg {
+      display: block;
+    }
+    & .preview-tools {
+      border-top: 1px solid var(--line);
+    }
+    & .preview-tools button {
+      min-width: 40px;
+    }
+  }
+}
+@media (max-width: 380px) {
   .live-example .f1-segment-item {
     padding-inline: 8px;
   }
@@ -927,27 +962,16 @@
   background: var(--f1-solid);
   backdrop-filter: none;
 }
-@media (max-width: 585px) {
+@media (max-width: 600px) {
   .material-trigger {
     border: none;
     margin: 0;
     background: transparent;
     justify-content: center;
-    width: 31px;
-    height: 33px;
     padding: 0;
   }
   .material-trigger :is(span, svg:last-child) {
     display: none;
-  }
-}
-@media (max-width: 360px) {
-  .preview-bar:has(.material-trigger) {
-    padding-inline: 8px 3px;
-    gap: 3px;
-  }
-  .material-trigger {
-    width: 26px;
   }
 }
 

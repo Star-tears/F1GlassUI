@@ -1,6 +1,7 @@
 :root {
   --frame: min(92vw, 1440px);
-  --header: 52px;
+  --bar-height: 52px;
+  --header: calc(var(--bar-height) + env(safe-area-inset-top, 0px));
   --brand: #f02c2b;
   --display: var(--f1-font);
   --page: #0b0c0f;
@@ -152,6 +153,7 @@ svg {
   top: 0;
   z-index: 90;
   height: var(--header);
+  padding-top: env(safe-area-inset-top, 0px);
   border-bottom: 1px solid var(--line);
   background: var(--topbar);
   backdrop-filter: blur(25px);
@@ -539,10 +541,11 @@ svg {
     gap: 24px;
   }
 }
-@media (max-width: 860px) {
+@media (max-width: 860px), (pointer: coarse) and (max-height: 500px) and (max-width: 1000px) {
   :root {
-    --header: 50px;
-    --frame: 94vw;
+    --bar-height: 50px;
+    --safe-side: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    --frame: min(94vw, 100vw - 2 * var(--safe-side) - 20px);
     --tile-gap: 14px;
     --page-top: 24px;
   }
@@ -554,9 +557,15 @@ svg {
   .header-row {
     gap: 10px;
   }
+  .header-row .brand,
+  .header-tools :is(.top-action, .search-trigger, .menu-trigger) {
+    min-height: 40px;
+  }
+  .header-tools :is(.top-action, .search-trigger, .menu-trigger) {
+    min-width: 40px;
+  }
   .menu-trigger {
     display: inline-flex;
-    min-width: 30px;
     padding: 0;
   }
   .menu-trigger > svg {
@@ -572,11 +581,11 @@ svg {
 }
 @media (max-width: 620px) {
   :root {
-    --header: 48px;
-    --frame: calc(100vw - 28px);
+    --bar-height: 48px;
+    --frame: calc(100vw - 2 * var(--safe-side) - 28px);
   }
   .header-tools {
-    gap: 6px;
+    gap: clamp(0px, 10vw - 32px, 6px);
   }
   .header-row {
     gap: 4px;

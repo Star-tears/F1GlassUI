@@ -33,11 +33,11 @@
 - 每个组件家族在 `src/ui/<名称>.tsx` 中维护。`scripts/component-sources.ts` 检查依赖关系，生成 `dist/registry.json`。CLI 和 `/r/<名称>.json` 从中读取同一份 TSX，按需带上本地依赖。添加组件时在主入口或 Agent 入口导出，并补上对应目录记录和示例。交互组件的具体模块保留 `use client`，使用通配导出的聚合入口不要加这个指令。
 - `scripts/verify-package.mjs` 在消费端按组件路径检查 ESM 导出，编译 CLI 复制的源码和示例，同时验证无样式入口的构建产物未带入玻璃渲染器。
 - `src/tokens.css` 提供主题变量。`src/styles.css` 聚合分组样式。字体按需加载。开发官网也使用公共组件。
-- `web/catalog.ts` 将公共组件映射为分类、名称、路径和双语简介。基础示例放在 `web/demos/basic.tsx`，Agent 示例放在 `web/demos/agent.tsx`。
+- `web/catalog.ts` 将公共组件映射为分类、名称、路径和双语简介。基础示例放在 `web/demos/basic.tsx`，Agent 示例放在 `web/demos/agent.tsx`。首页直接从 `web/demos/button.tsx` 加载默认示例。保留它在 `basic.tsx` 中的再导出，让在线预览和组件目录共用同一份源码。
 - `scripts/resources.ts` 从示例函数提取独立源码和导入，从 TypeScript 提取参数与引用类型。新增示例请使用导出函数 `NameDemo`、具名导入和 `t('中文', 'English')` 字符串字面量。将示例依赖的状态和常量放在示例内部。
 - 在开发服务运行期间修改示例或类型后，执行 `npm run build:lib && npm run resources` 更新下载物和静态示例。正式构建会自动重建。
 - 生成结果位于 `web/public/registry/`、`web/public/r/`、`web/public/downloads/` 和 `web/public/llms*.txt`。这些目录和文件在下次构建时会被替换。
-- `scripts/prerender.tsx` 逐页写出中英文 HTML。中文在根路径，英文在 `/en/` 下。组件的示例以转义的 JSON 内联，首屏可以直接读取服务端标记。
+- `scripts/prerender.tsx` 逐页写出中英文 HTML。英文默认使用根路径，中文在 `/zh/` 下。旧版 `/en/` 链接会跳转到对应的英文页面。组件的示例以转义的 JSON 内联，首屏可以直接读取服务端标记。
 
 ## Ego Browser 验收
 
@@ -76,7 +76,7 @@ for (const locale of ['zh', 'en']) {
 
 ## 官网自动部署
 
-推送到 `main` 后，GitHub Actions 会验证项目、归档 `site/`，再将同一份产物部署到 [Cloudflare 上的官网](https://f1glass-ui.sky-crafting.com/)。如果已有更新的主线提交，旧任务会跳过部署。拉取请求、手动验证和 npm 版本标签不会部署官网。
+推送到 `main` 后，GitHub Actions 会验证项目、归档 `site/`，再将同一份产物部署到 [Cloudflare 上的官网](https://f1glass-ui.sky-crafting.com/zh/)。如果已有更新的主线提交，旧任务会跳过部署。拉取请求、手动验证和 npm 版本标签不会部署官网。
 
 仓库变量 `SITE_URL` 填写不带末尾斜杠的 HTTPS 地址，用于生成规范链接和站点地图。GitHub 的 `website` 环境只允许 `main` 部署。将 `CLOUDFLARE_ACCOUNT_ID` 和 `CLOUDFLARE_API_TOKEN` 保存在该环境的 Secrets 中，令牌只授予 `f1glass-ui` 的 Individual Workers Editor 权限。请勿将这两个值提交到 Git。
 

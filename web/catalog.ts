@@ -663,9 +663,10 @@ export const routes = [
   ...guides.map((x) => x[0]),
   ...catalog.map((i) => i.path),
 ]
-export const href = (path: string, locale: Locale) => (locale === 'en' ? '/en' + path : path)
+export const href = (path: string, locale: Locale) => (locale === 'zh' ? '/zh' + path : path)
 export function parseURL(url: string) {
   const normalized = url.replace(/\/index\.html$/, '/').replace(/\/*$/, '/')
-  const locale: Locale = normalized.startsWith('/en/') ? 'en' : 'zh'
-  return { locale, path: locale === 'en' ? normalized.slice(3) : normalized }
+  const locale: Locale = normalized.startsWith('/zh/') ? 'zh' : 'en'
+  // Accept old /en/ links as well as the canonical unprefixed English routes.
+  return { locale, path: normalized.replace(/^\/(?:zh|en)\//, '/') }
 }

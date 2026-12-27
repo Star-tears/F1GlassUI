@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef, type ComponentType } from 'react'
 import {
   AgentStatus,
   Artifact,
@@ -26,7 +26,7 @@ import {
   Swatches,
 } from 'f1glass-ui/icons'
 import { agents, catalog, byKey, type PageItem } from './catalog'
-import { demoFor } from './demos'
+import { ButtonDemo } from './demos/button'
 import type { ExampleRecord } from './registry'
 import { Hero, Showcase } from './Landing'
 import { useText } from './i18n'
@@ -36,7 +36,10 @@ function Lookup() {
   const t = useText(),
     url = usePath(),
     { locale } = useLocation()
-  const [example, pick] = useState<PageItem>(byKey.Button)
+  const [{ example, Sample }, pick] = useState<{ example: PageItem; Sample: ComponentType }>({
+    example: byKey.Button,
+    Sample: ButtonDemo,
+  })
   const [matched, setMatch] = useState(true)
   const transport: AgentTransport = async function* (text, { signal }) {
     const clean = text.trim().toLowerCase()
@@ -45,8 +48,13 @@ function Lookup() {
       catalog
         .filter((x) => clean.includes(x.key.toLowerCase()) || clean.includes(x.name))
         .sort((a, b) => b.key.length - a.key.length)[0]
+    if (hit) {
+      // Keep all other interactive demos off the homepage's initial dependency graph.
+      const demo = hit.key === 'Button' ? ButtonDemo : (await import('./demos')).demoFor(hit.key)
+      if (signal.aborted) return
+      pick({ example: hit, Sample: demo })
+    }
     setMatch(!!hit)
-    if (hit) pick(hit)
     const result = hit
       ? hit.key + ' · ' + hit.description[locale]
       : t(
@@ -66,7 +74,6 @@ function Lookup() {
     t('配置 Tabs', 'Configure Tabs'),
   ]
   const component = example.key
-  const Sample = demoFor(component)
   const [record, store] = useState<ExampleRecord>()
   useEffect(() => {
     const abort = new AbortController()
@@ -305,8 +312,28 @@ function Extras() {
   )
 }
 export function Home() {
+  const landing = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const panels = landing.current!.querySelectorAll('.show-tile, .home-theme-render')
+    if (!window.IntersectionObserver) {
+      panels.forEach((panel) => panel.setAttribute('data-art', ''))
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          entry.target.setAttribute('data-art', '')
+          observer.unobserve(entry.target)
+        }
+      },
+      { rootMargin: '40px 120px' },
+    )
+    panels.forEach((panel) => observer.observe(panel))
+    return () => observer.disconnect()
+  }, [])
   return (
-    <main id="main" className="landing">
+    <main ref={landing} id="main" className="landing">
       <Hero />
       <Showcase />
       <AgentShowcase />

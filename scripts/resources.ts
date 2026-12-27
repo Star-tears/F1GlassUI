@@ -266,11 +266,17 @@ function componentParts(slug: string, name: string) {
     .map((symbol) => ({ name: symbol.name, props: getProps(symbol.name, true) }))
 }
 
-async function standalone(source: ts.SourceFile, name: string, lang: 'zh' | 'en') {
-  const component = source.statements.find(
-    (s): s is ts.FunctionDeclaration => ts.isFunctionDeclaration(s) && s.name?.text === name + 'Demo',
-  )
-  if (!component?.body) throw new Error('No demo for ' + name)
+async function standalone(module: ts.SourceFile, name: string, lang: 'zh' | 'en') {
+  // A demo can be re-exported from a small entry point used by the homepage.
+  const symbol = checker
+    .getExportsOfModule(checker.getSymbolAtLocation(module)!)
+    .find((item) => item.name === name + 'Demo')
+  const target =
+    symbol && (symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol)
+  const component = target?.valueDeclaration
+  if (!component || !ts.isFunctionDeclaration(component) || !component.body)
+    throw new Error('No demo for ' + name)
+  const source = component.getSourceFile()
   const body = component.body
   const ids = new Set<string>()
   const patches: { from: number; to: number; value: string }[] = []
@@ -378,13 +384,13 @@ const introduction = `# F1GlassUI ${version}
 
 > React 18.3 / 19 UI library with liquid glass controls, SVG icons and agent interactions. Import f1glass-ui/styles.css once for the glass skin. For localized strings, wrap in F1Provider with locale="zh" or "en".
 
-- [Installation](/en/docs/installation/): npm install f1glass-ui or npm install ./${archive}
-- [Composition](/en/docs/installation/#compose): import individual parts, copy editable TSX with npx f1glass-ui add dialog, or build from f1glass-ui/headless without the glass styles.
+- [Installation](/docs/installation/): npm install f1glass-ui or npm install ./${archive}
+- [Composition](/docs/installation/#compose): import individual parts, copy editable TSX with npx f1glass-ui add dialog, or build from f1glass-ui/headless without the glass styles.
 - [shadcn registry](/r/registry.json)
-- [Design](/en/docs/design/): surfaces, cuts, color, motion
-- [Icons](/en/icons/): import named SVGs from f1glass-ui/icons.
-- [Skills](/en/skills/): project-local Codex skills
-- [Chat transport](/en/docs/agent/): streaming, cancellation and decisions
+- [Design](/docs/design/): surfaces, cuts, color, motion
+- [Icons](/icons/): import named SVGs from f1glass-ui/icons.
+- [Skills](/skills/): project-local Codex skills
+- [Chat transport](/docs/agent/): streaming, cancellation and decisions
 - [Machine-readable registry](/registry/index.json)
 - [All examples](/llms-full.txt)
 `
@@ -392,7 +398,7 @@ writeFileSync(
   join(pub, 'llms.txt'),
   introduction +
     '\n## Components\n\n' +
-    index.map((i) => '- [' + i.key + '](/en' + i.path + '): ' + i.description.en).join('\n') +
+    index.map((i) => '- [' + i.key + '](' + i.path + '): ' + i.description.en).join('\n') +
     '\n',
 )
 writeFileSync(

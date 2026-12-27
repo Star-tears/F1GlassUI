@@ -2,9 +2,7 @@ import { useId, useState } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
-  Star,
   Camera,
-  Check,
   ChevronDown,
   Eye,
   Gauge,
@@ -18,7 +16,6 @@ import {
   Sunset,
   Trash,
   Volume,
-  Save,
   Pencil,
   Compass,
   Inbox,
@@ -156,23 +153,8 @@ import {
 } from 'f1glass-ui'
 import { useText } from '../i18n'
 
-export function ButtonDemo() {
-  const t = useText()
-  const [ready, set] = useState(false)
-  const [starred, setStarred] = useState(false)
-  return (
-    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
-      <Button onClick={() => set(!ready)}>
-        {ready ? <Check /> : <Save />}
-        {ready ? t('已保存', 'Saved') : t('保存更改', 'Save changes')}
-      </Button>
-      <Button variant="glass" aria-pressed={starred} onClick={() => setStarred(!starred)}>
-        <Star fill={starred ? 'currentColor' : 'none'} />
-        {t('收藏', 'Favorite')}
-      </Button>
-    </div>
-  )
-}
+export { ButtonDemo } from './button'
+
 export function IconButtonDemo() {
   const t = useText()
   const [on, set] = useState(true)
@@ -613,11 +595,11 @@ export function BreadcrumbsDemo() {
     <Breadcrumbs>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href={t('/', '/en/')}>{t('首页', 'Home')}</BreadcrumbLink>
+          <BreadcrumbLink href={t('/zh/', '/')}>{t('首页', 'Home')}</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink href={t('/components/', '/en/components/')}>
+          <BreadcrumbLink href={t('/zh/components/', '/components/')}>
             {t('组件', 'Components')}
           </BreadcrumbLink>
         </BreadcrumbItem>
@@ -1058,11 +1040,11 @@ export function NavbarDemo() {
     <Navbar
       label={t('站点导航', 'Site navigation')}
       brand="Studio"
-      current={t('/docs/', '/en/docs/')}
+      current={t('/zh/docs/', '/docs/')}
       links={[
-        { label: t('文档', 'Docs'), href: t('/docs/', '/en/docs/') },
-        { label: t('组件', 'Components'), href: t('/components/', '/en/components/') },
-        { label: t('主题', 'Themes'), href: t('/themes/', '/en/themes/') },
+        { label: t('文档', 'Docs'), href: t('/zh/docs/', '/docs/') },
+        { label: t('组件', 'Components'), href: t('/zh/components/', '/components/') },
+        { label: t('主题', 'Themes'), href: t('/zh/themes/', '/themes/') },
       ]}
     />
   )

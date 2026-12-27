@@ -6,6 +6,7 @@ import { useConfiguration, Configure } from '../web/configure'
 import { Workflow } from '../web/Workflow'
 import { Shell } from '../web/shell'
 import { Hero } from '../web/Landing'
+import { Home } from '../web/Home'
 import { Guide } from '../web/guides'
 import { paletteKey } from '../web/recipes'
 import { pageMeta } from '../web/meta'
@@ -15,6 +16,49 @@ import { demoFor } from '../web/demos'
 import { renderToString } from 'react-dom/server'
 
 describe('documentation as a consumer', () => {
+  it.each(['en', 'zh'] as const)('toggles both favorite controls in %s', async (locale) => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <Shell path="/" locale={locale}>
+        <Home />
+      </Shell>,
+    )
+    for (const selector of ['.btn-demo', '.agent-live']) {
+      const group = within(container.querySelector<HTMLElement>(selector)!)
+      const button = group.getByRole('button', { name: locale === 'zh' ? '收藏' : 'Favorite' })
+      for (const pressed of [true, false]) {
+        await user.click(button)
+        expect(button).toHaveAttribute('aria-pressed', String(pressed))
+        expect(button.querySelector('svg')).toHaveAttribute('fill', pressed ? 'currentColor' : 'none')
+        const action =
+          locale === 'zh'
+            ? pressed
+              ? '取消收藏'
+              : '添加收藏'
+            : pressed
+              ? 'Remove from favorites'
+              : 'Add to favorites'
+        expect(button).toHaveAttribute('title', action)
+      }
+    }
+  })
+  it('keeps the initial Button demo interactive and loads another demo on request', async () => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <Shell path="/" locale="en">
+        <Home />
+      </Shell>,
+    )
+    const preview = within(container.querySelector<HTMLElement>('.agent-live')!)
+    await user.click(preview.getByRole('button', { name: 'Save changes' }))
+    expect(preview.getByRole('button', { name: 'Saved' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'How do I use Switch?' }))
+    const autosave = await screen.findByRole('switch', { name: 'Autosave' })
+    expect(autosave.closest('.agent-live')).not.toBeNull()
+    expect(autosave).toBeChecked()
+    await user.click(autosave)
+    expect(autosave).not.toBeChecked()
+  })
   it.each(['zh', 'en'] as const)('keeps the %s search toolbar aligned across sizes', async (locale) => {
     const user = userEvent.setup()
     render(
@@ -188,16 +232,22 @@ describe('documentation as a consumer', () => {
     },
   )
   it('round trips both languages for every page', () => {
+    expect(href('/', 'en')).toBe('/')
+    expect(href('/', 'zh')).toBe('/zh/')
+    expect(parseURL('/')).toEqual({ locale: 'en', path: '/' })
+    expect(parseURL('/zh')).toEqual({ locale: 'zh', path: '/' })
     expect(new Set(routes).size).toBe(routes.length)
     expect(basics.length + agents.length).toBe(catalog.length)
-    for (const path of routes)
+    for (const path of routes) {
+      expect(parseURL('/en' + path)).toEqual({ locale: 'en', path })
       for (const locale of ['zh', 'en'] as const) {
         expect(parseURL(href(path, locale) + 'index.html')).toEqual({ path, locale })
       }
+    }
   })
   it('keeps the configured example and URL context across locales', async () => {
     const user = userEvent.setup()
-    history.replaceState(null, '', '/components/button/?view=code#variants')
+    history.replaceState(null, '', '/zh/components/button/?view=code#variants')
     function Page() {
       const model = useConfiguration('Button')!
       return <Configure name="Button" model={model} />
@@ -210,7 +260,7 @@ describe('documentation as a consumer', () => {
     await user.click(screen.getByRole('switch', { name: 'loading' }))
     await user.click(screen.getByRole('link', { name: /切换到英文/ }))
     expect(location.pathname + location.search + location.hash).toBe(
-      '/en/components/button/?view=code#variants',
+      '/components/button/?view=code#variants',
     )
     expect(document.documentElement.lang).toBe('en')
     expect(screen.getByRole('button', { name: 'Save changes' })).toBeDisabled()

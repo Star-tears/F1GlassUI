@@ -21,7 +21,7 @@ F1GlassUI 根据操作的用途选择轮廓，用明暗对比标明选中项。�
 
 ## 控件尺寸
 
-按钮、输入框和分段选择器共用三档尺寸，默认使用 `md`。在[尺寸预览](https://f1glass-ui.sky-crafting.com/docs/design/#density)中切换工具栏的尺寸，比较文字和控件高度。
+按钮、输入框和分段选择器共用三档尺寸，默认使用 `md`。在[尺寸预览](https://f1glass-ui.sky-crafting.com/zh/docs/design/#density)中切换工具栏的尺寸，比较文字和控件高度。
 
 | size | 桌面高度 | 触屏高度 | 字号 |
 | ---- | -------- | -------- | ---- |
@@ -49,7 +49,7 @@ F1GlassUI 根据操作的用途选择轮廓，用明暗对比标明选中项。�
 
 对话框和搜索面板从顶部的一小段边缘展开。菜单和下拉选项从靠近触发器的一侧展开，空间不足时会跟着面板翻转方向。轮廓用 320ms 展开，用 180ms 沿原路收回。工具提示的过渡更短，抽屉从侧边滑入。
 
-`Dialog`、`Drawer`、`CommandPalette`、`Popover`、`DropdownMenu`、`Tooltip`、`Select`、`Combobox`、`MultiSelect` 和 `ModelPicker` 默认播放进出场动画。传入 `animated={false}` 可同时关闭两段动画。受控使用时，保留组件并更新 `open`，让退出动画完整播放。可在[对话框预览](https://f1glass-ui.sky-crafting.com/components/dialog/#preview)切换动画并复制对应的示例代码。
+`Dialog`、`Drawer`、`CommandPalette`、`Popover`、`DropdownMenu`、`Tooltip`、`Select`、`Combobox`、`MultiSelect` 和 `ModelPicker` 默认播放进出场动画。传入 `animated={false}` 可同时关闭两段动画。受控使用时，保留组件并更新 `open`，让退出动画完整播放。可在[对话框预览](https://f1glass-ui.sky-crafting.com/zh/components/dialog/#preview)切换动画并复制对应的示例代码。
 
 键盘焦点沿底板、滑块或图标的实际轮廓显示。在 `Listbox` 和 `SkillPicker` 中，描边跟随当前焦点，勾选标记代表已选项。用方向键移动焦点，按空格或回车键确认选择。
 

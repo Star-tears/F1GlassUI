@@ -31,7 +31,7 @@ import { useText } from './i18n'
 
 type Location = { locale: Locale; path: string }
 const LocationContext = createContext<Location & { theme: Theme }>({
-  locale: 'zh',
+  locale: 'en',
   path: '/',
   theme: 'light',
 })
