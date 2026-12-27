@@ -38,6 +38,23 @@
   outline-offset: -4px;
 }
 
+/* An outline drawn outside a clipped plate would be clipped away. Grow just
+   the plate by 2px, compensating the 45° corners to keep the fill in place. */
+.f1-button[data-shape='cut']:not(.f1-group > *, .f1-scene-index > *):focus-visible::before {
+  --f1-stroke: 2px;
+  --f1-cut: calc(var(--f1-button-cut) + 1.171573px);
+  --f1-contour: var(--f1-focus);
+  inset: -2px;
+  box-shadow: inset 0 0 0 var(--f1-stroke) var(--f1-contour);
+  outline: none;
+}
+@media (forced-colors: active) {
+  .f1-button[data-shape='cut']:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
 /* Use the same inset polygon as the idle stroke. Listboxes hold DOM focus
    while arrow keys move aria-activedescendant between the options. */
 :is(.f1-cut, .f1-scene, .f1-item, .f1-avatar):focus-visible,

@@ -179,6 +179,14 @@
   flex-wrap: wrap;
   min-width: 0;
 }
+.f1-prompt-spacer + .f1-icon-button {
+  min-width: var(--h);
+}
+.f1-prompt-spacer + .f1-icon-button > svg {
+  width: 1.4em;
+  height: 1.4em;
+  stroke-width: 2;
+}
 .f1-prompt-spacer {
   flex: 1;
   color: var(--f1-muted);

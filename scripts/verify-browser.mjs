@@ -82,6 +82,24 @@ export async function checkPages(
                 layout.push('inconsistent height: ' + control.className)
             }
           }
+          for (const button of document.querySelectorAll('.f1-button[data-shape="cut"]')) {
+            const plate = getComputedStyle(button, '::before')
+            const joined = button.matches('.f1-group > *, .f1-scene-index > *')
+            if (joined) {
+              if (plate.clipPath !== 'none') layout.push('cut through shared button plate')
+            } else if (
+              !plate.clipPath.startsWith('polygon(') ||
+              plate.clipPath.split(',').length !== 6 ||
+              plate.transform !== 'none' ||
+              getComputedStyle(button).clipPath !== 'none'
+            ) {
+              layout.push('invalid cut button: ' + button.getAttribute('data-slot'))
+            }
+          }
+          for (const action of document.querySelectorAll('.f1-prompt-spacer + .f1-icon-button')) {
+            if (action.dataset.shape !== 'cut' || action.offsetWidth !== action.offsetHeight)
+              layout.push('prompt action lost its cut square')
+          }
           // Dialogs open outside the stage. Only check the resting thumbnail.
           for (const demo of document.querySelectorAll('.catalog-render > *')) {
             const rect = demo.getBoundingClientRect()

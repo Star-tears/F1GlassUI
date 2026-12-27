@@ -5,12 +5,14 @@ import { useLiquidGlass, useSlot, cx, type Size } from '../runtime.js'
 
 export interface ButtonProps extends PrimitiveProps {
   size?: Size
+  /** Choose the backing plate independently of the color and interaction state. */
+  shape?: 'skew' | 'cut'
   variant?: 'primary' | 'glass' | 'outline' | 'ghost' | 'contrast'
   block?: boolean
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variant = 'primary', size = 'md', className, block, children, ...props },
+  { variant = 'primary', size = 'md', shape = 'skew', className, block, children, ...props },
   ref,
 ) {
   const slot = useSlot()
@@ -20,6 +22,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       {...slot('button', cx('f1-button', block && 'f1-block'), className)}
       data-variant={variant}
       data-size={size}
+      data-shape={shape}
       {...props}
       ref={optical}
     >

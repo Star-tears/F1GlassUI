@@ -363,6 +363,8 @@ svg {
   translate: 4px;
 }
 .site-footer {
+  --top-button-offset: clamp(16px, 1.5vw, 24px);
+  --top-button-height: 44px;
   border-top: 1px solid var(--line);
   background: var(--page);
   color: var(--soft);
@@ -391,9 +393,72 @@ svg {
 }
 .foot-end {
   border-top: 1px solid var(--line);
-  padding-block: 18px;
-  justify-content: space-between;
+  min-height: calc(var(--top-button-height) + 2 * var(--top-button-offset));
+  padding-block: 16px calc(16px + env(safe-area-inset-bottom));
+  padding-right: calc(56px + var(--top-button-offset) + env(safe-area-inset-right));
+  flex-wrap: wrap;
+  gap: 8px 16px;
   font-size: 12px;
+}
+.foot-end a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  gap: 4px;
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+.site-footer .back-to-top {
+  --h: var(--top-button-height);
+  --hit-width: clamp(46px, 3.6vw, 52px);
+  --f1-cut: 6px;
+  --frame: var(--f1-edge), 0 4px 18px #080c1a26;
+  position: fixed;
+  right: calc(clamp(10px, 4vw - 40px, 24px) + env(safe-area-inset-right));
+  bottom: calc(var(--top-button-offset) + env(safe-area-inset-bottom));
+  z-index: 50;
+  min-width: var(--hit-width);
+}
+@media not (forced-colors: active) {
+  /* Inset the painted plate while keeping the full button clickable. */
+  .site-footer .back-to-top {
+    border: 3px solid transparent;
+    border-inline-width: calc((var(--hit-width) - 30px) / 2);
+  }
+}
+.back-to-top > svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.8;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .back-to-top {
+    animation: back-to-top-enter var(--f1-enter) var(--f1-ease);
+  }
+  .back-to-top > svg {
+    transition: translate var(--f1-quick) var(--f1-ease);
+  }
+  .back-to-top:is(:hover, :focus-visible) > svg {
+    translate: 0 -2px;
+  }
+}
+@keyframes back-to-top-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (max-width: 360px) {
+  .foot-end {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .foot-end a {
+    padding: 0;
+    border: 0;
+  }
 }
 .missing {
   display: grid;

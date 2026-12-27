@@ -29,5 +29,6 @@ export default function Preferences() {
 - 用 `Tabs` 切换面板，用 `SegmentedControl` 改变一项设置。主模式可用 `contrast`，次级设置用 `accent`，每个选项提供唯一的字符串值。
 - `SceneSelector` 适合图片选择，`SceneIndex` 从 1 开始并支持循环，`Steps.current` 从 0 开始。用 `Drawer` 承载设置。
 - `Input` 的 `label`、`hint` 和 `error` 关联到输入框。字符串值使用 `onValueChange`，开关和复选框使用 `onCheckedChange`。图标按钮需要 `label`。
+- 按用途选择底板。`Button` 默认用 `shape="skew"` 突出方向，独立的 `IconButton` 默认用 `shape="cut"` 切去左上角和右下角。发送和停止这类互相切换的操作应保持相同轮廓与尺寸。
 - `F1Provider` 的 `locale` 支持 `zh` 和 `en`。业务文字由应用翻译。材质模式有 `liquid`、`frosted` 和 `solid`。自定义变量用 `tokens` 传递到浮层。
 - 查看已安装包的 `dist/ui/*.d.ts` 与官网 `/registry/index.json` 核对属性。验收键盘、窄屏、减少动态效果和两种主题。

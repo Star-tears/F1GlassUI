@@ -77,6 +77,10 @@ const notes: Record<string, Pair> = {
   onClick: ['原生点击事件的 React 处理函数', 'React click handler'],
   type: ['原生控件类型', 'Native control type'],
   variant: ['选择外观', 'Visual treatment'],
+  shape: [
+    '底板轮廓。skew 倾斜两侧，cut 切去左上角和右下角',
+    'Plate shape. Use skew for slanted sides or cut for top-left and bottom-right cuts.',
+  ],
   max: ['最大可选值', 'Maximum value'],
   min: ['最小可选值', 'Minimum value'],
   today: ['用于突出今天的本地日期', 'Local date marked as today'],

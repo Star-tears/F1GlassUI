@@ -12,9 +12,24 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 
 // One 24-unit grid, 2-unit optical margins, clipped diagonals and a second
 // translucent plane. Geometry is kept inside named exports for tree shaking.
-function glyph(name: string, outline: string, plane?: string, detail?: string, ink?: string) {
+function glyph(
+  name: string,
+  outline: string,
+  plane?: string,
+  detail?: string,
+  ink?: string,
+  pen?: Pick<IconProps, 'strokeWidth' | 'strokeLinecap' | 'strokeLinejoin'>,
+) {
   const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(
-    { size, accent = 'currentColor', title, depth = 0.145, strokeWidth = 1.7, style, ...props },
+    {
+      size,
+      accent = 'currentColor',
+      title,
+      depth = 0.145,
+      strokeWidth = pen?.strokeWidth ?? 1.7,
+      style,
+      ...props
+    },
     ref,
   ) {
     const labeled = Boolean(title || props['aria-label'] || props['aria-labelledby'])
@@ -28,8 +43,8 @@ function glyph(name: string, outline: string, plane?: string, detail?: string, i
         fill="none"
         stroke="currentColor"
         strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeLinecap={pen?.strokeLinecap ?? 'round'}
+        strokeLinejoin={pen?.strokeLinejoin ?? 'round'}
         role={labeled ? 'img' : undefined}
         aria-hidden={labeled ? undefined : true}
         focusable="false"
@@ -64,9 +79,11 @@ export const ArrowUpDown = /* @__PURE__ */ glyph(
 )
 export const ArrowUpRight = /* @__PURE__ */ glyph(
   'ArrowUpRight',
-  'M4.5 19.5 18.9 5.1',
+  'M5.5 18.5 18.5 5.5',
   undefined,
-  'M8 7.1 18.4 4.6Q19.7 4.3 19.4 5.6L16.9 16',
+  'M6 5H19V18',
+  undefined,
+  { strokeWidth: 2.1, strokeLinecap: 'square', strokeLinejoin: 'miter' },
 )
 export const ChevronDown = /* @__PURE__ */ glyph('ChevronDown', 'm5.5 9 6.5 6.5L18.5 9')
 export const ChevronRight = /* @__PURE__ */ glyph('ChevronRight', 'm9 5.5 6.5 6.5L9 18.5')

@@ -33,6 +33,7 @@ export function MessageActions({ text, onRetry, onFeedback, className }: Message
         <>
           <Toggle
             variant="ghost"
+            shape="cut"
             size="sm"
             {...slot('icon-button', 'f1-icon-button')}
             aria-label={t('有帮助', 'Helpful')}
@@ -43,6 +44,7 @@ export function MessageActions({ text, onRetry, onFeedback, className }: Message
           </Toggle>
           <Toggle
             variant="ghost"
+            shape="cut"
             size="sm"
             {...slot('icon-button', 'f1-icon-button')}
             aria-label={t('没有帮助', 'Not helpful')}

@@ -17,6 +17,7 @@ import {
   Dialog,
   DialogClose,
   F1Provider,
+  IconButton,
   Kbd,
   SearchInput,
   SegmentedControl,
@@ -459,12 +460,12 @@ function Design() {
   return (
     <Page
       intro={t(
-        'F1GlassUI 用斜切边缘勾勒控件轮廓，用明暗对比标明选中项。切换下方示例的材质，观察背景细节和文字清晰度的变化。',
-        'F1GlassUI uses angled edges to frame controls and contrast to mark the selected option. Switch materials below to see how they affect background detail and text clarity.',
+        '根据操作的用途选择轮廓。斜边突出方向，对角切口给图标和多行文字留出空间。选中状态用明暗对比和底线标明。',
+        'Choose the silhouette to suit the action. Slanted edges suggest direction. Opposite corner cuts leave room for icons and multiline text. Contrast and an underline indicate selection.',
       )}
       toc={[
         ['density', t('控件尺寸', 'Control size')],
-        ['geometry', t('几何', 'Geometry')],
+        ['geometry', t('按钮轮廓', 'Button shapes')],
         ['selection', t('选择状态', 'Selection')],
         ['glass', t('玻璃材质', 'Glass surfaces')],
         ['tokens', t('变量速查', 'Token reference')],
@@ -478,11 +479,40 @@ function Design() {
         )}
       </p>
       <SizePreview />
-      <Heading id="geometry">{t('底板倾斜，内容保持正向', 'Angled plates, upright content')}</Heading>
+      <Heading id="geometry">{t('按用途选择轮廓', 'Choose a button shape')}</Heading>
       <p>
         {t(
-          '按钮的底板默认倾斜 15°，文字、图标和交互命中区保持正向。面板和下拉选项的两侧保持垂直，左上与右下做切角，便于对齐多行文字。',
-          'Buttons skew their backing plate by 15°. Labels, icons and hit areas stay upright. Panels and menu options have straight sides and small cuts at the top left and bottom right so text stays aligned.',
+          '文字按钮默认使用 15° 斜边。独立图标按钮两侧垂直，左上和右下各切 45°。',
+          'Text buttons default to a 15° slant. Standalone icon buttons have straight sides and 45° cuts at the top left and bottom right. ',
+        )}
+        <a href={url('/agents/prompt-input/#preview')}>{t('发送按钮', 'Send')}</a>
+        {t('切换为停止时，外形和尺寸保持不变。', ' keeps its size and shape when it switches to Stop.')}
+      </p>
+      <div className="design-sample">
+        <div>
+          <code>Button · shape="skew"</code>
+          <Button asChild>
+            <a href={url('/components/button/#variants')}>
+              {t('调整按钮外形', 'Try button shapes')}
+              <ArrowRight />
+            </a>
+          </Button>
+        </div>
+        <div>
+          <code>IconButton · shape="cut"</code>
+          <IconButton asChild variant="primary" label={t('调整图标按钮外形', 'Try icon button shapes')}>
+            <a href={url('/components/icon-button/#variants')}>
+              <ArrowUpRight />
+            </a>
+          </IconButton>
+        </div>
+      </div>
+      <p>
+        {t('通过 ', 'Use ')}
+        <code>shape</code>
+        {t(
+          ' 切换轮廓。文字和图标保持正向，整个矩形都可点击。按钮组共用一块底板。',
+          ' to switch either button between the two styles. Labels and icons stay upright, and the full rectangle remains clickable. Grouped buttons share a single plate.',
         )}
       </p>
       <Heading id="selection">{t('两种选择状态', 'Two selection treatments')}</Heading>
@@ -574,7 +604,14 @@ export default function Preview() {
             {[
               ['--f1-accent', '#ed2423', t('主要操作与选中线', 'Actions and selection')],
               ['--f1-lean', '-15deg', t('底板倾角', 'Plate angle')],
-              ['--f1-cut', '12px', t('面板切角', 'Corner cut')],
+              [
+                '--f1-cut',
+                '12px',
+                t(
+                  '面板与按钮的对角切口，按钮上限为高度的 1/4',
+                  'Opposite cuts on panels and buttons, capped at a quarter of button height',
+                ),
+              ],
               [
                 '--f1-control-sm',
                 '26px / 34px',

@@ -137,7 +137,56 @@ describe('documentation as a consumer', () => {
     expect(headline.textContent).toBe('F1-inspired Liquid Glass Components')
     expect(headline.firstElementChild?.textContent).toBe('F1-inspired')
     expect(pageMeta('/', locale).title).toBe('F1GlassUI · ' + headline.textContent)
+    const hero = within(screen.getByRole('region', { name: headline.textContent! }))
+    expect(hero.getByRole('paragraph').textContent).toBe(
+      locale === 'zh'
+        ? `${basics.length} 个基础组件 · ${agents.length} 个 Agent 组件 · 90 枚 SVG 图标`
+        : `${basics.length} core components · ${agents.length} agent components · 90 SVG icons`,
+    )
   })
+  it.each(['zh', 'en'] as const)(
+    'provides the %s notices link and a scroll-aware return button',
+    async (locale) => {
+      const user = userEvent.setup()
+      const name = locale === 'zh' ? '返回顶部' : 'Back to top'
+      vi.stubGlobal('scrollY', 0)
+      vi.stubGlobal('matchMedia', () => ({
+        matches: locale === 'zh',
+        addEventListener() {},
+        removeEventListener() {},
+      }))
+      try {
+        render(
+          <Shell path="/docs/" locale={locale}>
+            <main id="main" />
+          </Shell>,
+        )
+        const main = screen.getByRole('main')
+        const scroll = vi.spyOn(main, 'scrollIntoView')
+        const footer = within(screen.getByRole('contentinfo'))
+        const notices = footer.getByRole('link', {
+          name: locale === 'zh' ? '第三方许可' : 'Third-party notices',
+        })
+        expect(notices).toHaveAttribute('href', '/notices.txt')
+        expect(notices).toHaveAttribute('target', '_blank')
+        expect(screen.queryByRole('button', { name })).toBeNull()
+        vi.stubGlobal('scrollY', 640)
+        fireEvent.scroll(window)
+        const button = screen.getByRole('button', { name })
+        await user.click(button)
+        expect(main).toHaveFocus()
+        expect(scroll).toHaveBeenCalledWith({
+          block: 'start',
+          behavior: locale === 'zh' ? 'instant' : 'smooth',
+        })
+        vi.stubGlobal('scrollY', 0)
+        fireEvent.scroll(window)
+        expect(button).not.toBeInTheDocument()
+      } finally {
+        vi.unstubAllGlobals()
+      }
+    },
+  )
   it('round trips both languages for every page', () => {
     expect(new Set(routes).size).toBe(routes.length)
     expect(basics.length + agents.length).toBe(catalog.length)
@@ -186,11 +235,16 @@ describe('documentation as a consumer', () => {
       return <Configure name="Button" model={model} />
     }
     const { container } = render(<Preview />)
+    await user.click(screen.getByRole('combobox', { name: /shape/ }))
+    await user.click(await screen.findByRole('option', { name: 'cut' }))
+    expect(screen.getByRole('button', { name: 'Save changes' })).toHaveAttribute('data-shape', 'cut')
+    expect(container.querySelector('pre')?.textContent).toContain('shape="cut"')
     await user.click(screen.getByRole('switch', { name: 'disabled' }))
     expect(screen.getByRole('button', { name: 'Save changes' })).toBeDisabled()
     expect(container.querySelector('pre')?.textContent).toContain('disabled={true}')
     await user.click(screen.getByRole('button', { name: 'Reset props' }))
     expect(screen.getByRole('button', { name: 'Save changes' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Save changes' })).toHaveAttribute('data-shape', 'skew')
     expect(container.querySelector('pre')?.textContent).toContain('disabled={false}')
   })
   it('keeps a theme preview isolated and exports the same tokens', async () => {

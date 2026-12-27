@@ -4,15 +4,18 @@
 
 ## Design principles
 
-F1GlassUI uses angled edges to frame controls and contrast to show which option is selected. These conventions apply to the glass skin. To supply your own styling, use the primitives in `f1glass-ui/headless` or wrap existing components in `<Headless>`.
+F1GlassUI matches the shape of each control to its purpose and uses contrast to indicate selection. These conventions apply to the glass skin. To supply your own styling, use the primitives in `f1glass-ui/headless` or wrap existing components in `<Headless>`.
 
-| Design decision                                    | Application                                                                                         |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Skew the backing plate by 15°                      | Text, icons and interactive hit areas stay upright. Larger panels use two opposing clipped corners. |
-| Select with a contrasting plate and a red baseline | Compact secondary choices can use a solid fill. State is exposed to the accessibility tree.         |
-| Use a 24px blur token and a tint                   | Surface type sets the final strength. Dense content and popovers use stronger tints.                |
-| Keep numbers stable                                | Timing and position labels use tabular numbers. Body text follows the user's language.              |
-| Group by action                                    | Toolbars, fields, switch rows and the responsive drawer share visual rules.                         |
+| Design decision                                    | Application                                                                                                             |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Slant the sides of text buttons                    | `Button` defaults to `shape="skew"`. The plate leans 15° and the label stays upright.                                   |
+| Cut opposing corners on compact actions            | A standalone `IconButton` defaults to `shape="cut"`, with vertical sides and 45° cuts at the top left and bottom right. |
+| Select with a contrasting plate and a red baseline | Compact secondary choices can use a solid fill. State is exposed to the accessibility tree.                             |
+| Use a 24px blur token and a tint                   | Surface type sets the final strength. Dense content and popovers use stronger tints.                                    |
+| Keep numbers stable                                | Timing and position labels use tabular numbers. Body text follows the user's language.                                  |
+| Group by action                                    | Toolbars, fields, switch rows and the responsive drawer share visual rules.                                             |
+
+Both buttons accept either `shape`. Choose color and material independently with `variant`. The corner cut is capped at a quarter of the control height. The full rectangle remains clickable. Send and Stop share the same size and cut corners in the prompt editor. Grouped buttons share a single plate so adjacent controls meet cleanly.
 
 A clipped panel has a one-pixel stroke along the entire silhouette, including the two cut corners. In scrollable menus the stroke stays attached to the frame. Menu options have vertical sides with small cuts at the top left and bottom right, keeping labels aligned when they wrap.
 

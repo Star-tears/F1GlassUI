@@ -32,6 +32,16 @@ describe('the SVG set', () => {
     expect(icon).toHaveAttribute('width', '18')
     expect(icon.querySelector('[fill-opacity]')).toBeNull()
   })
+  it('keeps link arrows crisp without a stylesheet and respects stroke overrides', () => {
+    const { rerender } = render(<Icons.ArrowUpRight title="Open" />)
+    const arrow = screen.getByRole('img', { name: 'Open' })
+    expect(arrow).toHaveAttribute('stroke-linejoin', 'miter')
+    expect(arrow).toHaveAttribute('stroke-linecap', 'square')
+    expect(arrow).toHaveAttribute('stroke-width', '2.1')
+    rerender(<Icons.ArrowUpRight title="Open" strokeWidth={1} strokeLinecap="butt" />)
+    expect(arrow).toHaveAttribute('stroke-width', '1')
+    expect(arrow).toHaveAttribute('stroke-linecap', 'butt')
+  })
   it('finds a Chinese name and exports the selected size as SVG', async () => {
     const user = userEvent.setup()
     render(<IconLibrary />)

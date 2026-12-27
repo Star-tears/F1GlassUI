@@ -18,6 +18,24 @@ import { catalog } from '../web/catalog'
 import { demoFor } from '../web/demos'
 
 describe('headless entry and optional skin', () => {
+  it('selects button geometry independently of variant, size and the rendered element', () => {
+    render(
+      <>
+        <Button>Apply</Button>
+        <UI.IconButton label="Play" variant="primary" />
+        <Button asChild shape="cut" variant="outline">
+          <a href="#details">Details</a>
+        </Button>
+        <UI.IconButton label="Previous" size="lg" shape="skew" />
+      </>,
+    )
+    expect(screen.getByRole('button', { name: 'Apply' })).toHaveAttribute('data-shape', 'skew')
+    expect(screen.getByRole('button', { name: 'Play' })).toHaveAttribute('data-shape', 'cut')
+    const link = screen.getByRole('link', { name: 'Details' })
+    expect(link).toHaveAttribute('data-shape', 'cut')
+    expect(link).not.toHaveAttribute('shape')
+    expect(screen.getByRole('button', { name: 'Previous' })).toHaveAttribute('data-shape', 'skew')
+  })
   it('keeps the entire catalog free of F1 classes and optical canvases when opted out', () => {
     for (const { key } of catalog) {
       const Example = demoFor(key)

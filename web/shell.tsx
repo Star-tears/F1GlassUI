@@ -20,11 +20,12 @@ import {
   F1Provider,
   IconButton,
   Kbd,
+  Tooltip,
   useLiquidGlass,
   type Locale,
   type Theme,
 } from 'f1glass-ui'
-import { navigate, requestPage, updateMetadata } from './navigation'
+import { navigate, requestPage, revealAnchor, updateMetadata } from './navigation'
 import { catalog, nav, guides, github, href, groups, version } from './catalog'
 import { useText } from './i18n'
 
@@ -218,6 +219,33 @@ function Header({
     </header>
   )
 }
+function BackToTop() {
+  const t = useText()
+  const label = t('返回顶部', 'Back to top')
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    const update = () => setVisible(window.scrollY > 200)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
+
+  if (!visible) return null
+  return (
+    <Tooltip content={label} side="left">
+      <IconButton
+        className="back-to-top"
+        label={label}
+        size="lg"
+        variant="contrast"
+        onClick={() => revealAnchor('#main', true)}
+      >
+        <ArrowUp />
+      </IconButton>
+    </Tooltip>
+  )
+}
+
 function SiteFooter() {
   const t = useText(),
     url = usePath()
@@ -253,11 +281,10 @@ function SiteFooter() {
         <span>© 2026 F1GlassUI</span>
         <a href="/notices.txt" target="_blank" rel="noreferrer">
           {t('第三方许可', 'Third-party notices')}
-        </a>
-        <a href="#top">
-          {t('返回顶部', 'Back to top')} <ArrowUp size={13} />
+          <ArrowUpRight size={13} />
         </a>
       </div>
+      <BackToTop />
     </footer>
   )
 }

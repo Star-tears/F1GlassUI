@@ -29,7 +29,8 @@ starters(downloads)
 writeRegistry(pub)
 for (const file of ['palette.css', 'session.css'])
   writeFileSync(join(downloads, file), readFileSync('web/' + file))
-writeFileSync(join(pub, 'notices.txt'), notices())
+// Plain-text viewers may guess a legacy encoding when static hosts omit the charset.
+writeFileSync(join(pub, 'notices.txt'), '\uFEFF' + notices(), 'utf8')
 const symbols: Zippable = {}
 for (const name of iconNames) {
   const svg = renderToStaticMarkup(createElement(Icons[name], { size: 24 })).replace(

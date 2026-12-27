@@ -150,6 +150,8 @@ for (const name of Object.keys(sprite)) {
   assert.equal(svg.documentElement.getAttribute('viewBox'), '0 0 24 24')
 }
 const notices = read('notices.txt')
+assert(notices.startsWith('\uFEFF'), 'Missing UTF-8 marker in third-party notices')
+assert(!notices.includes('\uFFFD'), 'Invalid text in third-party notices')
 assert(notices.includes(readFileSync('licenses/liquid-glass.txt', 'utf8').trim()))
 const skills = unzipSync(readFileSync(join(root, 'downloads/skills.zip')))
 for (const name of ['f1glass-ui', 'f1glass-agent']) {

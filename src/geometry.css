@@ -19,14 +19,9 @@
 }
 .f1-cut,
 .f1-avatar,
-.f1-item {
-  /* The endpoints of a 1px inset on a 45deg edge move by sqrt(2) - 1. */
-  --f1-inner: max(var(--f1-stroke), var(--f1-cut) + 0.414214 * var(--f1-stroke));
-  --f1-interior:
-    var(--f1-inner) var(--f1-stroke), var(--f1-far) var(--f1-stroke),
-    var(--f1-far) calc(100% - var(--f1-inner)), calc(100% - var(--f1-inner)) var(--f1-far),
-    var(--f1-stroke) var(--f1-far), var(--f1-stroke) var(--f1-inner), var(--f1-inner) var(--f1-stroke);
-  clip-path: polygon(
+.f1-item,
+.f1-button[data-shape='cut']::before {
+  --f1-cut-path: polygon(
     var(--f1-cut) 0,
     100% 0,
     100% calc(100% - var(--f1-cut)),
@@ -34,6 +29,17 @@
     0 100%,
     0 var(--f1-cut)
   );
+}
+.f1-cut,
+.f1-avatar,
+.f1-item {
+  /* The endpoints of a 1px inset on a 45deg edge move by sqrt(2) - 1. */
+  --f1-inner: max(var(--f1-stroke), var(--f1-cut) + 0.414214 * var(--f1-stroke));
+  --f1-interior:
+    var(--f1-inner) var(--f1-stroke), var(--f1-far) var(--f1-stroke),
+    var(--f1-far) calc(100% - var(--f1-inner)), calc(100% - var(--f1-inner)) var(--f1-far),
+    var(--f1-stroke) var(--f1-far), var(--f1-stroke) var(--f1-inner), var(--f1-inner) var(--f1-stroke);
+  clip-path: var(--f1-cut-path);
 }
 .f1-group {
   --h: var(--f1-control-md);
@@ -100,13 +106,47 @@
   z-index: 2;
   pointer-events: none;
 }
-/* Menus scroll themselves. Keep their border fixed to the padding box. */
-.f1-menu.f1-cut {
-  --f1-diagonal: calc(var(--f1-cut) * 0.707107 + 1px);
+/* Menus and button plates draw the two diagonal strokes on the fill itself. */
+.f1-menu.f1-cut,
+.f1-button[data-shape='cut']::before {
+  --f1-diagonal: calc(var(--f1-cut) * 0.707107 + var(--f1-stroke));
   --f1-corner-stroke:
     var(--f1-contour) calc(var(--f1-diagonal) - 0.35px), transparent calc(var(--f1-diagonal) + 0.35px);
-  background-image:
-    linear-gradient(135deg, var(--f1-corner-stroke)), linear-gradient(315deg, var(--f1-corner-stroke)),
-    var(--f1-film);
+  --f1-corners:
+    linear-gradient(135deg, var(--f1-corner-stroke)), linear-gradient(315deg, var(--f1-corner-stroke));
+}
+/* Menus scroll themselves. Keep their border fixed to the padding box. */
+.f1-menu.f1-cut {
+  background-image: var(--f1-corners), var(--f1-film);
   box-shadow: inset 0 0 0 1px var(--f1-contour);
+}
+
+/* Cut the plate, never the hit target. Joined controls keep their shared silhouette. */
+.f1-button[data-shape='cut']:not(.f1-group > *, .f1-scene-index > *) {
+  --f1-button-cut: clamp(0px, var(--f1-cut), var(--h) / 4);
+  --f1-inset: 0px;
+  --f1-stroke: 1px;
+  --f1-contour: transparent;
+  &[data-variant='glass'] {
+    --f1-contour: var(--f1-rim);
+    --f1-button-film: var(--f1-film);
+  }
+  &[data-variant='outline'] {
+    --f1-contour: color-mix(in srgb, var(--f1-ink) 45%, transparent);
+  }
+  &:is([aria-pressed='true'], [aria-expanded='true']) {
+    --f1-contour: var(--f1-line);
+  }
+  &::before {
+    --f1-cut: var(--f1-button-cut);
+    transform: none;
+    clip-path: var(--f1-cut-path);
+    /* The focus stroke uses the inset shadow and must appear immediately. */
+    transition-property: background-color;
+    background-image: var(--f1-corners), var(--f1-shine), var(--f1-button-film, none);
+  }
+  &::after {
+    transform: none;
+    right: var(--f1-button-cut);
+  }
 }

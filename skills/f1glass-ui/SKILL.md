@@ -40,6 +40,7 @@ Use `glass="liquid"` for interactive refraction, `glass="frosted"` for a still b
 - `Tabs` owns content panels. `SegmentedControl` changes one setting. Use its `contrast` variant for the main mode and `accent` for compact secondary choices. Supply a group label, distinct string values and readable option labels.
 - Use `SceneSelector` for image choices, `SceneIndex` for a one-based position with wraparound navigation and `Drawer` for a settings sheet. `Steps.current` is zero-based.
 - Use `Input` with `label`, `hint` and `error` for validation. `onValueChange` receives a value. Switches and checkboxes use `onCheckedChange`. Buttons default to `type="button"`. Give icon-only buttons a `label`.
+- Choose the plate by purpose. `Button` defaults to `shape="skew"` for directional actions. Standalone `IconButton` defaults to `shape="cut"` for compact actions such as Send and Stop. Keep both states the same shape and size.
 - Use `tokens={{ '--f1-accent': '#ed2423', '--f1-lean': '-15deg' }}` for local variations. Preserve upright labels and the input hit area. Prefer one blurred surface around dense groups. Put long copy on a solid card.
 
 Inspect the installed `dist/ui/*.d.ts` for exact props. If the docs site is available, `/registry/index.json` lists entries and each entry links to a bilingual example. Verify focus, narrow screens, reduced motion and both themes in the resulting host app.

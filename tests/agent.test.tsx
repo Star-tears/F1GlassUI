@@ -15,6 +15,30 @@ import {
 import { F1Provider } from 'f1glass-ui'
 
 describe('agent interactions', () => {
+  it('keeps the same cut plate when the send action becomes stop', async () => {
+    const user = userEvent.setup()
+    const stop = vi.fn()
+    const send = vi.fn()
+    const { rerender } = render(<PromptInput onSend={send} onStop={stop} />)
+    const submit = screen.getByRole('button', { name: 'Send' })
+    expect(submit).toHaveAttribute('data-shape', 'cut')
+    expect(submit).toHaveAttribute('type', 'submit')
+    expect(submit).toBeDisabled()
+    const size = submit.getAttribute('data-size')
+    await user.type(screen.getByRole('textbox'), 'Draft')
+    expect(submit).toBeEnabled()
+    rerender(<PromptInput onSend={send} onStop={stop} running />)
+    const cancel = screen.getByRole('button', { name: 'Stop generation' })
+    expect(cancel).toHaveAttribute('data-shape', 'cut')
+    expect(cancel).toHaveAttribute('data-size', size)
+    expect(cancel).toHaveAttribute('type', 'button')
+    await user.click(cancel)
+    expect(stop).toHaveBeenCalledTimes(1)
+    expect(send).not.toHaveBeenCalled()
+    rerender(<PromptInput onSend={send} onStop={stop} />)
+    await user.click(screen.getByRole('button', { name: 'Send' }))
+    expect(send).toHaveBeenCalledExactlyOnceWith('Draft')
+  })
   it('sends with Enter, preserving newlines and IME composition', async () => {
     const user = userEvent.setup(),
       send = vi.fn()

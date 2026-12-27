@@ -1,5 +1,5 @@
-import { createElement, useState, type ElementType } from 'react'
-import { Reset } from 'f1glass-ui/icons'
+import { createElement, useState, type ElementType, type ReactElement } from 'react'
+import { Reset, Volume } from 'f1glass-ui/icons'
 import {
   Alert,
   Avatar,
@@ -28,7 +28,7 @@ type Definition = {
   component: ElementType
   fields: Record<string, Option>
   props?: Record<string, Value>
-  children?: string
+  children?: string | { preview: ReactElement; code: string }
 }
 const size = ['md', 'sm', 'lg']
 const tone = ['neutral', 'positive', 'info', 'warning', 'negative', 'accent']
@@ -44,12 +44,25 @@ function definitions(t: ReturnType<typeof useText>): Partial<Record<ComponentNam
       component: Button,
       fields: {
         variant: ['primary', 'glass', 'outline', 'ghost', 'contrast'],
+        shape: ['skew', 'cut'],
         size,
         loading: false,
         disabled: false,
         block: false,
       },
       children: t('保存更改', 'Save changes'),
+    },
+    IconButton: {
+      component: IconButton,
+      fields: {
+        variant: ['glass', 'primary', 'outline', 'ghost', 'contrast'],
+        shape: ['cut', 'skew'],
+        size,
+        loading: false,
+        disabled: false,
+      },
+      props: { label: t('提示音', 'Sound alerts') },
+      children: { preview: <Volume />, code: '<Volume />' },
     },
     Toggle: {
       component: Toggle,
@@ -137,12 +150,11 @@ export function Configure({ name, model }: { name: string; model: Definition }) 
       return '  ' + key + '=' + val
     })
     .join('\n')
-  const code =
-    '<' +
-    name +
-    '\n' +
-    args +
-    (model.children ? '\n>\n  ' + model.children + '\n</' + name + '>' : '\n/>')
+  const child =
+    typeof model.children === 'string'
+      ? { preview: model.children, code: model.children }
+      : model.children
+  const code = '<' + name + '\n' + args + (child ? '\n>\n  ' + child.code + '\n</' + name + '>' : '\n/>')
   return (
     <section className="config-editor">
       <Heading id="variants">{t('调整属性', 'Configure props')}</Heading>
@@ -165,7 +177,7 @@ export function Configure({ name, model }: { name: string; model: Definition }) 
           {createElement(
             model.component,
             { key: resetKey + '-' + JSON.stringify(values), ...props },
-            model.children,
+            child?.preview,
           )}
         </div>
         <div className="config-fields">

@@ -93,19 +93,11 @@ export function Hero() {
           </h1>
           <p>
             {t(
-              '利落的斜切轮廓，细腻的折射与按压回弹。',
-              'Sharp angles, subtle refraction and a soft bounce on press.',
+              basics.length + ' 个基础组件 · ' + agents.length + ' 个 Agent 组件',
+              basics.length + ' core components · ' + agents.length + ' agent components',
             )}
-            <br />
-            <span>
-              {t(
-                basics.length + ' 个基础组件 · ' + agents.length + ' 个 Agent 组件 · 90 枚 SVG 图标',
-                basics.length +
-                  ' core components · ' +
-                  agents.length +
-                  ' agent components · 90 SVG icons',
-              )}
-            </span>
+            <span className="hero-stat-separator"> · </span>
+            <span>{t('90 枚 SVG 图标', '90 SVG icons')}</span>
           </p>
           <div className="landing-actions">
             <Button asChild size="lg">

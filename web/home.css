@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'F1Glass Display';
+  src: url('/fonts/f1glass-display.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
 .landing {
   --home-frame: var(--frame);
   --home-cell: clamp(48px, 5vw, 84px);
@@ -30,6 +38,7 @@
 }
 .hero-fluid {
   --ribbon: url('/images/ribbon-dark.webp');
+  --ribbon-hd: url('/images/ribbon-dark-hd.avif');
   --ribbon-outset: 0px;
   mix-blend-mode: screen;
   margin: auto;
@@ -45,12 +54,19 @@
   background: var(--ribbon) calc(22% - var(--ribbon-outset)) center / cover no-repeat;
   clip-path: inset(0 50% 0 0);
 }
+@supports (background-image: image-set('' type('image/avif'))) {
+  .hero-fluid::before,
+  .hero-fluid::after {
+    background-image: image-set(var(--ribbon-hd) type('image/avif'), var(--ribbon));
+  }
+}
 .hero-fluid::after {
   background-position-x: calc(78% + var(--ribbon-outset));
   clip-path: inset(0 0 0 50%);
 }
 [data-f1-theme='light'] .hero-fluid {
   --ribbon: url('/images/ribbon-light.webp');
+  --ribbon-hd: url('/images/ribbon-light-hd.avif');
   mix-blend-mode: multiply;
 }
 .landing-frame {
@@ -145,8 +161,9 @@
   color: var(--soft);
 }
 .hero-core h1 {
-  font: 670 clamp(36px, 3.25vw, 54px)/1.13 var(--display);
-  letter-spacing: -0.047em;
+  font:
+    italic 700 clamp(36px, 3.25vw, 54px)/1.13 'F1Glass Display',
+    var(--display);
   margin: clamp(20px, 3.7vh, 36px) 0 clamp(16px, 3vh, 28px);
   color: var(--f1-ink);
   text-wrap: balance;
@@ -156,11 +173,18 @@
 }
 .hero-core h1 > span:first-child {
   font-size: 1.16em;
-  font-weight: 760;
-  font-style: italic;
+}
+@media (min-width: 541px) {
+  /* Fit the wider lettering between the ribbons without moving the controls. */
+  .hero-core h1 > span:last-child {
+    font-size: min(1em, clamp(3vw, 27px, 3.95vw));
+    line-height: 1lh;
+  }
 }
 .hero-core h1 em {
-  font-style: normal;
+  /* Keep the italic overhang inside the original red text fill. */
+  padding-right: 0.25em;
+  margin-right: -0.25em;
   color: #ff4942;
   background-image: linear-gradient(118deg, #fb312d 12%, #ff6c66 40%, #ff8379 49%, #f22a29 73%);
   background-clip: text;
@@ -172,15 +196,11 @@
   background-image: linear-gradient(118deg, #c81b20 1%, #ee272b 35%, #f53b36 56%, #dc1f28 75%, #ba131d);
 }
 .hero-core p {
-  font-size: clamp(14px, 1.08vw, 17px);
+  font-size: clamp(13px, 0.93vw, 15px);
   line-height: 1.8;
-  color: var(--f1-ink);
-  font-weight: 480;
-}
-.hero-core p > span {
-  font-size: max(13px, 0.86em);
   color: var(--soft);
   font-weight: 420;
+  text-wrap: balance;
 }
 .landing-actions {
   gap: 10px;
@@ -794,12 +814,6 @@
     margin: 22px 0 18px;
     font-size: min(5.35vw, 35px);
   }
-  .hero-core p {
-    font-size: 14px;
-  }
-  .hero-core p > span {
-    font-size: 13px;
-  }
   .landing-actions {
     margin-top: 24px;
   }
@@ -870,18 +884,6 @@
   }
   .hero-core h1 em {
     display: block;
-  }
-  .hero-core p {
-    font-size: min(4vw, 14px);
-    text-wrap: balance;
-  }
-  .hero-core p > span {
-    display: inline-block;
-    max-width: 100%;
-    font-size: min(3.7vw, 13px);
-    line-height: 1.6;
-    margin-top: 6px;
-    text-wrap: balance;
   }
   .landing-actions > .f1-button {
     min-width: 0;
@@ -996,9 +998,6 @@
   .hero-core p {
     max-width: 78vw;
     line-height: 1.55;
-    text-wrap: balance;
-  }
-  .hero-core p > span {
     font-size: 12px;
   }
   .install-command {
@@ -1009,5 +1008,13 @@
   }
   .agent-live {
     justify-content: safe center;
+  }
+}
+@media (max-width: 430px) {
+  .hero-core .hero-stat-separator {
+    display: none;
+  }
+  .hero-stat-separator + span {
+    display: block;
   }
 }

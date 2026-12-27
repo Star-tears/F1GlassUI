@@ -2,13 +2,14 @@
 
 [English](artwork.md) · **简体中文** · [设计说明](design.zh-CN.md)
 
-以下静态背景由内置 ImageGen 生成，在 `web/public/images/` 中以 WebP 提供。顶栏、正文、控件、折射效果和图标均独立渲染。使用组件库无需引入这些静态图。
+以下静态背景由内置 ImageGen 生成，在 `web/public/images/` 中以 AVIF 和 WebP 提供。顶栏、正文、控件、折射效果和图标均独立渲染。首页标题使用 `web/public/fonts/f1glass-display.woff2` 中的定制斜体字形。使用组件库无需引入这些官网素材。
 
-| 文件                                    | 使用位置                                   |
-| --------------------------------------- | ------------------------------------------ |
-| `ribbon-light.webp`、`ribbon-dark.webp` | 浅色与深色主题下首页居中排版两侧的玻璃曲面 |
-| `caustic.webp`                          | 组件预览和主题工具背后的折射纹理           |
-| `glass-light.webp`、`glass-dark.webp`   | 主题入口和分享预览使用的玻璃层叠图         |
+| 文件                                          | 使用位置                           |
+| --------------------------------------------- | ---------------------------------- |
+| `ribbon-light-hd.avif`、`ribbon-dark-hd.avif` | 首页两侧的高清玻璃曲面             |
+| `ribbon-light.webp`、`ribbon-dark.webp`       | 首页兼容回退和组件预览背景         |
+| `caustic.webp`                                | 组件预览和主题工具背后的折射纹理   |
+| `glass-light.webp`、`glass-dark.webp`         | 主题入口和分享预览使用的玻璃层叠图 |
 
 品牌图形位于 `web/public/mark.svg`。90 枚 React 图标的 SVG 路径在 `src/icons.tsx` 中独立绘制。以下提示词按生成时的原文保留。
 

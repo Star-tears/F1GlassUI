@@ -7,7 +7,7 @@ export interface IconButtonProps extends ButtonProps {
   label: string
 }
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
-  { label, className, variant = 'glass', ...props },
+  { label, className, variant = 'glass', shape = 'cut', ...props },
   ref,
 ) {
   const slot = useSlot()
@@ -17,6 +17,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       ref={ref}
       aria-label={label}
       variant={variant}
+      shape={shape}
       {...slot('icon-button', 'f1-icon-button', className)}
       {...props}
     />

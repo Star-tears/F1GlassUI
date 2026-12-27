@@ -230,10 +230,12 @@ a > svg[data-f1-icon='ArrowUpRight'] {
   flex-shrink: 0;
   transition:
     color var(--f1-quick),
-    translate var(--f1-enter) var(--f1-spring);
+    translate var(--f1-quick) var(--f1-ease);
 }
-a:is(:hover, :focus-visible) > svg[data-f1-icon='ArrowUpRight'] {
-  translate: 2px -2px;
+@media (prefers-reduced-motion: no-preference) {
+  a:is(:hover, :focus-visible) > svg[data-f1-icon='ArrowUpRight'] {
+    translate: 1.5px -1.5px;
+  }
 }
 .f1-group {
   display: inline-flex;

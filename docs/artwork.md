@@ -2,13 +2,14 @@
 
 **English** · [简体中文](artwork.zh-CN.md) · [Design notes](design.md)
 
-The built-in ImageGen tool produced the still images below. WebP versions live in `web/public/images/`. The header, text, controls, refraction effects and icons are rendered separately. No generated illustration is required by the component library.
+The built-in ImageGen tool produced the still images below. AVIF and WebP versions live in `web/public/images/`. The header, text, controls, refraction effects and icons are rendered separately. The homepage uses custom italic lettering from `web/public/fonts/f1glass-display.woff2` for its title. The component library works without these site assets.
 
-| Files                                   | Application                                             |
-| --------------------------------------- | ------------------------------------------------------- |
-| `ribbon-light.webp`, `ribbon-dark.webp` | Light and dark framing for the centered homepage        |
-| `caustic.webp`                          | Optical texture behind live examples and theme controls |
-| `glass-light.webp`, `glass-dark.webp`   | Glass stack used in the theme link and sharing preview  |
+| Files                                         | Application                                             |
+| --------------------------------------------- | ------------------------------------------------------- |
+| `ribbon-light-hd.avif`, `ribbon-dark-hd.avif` | High-resolution glass on the sides of the homepage      |
+| `ribbon-light.webp`, `ribbon-dark.webp`       | Homepage fallback and component preview backgrounds     |
+| `caustic.webp`                                | Optical texture behind live examples and theme controls |
+| `glass-light.webp`, `glass-dark.webp`         | Glass stack used in the theme link and sharing preview  |
 
 The [English](previews/home.webp) and [Chinese](previews/home.zh-CN.webp) README screenshots were captured from the built site in Ego Browser.
 

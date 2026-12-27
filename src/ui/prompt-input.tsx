@@ -129,7 +129,7 @@ export function PromptInput({
         </span>
         {busy && onStop ? (
           <IconButton
-            size="sm"
+            shape="cut"
             label={t('停止生成', 'Stop generation')}
             variant="contrast"
             onClick={onStop}
@@ -138,7 +138,7 @@ export function PromptInput({
           </IconButton>
         ) : (
           <IconButton
-            size="sm"
+            shape="cut"
             type="submit"
             label={t('发送', 'Send')}
             variant="primary"
