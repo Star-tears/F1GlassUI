@@ -37,6 +37,7 @@ import {
 import { version, archive, basics, agents, byKey, type ComponentName } from './catalog'
 import { usePath } from './shell'
 import { useText } from './i18n'
+import { onCopied } from './analytics'
 import { navigate } from './navigation'
 
 function InstallLine() {
@@ -57,7 +58,11 @@ function InstallLine() {
           ))}
         </select>
         <code>{cmd.slice(manager.length)}</code>
-        <CopyButton label={t('复制安装命令', 'Copy install command')} text={cmd} />
+        <CopyButton
+          label={t('复制安装命令', 'Copy install command')}
+          text={cmd}
+          onCopy={onCopied('install_copy')}
+        />
       </div>
       <Tooltip content={t('下载本地安装包', 'Download local package')}>
         <a download href={'/downloads/' + archive} aria-label={t('下载安装包', 'Download package')}>

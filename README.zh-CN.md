@@ -1,5 +1,5 @@
 <h1 align="center">
-  <a href="https://f1glass-ui.sky-crafting.com/zh/">
+  <a href="https://f1glass-ui.sky-crafting.com/zh/?utm_source=readme">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Star-tears/F1GlassUI/refs/heads/main/.github/assets/banner-dark.zh-CN.webp">
       <img src="https://raw.githubusercontent.com/Star-tears/F1GlassUI/refs/heads/main/.github/assets/banner-light.zh-CN.webp" alt="F1GlassUI" width="100%">
@@ -9,7 +9,7 @@
 
 <div align="center">
 
-[官网](https://f1glass-ui.sky-crafting.com/zh/) &nbsp;·&nbsp; [快速开始](https://f1glass-ui.sky-crafting.com/zh/docs/installation/) &nbsp;·&nbsp; [基础组件](https://f1glass-ui.sky-crafting.com/zh/components/) &nbsp;·&nbsp; [Agent UI](https://f1glass-ui.sky-crafting.com/zh/agents/) &nbsp;·&nbsp; [主题编辑器](https://f1glass-ui.sky-crafting.com/zh/themes/) &nbsp;·&nbsp; [English](README.md)
+[官网](https://f1glass-ui.sky-crafting.com/zh/?utm_source=readme) &nbsp;·&nbsp; [快速开始](https://f1glass-ui.sky-crafting.com/zh/docs/installation/?utm_source=readme) &nbsp;·&nbsp; [基础组件](https://f1glass-ui.sky-crafting.com/zh/components/?utm_source=readme) &nbsp;·&nbsp; [Agent UI](https://f1glass-ui.sky-crafting.com/zh/agents/?utm_source=readme) &nbsp;·&nbsp; [主题编辑器](https://f1glass-ui.sky-crafting.com/zh/themes/?utm_source=readme) &nbsp;·&nbsp; [English](README.md)
 
 </div>
 
@@ -17,7 +17,7 @@
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-242933"></a>
   <a href="https://www.npmjs.com/package/f1glass-ui"><img alt="npm" src="https://img.shields.io/npm/v/f1glass-ui?color=e32429&amp;logo=npm&amp;logoColor=white"></a>
   <a href="https://github.com/Star-tears/F1GlassUI/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Star-tears/F1GlassUI/ci.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white"></a>
-  <a href="https://f1glass-ui.sky-crafting.com/zh/docs/installation/"><img alt="React 18.3.1 &amp; 19" src="https://img.shields.io/badge/React-18.3.1%20%7C%2019-087EA4?logo=react&amp;logoColor=white"></a>
+  <a href="https://f1glass-ui.sky-crafting.com/zh/docs/installation/?utm_source=readme"><img alt="React 18.3.1 &amp; 19" src="https://img.shields.io/badge/React-18.3.1%20%7C%2019-087EA4?logo=react&amp;logoColor=white"></a>
 </p>
 
 **F1GlassUI** 提供 64 个基础组件、32 个 Agent 组件和 90 枚 SVG 图标。可以直接使用液态玻璃样式，也可以只引入交互逻辑，或把 TSX 源码复制到项目里修改。
@@ -52,16 +52,16 @@ export default function SyncPreference() {
 
 把开关放在有纹理的背景上，拖动时可以看到折射。将 `glass` 改为 `"frosted"` 或 `"solid"`，即可切换为磨砂或不透明外观。
 
-[体验开关](https://f1glass-ui.sky-crafting.com/zh/components/switch/#preview) · [对比三种材质](https://f1glass-ui.sky-crafting.com/zh/docs/design/#glass) · [下载起步项目](https://f1glass-ui.sky-crafting.com/downloads/f1glass-starter-zh.zip)
+[体验开关](https://f1glass-ui.sky-crafting.com/zh/components/switch/?utm_source=readme#preview) · [对比三种材质](https://f1glass-ui.sky-crafting.com/zh/docs/design/?utm_source=readme#glass) · [下载起步项目](https://f1glass-ui.sky-crafting.com/downloads/f1glass-starter-zh.zip)
 
 ## 交互示例
 
-| 从这里开始                                                     | 可以试什么                                                                                                        |
-| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| [基础组件](https://f1glass-ui.sky-crafting.com/zh/components/) | 在[按钮预览](https://f1glass-ui.sky-crafting.com/zh/components/button/#preview)中切换斜边和切角，复制对应的 JSX。 |
-| [Agent UI](https://f1glass-ui.sky-crafting.com/zh/agents/)     | 在[工具审批示例](https://f1glass-ui.sky-crafting.com/zh/docs/agent/)中允许或拒绝请求，查看导出结果。              |
-| [图标库](https://f1glass-ui.sky-crafting.com/zh/icons/)        | 调整线宽、立体感和强调色，下载独立 SVG。                                                                          |
-| [主题编辑器](https://f1glass-ui.sky-crafting.com/zh/themes/)   | 调整颜色和模糊强度，导出 CSS 变量。                                                                               |
+| 从这里开始                                                                       | 可以试什么                                                                                                                          |
+| -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| [基础组件](https://f1glass-ui.sky-crafting.com/zh/components/?utm_source=readme) | 在[按钮预览](https://f1glass-ui.sky-crafting.com/zh/components/button/?utm_source=readme#preview)中切换斜边和切角，复制对应的 JSX。 |
+| [Agent UI](https://f1glass-ui.sky-crafting.com/zh/agents/?utm_source=readme)     | 在[工具审批示例](https://f1glass-ui.sky-crafting.com/zh/docs/agent/?utm_source=readme)中允许或拒绝请求，查看导出结果。              |
+| [图标库](https://f1glass-ui.sky-crafting.com/zh/icons/?utm_source=readme)        | 调整线宽、立体感和强调色，下载独立 SVG。                                                                                            |
+| [主题编辑器](https://f1glass-ui.sky-crafting.com/zh/themes/?utm_source=readme)   | 调整颜色和模糊强度，导出 CSS 变量。                                                                                                 |
 
 ## 按需接入
 
@@ -189,7 +189,7 @@ export default function Workspace() {
 
 把面板放在有纹理的背景上可以看到折射。按住或拖动开关、滑块时，透镜会放大。设置 `glass="frosted"` 只保留模糊，设置 `glass="solid"` 使用不透明面板。浏览器不支持 GPU 透镜时保留 CSS 控件。[设计说明](docs/design.zh-CN.md)记录了光学实现、无障碍设置与原始 MIT 授权。
 
-对话框、抽屉等浮层默认带有进出场动画，传入 `animated={false}` 可关闭。可在[对话框预览](https://f1glass-ui.sky-crafting.com/zh/components/dialog/#preview)中切换动画，复制或下载对应代码。
+对话框、抽屉等浮层默认带有进出场动画，传入 `animated={false}` 可关闭。可在[对话框预览](https://f1glass-ui.sky-crafting.com/zh/components/dialog/?utm_source=readme#preview)中切换动画，复制或下载对应代码。
 
 - 在入口引入一次 `f1glass-ui/styles.css`，其中已包含设计变量。可选的 `f1glass-ui/fonts.css` 加载随包提供的 Geist 和 Chakra Petch 拉丁字体。中文使用系统字体。
 - 为现有设计系统单独使用变量时，可只引入 `f1glass-ui/tokens.css`。
@@ -232,7 +232,7 @@ export function Preview() {
 
 只传 `transport` 可使用默认布局。在自定义子组件中调用 `useAgentChatContext()` 可以访问当前会话。完全自行渲染时可单独使用 `useAgentChat`。
 
-模型、工具、鉴权和请求处理由接入方负责。传输函数可以返回字符串或异步文本增量。`useAgentChat` 支持主动重试和取消。实际执行前应在服务端核对请求标识和授权。[交互示例](https://f1glass-ui.sky-crafting.com/zh/docs/agent/)可以试用允许、拒绝、停止和 CSV 导出。
+模型、工具、鉴权和请求处理由接入方负责。传输函数可以返回字符串或异步文本增量。`useAgentChat` 支持主动重试和取消。实际执行前应在服务端核对请求标识和授权。[交互示例](https://f1glass-ui.sky-crafting.com/zh/docs/agent/?utm_source=readme)可以试用允许、拒绝、停止和 CSV 导出。
 
 </details>
 

@@ -28,6 +28,7 @@ import {
 } from 'f1glass-ui'
 import { Code, DocTitle, DocsFrame, Heading } from './docs-ui'
 import { useText } from './i18n'
+import { onCopied } from './analytics'
 import { useLocation, usePath } from './shell'
 import { catalog, groups } from './catalog'
 import { Configure, useConfiguration } from './configure'
@@ -227,7 +228,11 @@ function Playground({ entry }: { entry: ExampleRecord }) {
               </Dialog>
             </>
           )}
-          <CopyButton label={t('复制示例', 'Copy example')} text={source} />
+          <CopyButton
+            label={t('复制示例', 'Copy example')}
+            text={source}
+            onCopy={onCopied('code_copy')}
+          />
         </div>
       </div>
       {/* Plain text gives a direct code link its real line count while the

@@ -114,7 +114,9 @@ function QuickStart() {
           'Install the npm package in a React 18.3.1 or 19 project. For an unpublished build, download the archive and follow the local installation steps.',
         )}
       </p>
-      <Code language="bash">{install}</Code>
+      <Code language="bash" copyEvent="install_copy">
+        {install}
+      </Code>
       <div className="guide-buttons">
         <DownloadButton />
         <StarterLink />
@@ -236,7 +238,9 @@ function Installation() {
           'Use matching React and React DOM versions, either 18.3.1 or 19.x. For a version published to npm, run this in your app.',
         )}
       </p>
-      <Code language="bash">{install}</Code>
+      <Code language="bash" copyEvent="install_copy">
+        {install}
+      </Code>
       <p>
         {t('试用未发布版本时，下载 ', 'For an unpublished build, download ')}
         <code>{archive}</code>
@@ -246,7 +250,9 @@ function Installation() {
         )}
       </p>
       <DownloadButton />
-      <Code language="bash">{installArchive}</Code>
+      <Code language="bash" copyEvent="install_copy">
+        {installArchive}
+      </Code>
       <Heading id="compose">{t('组合子组件', 'Compose the parts')}</Heading>
       <p>
         {t(
@@ -323,7 +329,9 @@ export function Settings() {
           'In a shadcn project, install the dialog directly from the registry. Each component page links to its own registry item.',
         )}
       </p>
-      <Code language="bash">{installDialog}</Code>
+      <Code language="bash" copyEvent="install_copy">
+        {installDialog}
+      </Code>
       <a className="inline-doc-link" href="/r/registry.json" target="_blank" rel="noreferrer">
         {t('查看 shadcn 目录', 'Browse the shadcn registry')} <ArrowUpRight />
       </a>

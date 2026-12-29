@@ -203,7 +203,7 @@ ${entries.map(([k, v]) => "      '" + k + "': '" + v + "',").join('\n')}
           'Load this CSS after the library stylesheet. Apply the my-glass-theme class to your F1Provider.',
         )}
       </p>
-      <Code language="css" file="theme.css">
+      <Code language="css" file="theme.css" copyEvent="theme_copy">
         {css}
       </Code>
       <Button asChild size="sm" variant="glass">

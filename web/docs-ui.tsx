@@ -16,13 +16,16 @@ import {
 import { Button, CopyButton, Drawer, SearchInput } from 'f1glass-ui'
 import { catalog, guides, groups, agents, basics, archive, type PageItem } from './catalog'
 import { useText } from './i18n'
+import { onCopied, type CopyAction } from './analytics'
 import { usePath, useLocation } from './shell'
 
 export function Code({
   children,
   language = 'tsx',
   file,
+  copyEvent = 'code_copy',
 }: {
+  copyEvent?: CopyAction
   children: string
   language?: 'tsx' | 'css' | 'json' | 'bash' | 'text'
   file?: string
@@ -33,7 +36,7 @@ export function Code({
       <div className="snippet-top">
         {language === 'bash' ? <Terminal /> : <CodeBrackets />}
         {file ?? (language === 'bash' ? 'Shell' : language.toUpperCase())}
-        <CopyButton text={children} label={t('复制代码', 'Copy code')} />
+        <CopyButton onCopy={onCopied(copyEvent)} text={children} label={t('复制代码', 'Copy code')} />
       </div>
       <pre tabIndex={0} aria-label={file ?? t('示例代码', 'Example code')}>
         <code>

@@ -12,6 +12,7 @@ import {
 import { iconNames, iconTitles, type IconName } from './icon-list'
 import { useQuery, setQuery } from './query'
 import { useText } from './i18n'
+import { onCopied } from './analytics'
 
 function svgText(node: SVGSVGElement) {
   const svg = node.cloneNode(true) as SVGSVGElement
@@ -119,7 +120,7 @@ function Inspect({ name, appearance }: { name: IconName; appearance: Appearance 
           value={format}
           onValueChange={change}
         />
-        <CopyButton text={text} />
+        <CopyButton text={text} onCopy={onCopied('icon_copy')} />
       </div>
       <pre tabIndex={0}>
         <code>{text}</code>

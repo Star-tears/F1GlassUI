@@ -82,7 +82,9 @@ export function Usage({ entry }: { entry: ExampleRecord }) {
         )}
         <a href={url('/docs/installation/#copy')}>{t('查看目录和导入方式', 'See paths and imports')}</a>
       </p>
-      <Code language="bash">{'npx f1glass-ui add ' + entry.slug}</Code>
+      <Code language="bash" copyEvent="install_copy">
+        {'npx f1glass-ui add ' + entry.slug}
+      </Code>
       <details
         className="type-details source-files"
         onToggle={(event) => setOpen(event.currentTarget.open)}

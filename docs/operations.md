@@ -76,11 +76,21 @@ Check focus restoration, search, language switching, browser history, repeated n
 
 ## Website deployment
 
-After a push to `main`, GitHub Actions verifies the project, archives `site/` and deploys that exact artifact to [Cloudflare Workers](https://f1glass-ui.sky-crafting.com/). The deploy job skips commits that another push has superseded. Pull requests, manual checks and npm tags do not deploy the site.
+After a push to `main`, GitHub Actions verifies the project, archives `site/` together with the event collection Worker and deploys that exact artifact to [Cloudflare Workers](https://f1glass-ui.sky-crafting.com/). The deploy job skips commits that another push has superseded. Pull requests, manual checks and npm tags do not deploy the site.
 
 The repository variable `SITE_URL` sets the HTTPS origin without a trailing slash for canonical links and the sitemap. Only `main` can use the `website` environment. It holds `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Scope the token to Individual Workers Editor on `f1glass-ui`. Keep both values out of Git.
 
-To check the upload locally, run the build below and then `npx --no-install cf deploy ./site --dry-run`. Check the CI deploy job for errors. To roll back, restore the previous deployment in Cloudflare and revert the change on `main` before the next deployment.
+To check the upload locally, run the build below and then `npm run verify:worker`. Check the CI deploy job for errors. To roll back, restore the previous deployment in Cloudflare and revert the change on `main` before the next deployment.
+
+## Site channels and usage
+
+From the checkout, use a Cloudflare account with Analytics Engine read access. Keep the deployment token separate. Run `npm run analytics` for seven days of events by channel. Use `npm run analytics -- 30 --pages --countries` to include page and country for the last 30 days. Add `--sql` to print the query only. Reports apply sampling weights, return the top 1,000 groups and exclude the `smoke` test campaign.
+
+Share links such as `https://f1glass-ui.sky-crafting.com/?utm_source=reddit&utm_medium=social&utm_campaign=launch`. Use the source, medium and campaign labels in `web/metrics.ts`. Unknown values become `other`. Without a source tag, the site checks known referring domains. Missing or internal referrals become `direct`. GitHub and npm share the README, so its links retain the `readme` label when the referring domain is missing. Keep personal data out of tags.
+
+A document load or reload counts as `entry`. Client-side page changes count as `page_view`. Add both for total views. The original channel lasts for that document. Only successful copies emit `install_copy`, `code_copy`, `theme_copy` or `icon_copy`. Download and outbound link counts measure clicks. They cannot confirm installation. These counts differ from Cloudflare Web Analytics and do not identify unique visitors.
+
+Collection runs only on the production origin. The footer preference, DNT, GPC and browser automation signals can disable it. The Worker rate limits by address. Events omit IP addresses, visitor IDs, full referrers, user input and clipboard text. [Analytics Engine](https://developers.cloudflare.com/analytics/analytics-engine/limits/) retains data for three months. In `f1glass_site_events`, `index1` holds the channel and `blob1` through `blob5` hold action, page, medium, campaign and country. A static-only archive has no collection endpoint.
 
 ## Static hosting
 

@@ -404,7 +404,7 @@ svg {
   padding-bottom: 4px;
 }
 .foot-content a:hover,
-.foot-end a:hover {
+.foot-end :is(a, .analytics-settings):hover {
   color: var(--f1-ink);
 }
 .foot-end {
@@ -416,13 +416,27 @@ svg {
   gap: 8px 16px;
   font-size: 12px;
 }
-.foot-end a {
+.foot-end :is(a, .analytics-settings) {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
   gap: 4px;
   padding-left: 16px;
   border-left: 1px solid var(--line);
+}
+.analytics-settings {
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.analytics-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--soft);
 }
 .site-footer .back-to-top {
   --h: var(--top-button-height);
@@ -472,7 +486,7 @@ svg {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     gap: 4px 8px;
   }
-  .foot-end a {
+  .foot-end :is(a, .analytics-settings) {
     min-height: 34px;
     padding: 0;
     border: 0;

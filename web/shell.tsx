@@ -28,6 +28,8 @@ import {
 import { navigate, requestPage, revealAnchor, updateMetadata } from './navigation'
 import { catalog, nav, guides, github, href, groups, version } from './catalog'
 import { useText } from './i18n'
+import { trackLink, trackPage } from './analytics'
+import { AnalyticsSettings } from './AnalyticsSettings'
 
 type Location = { locale: Locale; path: string }
 const LocationContext = createContext<Location & { theme: Theme }>({
@@ -291,6 +293,7 @@ function SiteFooter() {
           {t('第三方许可', 'Third-party notices')}
           <ArrowUpRight size={13} />
         </a>
+        <AnalyticsSettings />
       </div>
       <BackToTop />
     </footer>
@@ -304,6 +307,13 @@ export function Shell({ locale: initialLocale, path, children }: Location & { ch
     set(document.documentElement.dataset.f1Theme === 'light' ? 'light' : 'dark')
     updateMetadata(new URL(href(path, locale), location.href), path, locale)
   }, [locale, path])
+  useEffect(() => {
+    trackPage(path, locale)
+  }, [path, locale])
+  useEffect(() => {
+    document.addEventListener('click', trackLink)
+    return () => document.removeEventListener('click', trackLink)
+  }, [])
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark'
     document.documentElement.dataset.f1Theme = next

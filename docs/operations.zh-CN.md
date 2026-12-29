@@ -76,11 +76,21 @@ for (const locale of ['zh', 'en']) {
 
 ## 官网自动部署
 
-推送到 `main` 后，GitHub Actions 会验证项目、归档 `site/`，再将同一份产物部署到 [Cloudflare 上的官网](https://f1glass-ui.sky-crafting.com/zh/)。如果已有更新的主线提交，旧任务会跳过部署。拉取请求、手动验证和 npm 版本标签不会部署官网。
+推送到 `main` 后，GitHub Actions 会验证项目、把 `site/` 和接收统计事件的 Worker 一起归档，再将同一份产物部署到 [Cloudflare 上的官网](https://f1glass-ui.sky-crafting.com/zh/)。如果已有更新的主线提交，旧任务会跳过部署。拉取请求、手动验证和 npm 版本标签不会部署官网。
 
 仓库变量 `SITE_URL` 填写不带末尾斜杠的 HTTPS 地址，用于生成规范链接和站点地图。GitHub 的 `website` 环境只允许 `main` 部署。将 `CLOUDFLARE_ACCOUNT_ID` 和 `CLOUDFLARE_API_TOKEN` 保存在该环境的 Secrets 中，令牌只授予 `f1glass-ui` 的 Individual Workers Editor 权限。请勿将这两个值提交到 Git。
 
-完成下方构建后，可以执行 `npx --no-install cf deploy ./site --dry-run` 在本机检查待上传内容。部署失败时查看 CI 的 deploy 任务。需要回滚时，在 Cloudflare 恢复上一版部署，并在下次部署前撤回主线上的对应改动。
+完成下方构建后，可以执行 `npm run verify:worker` 在本机检查待上传内容。部署失败时查看 CI 的 deploy 任务。需要回滚时，在 Cloudflare 恢复上一版部署，并在下次部署前撤回主线上的对应改动。
+
+## 官网渠道与使用统计
+
+在项目目录中使用有 Analytics Engine 读取权限的 Cloudflare 账号。部署令牌只用于部署。执行 `npm run analytics` 查看最近 7 天的渠道和操作次数。执行 `npm run analytics -- 30 --pages --countries` 可按页面和国家或地区细分最近 30 天的事件。加上 `--sql` 可以只打印查询语句。结果按采样权重计算，最多显示前 1000 组，默认排除 `smoke` 测试。
+
+分享链接示例为 `https://f1glass-ui.sky-crafting.com/zh/?utm_source=juejin&utm_medium=social&utm_campaign=launch`。来源、媒介和活动名只接受 `web/metrics.ts` 中的标签，未知值归为 `other`。未指定来源时匹配常见来源域名，来源缺失或站内来源记为 `direct`。GitHub 与 npm 共用 README，来源域名缺失时保留 `readme`。请勿在参数中填写个人信息。
+
+首次加载或刷新记录一次 `entry`，站内切换页面记录 `page_view`，两者相加为页面浏览量。渠道只随当前文档内的导航保留。复制成功才记录 `install_copy`、`code_copy`、`theme_copy` 或 `icon_copy`。下载和外链仅统计点击，不能据此确认安装。此处没有独立访客计数，统计口径与 Cloudflare Web Analytics 有差异。
+
+仅正式域名上报。页脚可关闭，浏览器的 DNT、GPC 和自动化信号也会关闭上报。Worker 按地址限流，事件中不写入 IP、用户标识、原始来源网址、输入文本或复制内容。[Analytics Engine](https://developers.cloudflare.com/analytics/analytics-engine/limits/) 保留三个月。表 `f1glass_site_events` 用 `index1` 表示渠道，`blob1` 到 `blob5` 依次表示操作、页面、媒介、活动和国家或地区。仅部署静态包时没有统计接口。
 
 ## 静态托管准备
 

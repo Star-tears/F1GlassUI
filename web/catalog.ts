@@ -2,12 +2,13 @@ import type * as UI from 'f1glass-ui'
 import type * as AI from 'f1glass-ui/agent'
 import type { Locale } from 'f1glass-ui'
 import pkg from '../package.json'
+import { siteOrigin } from './metrics'
 export const version = pkg.version
 export const github = 'https://github.com/Star-tears/F1GlassUI'
 export const archive = 'f1glass-ui-' + version + '.tgz'
 export const install = 'npm install f1glass-ui'
 export const installArchive = 'npm install ./' + archive
-export const installDialog = 'npx shadcn@latest add ' + pkg.homepage + '/r/dialog.json'
+export const installDialog = 'npx shadcn@latest add ' + siteOrigin + '/r/dialog.json'
 
 export const groups = {
   actions: ['基础操作', 'Actions'],
