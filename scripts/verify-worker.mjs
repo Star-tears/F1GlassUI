@@ -55,12 +55,23 @@ limited = false
 assert.equal(points.length, 0)
 await post(204, {}, { 'Content-Length': '' })
 assert.deepEqual(points, [
-  { indexes: ['github'], blobs: ['install_copy', '/zh/docs/installation/', 'referral', 'none', 'JP'] },
+  {
+    indexes: ['install_copy:/zh/docs/installation/:referral:none:JP:github'],
+    blobs: ['install_copy', '/zh/docs/installation/', 'referral', 'none', 'JP', 'github'],
+  },
 ])
 await post(
   204,
   { page: '/components/button/', campaign: 'smoke' },
   { 'User-Agent': 'HeadlessChrome/100' },
 )
-assert.equal(points.length, 2)
+await post(204, { action: 'entry' })
+await post(204, {
+  page: '/zh/components/date-range-picker/',
+  action: 'example_download',
+  source: 'xiaohongshu',
+  campaign: 'showcase',
+})
+assert.equal(new Set(points.map((p) => p.indexes[0])).size, 4)
+assert(points.every((p) => Buffer.byteLength(p.indexes[0]) <= 96))
 console.log('Verified the deployed module contract, privacy filters, rate limit and static fallback.')

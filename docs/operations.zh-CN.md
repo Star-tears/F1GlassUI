@@ -90,7 +90,7 @@ for (const locale of ['zh', 'en']) {
 
 首次加载或刷新记录一次 `entry`，站内切换页面记录 `page_view`，两者相加为页面浏览量。渠道只随当前文档内的导航保留。复制成功才记录 `install_copy`、`code_copy`、`theme_copy` 或 `icon_copy`。下载和外链仅统计点击，不能据此确认安装。此处没有独立访客计数，统计口径与 Cloudflare Web Analytics 有差异。
 
-仅正式域名上报。页脚可关闭，浏览器的 DNT、GPC 和自动化信号也会关闭上报。Worker 按地址限流，事件中不写入 IP、用户标识、原始来源网址、输入文本或复制内容。[Analytics Engine](https://developers.cloudflare.com/analytics/analytics-engine/limits/) 保留三个月。表 `f1glass_site_events` 用 `index1` 表示渠道，`blob1` 到 `blob5` 依次表示操作、页面、媒介、活动和国家或地区。仅部署静态包时没有统计接口。
+仅正式域名上报。页脚可关闭，浏览器的 DNT、GPC 和自动化信号也会关闭上报。Worker 按地址限流，事件中不写入 IP、用户标识、原始来源网址、输入文本或复制内容。[Analytics Engine](https://developers.cloudflare.com/analytics/analytics-engine/limits/) 保留三个月。表 `f1glass_site_events` 的 `blob1` 到 `blob6` 依次表示操作、页面、媒介、活动、国家或地区和渠道，`index1` 把这些标签组合成采样键。仅部署静态包时没有统计接口。
 
 ## 静态托管准备
 

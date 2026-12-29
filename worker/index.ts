@@ -66,10 +66,17 @@ export default {
       return reply(204)
     const rate = await env.EVENT_LIMIT.limit({ key: headers.get('CF-Connecting-IP') ?? 'unknown' })
     if (!rate.success) return reply(429)
-    env.EVENTS.writeDataPoint({
-      indexes: [event.source],
-      blobs: [event.action, event.page, event.medium, event.campaign, request.cf?.country ?? 'XX'],
-    })
+    // Sample identical groups together so a burst of views cannot stand in
+    // for rarer actions such as an install copy or a download.
+    const labels = [
+      event.action,
+      event.page,
+      event.medium,
+      event.campaign,
+      request.cf?.country ?? 'XX',
+      event.source,
+    ]
+    env.EVENTS.writeDataPoint({ indexes: [labels.join(':')], blobs: labels })
     return reply(204)
   },
 } satisfies ExportedHandler<InferEnv<typeof config.worker>>

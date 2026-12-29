@@ -90,7 +90,7 @@ Share links such as `https://f1glass-ui.sky-crafting.com/?utm_source=reddit&utm_
 
 A document load or reload counts as `entry`. Client-side page changes count as `page_view`. Add both for total views. The original channel lasts for that document. Only successful copies emit `install_copy`, `code_copy`, `theme_copy` or `icon_copy`. Download and outbound link counts measure clicks. They cannot confirm installation. These counts differ from Cloudflare Web Analytics and do not identify unique visitors.
 
-Collection runs only on the production origin. The footer preference, DNT, GPC and browser automation signals can disable it. The Worker rate limits by address. Events omit IP addresses, visitor IDs, full referrers, user input and clipboard text. [Analytics Engine](https://developers.cloudflare.com/analytics/analytics-engine/limits/) retains data for three months. In `f1glass_site_events`, `index1` holds the channel and `blob1` through `blob5` hold action, page, medium, campaign and country. A static-only archive has no collection endpoint.
+Collection runs only on the production origin. The footer preference, DNT, GPC and browser automation signals can disable it. The Worker rate limits by address. Events omit IP addresses, visitor IDs, full referrers, user input and clipboard text. [Analytics Engine](https://developers.cloudflare.com/analytics/analytics-engine/limits/) retains data for three months. In `f1glass_site_events`, `blob1` through `blob6` hold action, page, medium, campaign, country and channel. The sampling key `index1` combines these labels. A static-only archive has no collection endpoint.
 
 ## Static hosting
 
