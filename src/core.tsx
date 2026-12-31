@@ -21,6 +21,8 @@ export type Theme = 'light' | 'dark'
 export type GlassMode = 'liquid' | 'frosted' | 'solid'
 export type Locale = 'zh' | 'en'
 export type Size = 'sm' | 'md' | 'lg'
+/** Choose slanted outer edges or a continuous rectangular frame with angled details inside. */
+export type ControlShape = 'skew' | 'rect'
 export type Tone = 'neutral' | 'accent' | 'positive' | 'negative' | 'info' | 'warning'
 export type Tokens = CSSProperties & { [K in `--f1-${string}`]?: string | number }
 export type Choice = { value: string; label: ReactNode; disabled?: boolean; icon?: ReactNode }

@@ -5,6 +5,7 @@ import {
   type Box,
   useLiquidGlass,
   useSlot,
+  type ControlShape,
   type Size,
   type FieldProps,
   useField,
@@ -14,6 +15,7 @@ import { forwardRef, type ReactNode } from 'react'
 
 export interface InputProps extends NativeInput, FieldProps {
   size?: Size
+  shape?: ControlShape
   prefix?: ReactNode
   suffix?: ReactNode
   onValueChange?: (value: string) => void
@@ -30,6 +32,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(pro
     prefix,
     suffix,
     size = 'md',
+    shape,
     className,
     onChange,
     onValueChange,
@@ -40,6 +43,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(pro
       ref={useLiquidGlass<HTMLDivElement>(undefined, 'control')}
       {...slot('input-frame', 'f1-input-frame f1-skew')}
       data-size={size}
+      data-shape={shape}
       data-disabled={rest.disabled || undefined}
     >
       {prefix}

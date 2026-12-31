@@ -136,20 +136,21 @@ function ButtonsSample() {
         title={t('新建项目', 'New project')}
         description={t('项目仅保存在这个预览中。', 'This project lives in the preview.')}
         trigger={
-          <Button title={title || undefined}>
+          <Button shape="rect" title={title || undefined}>
             {title ? <Check /> : <Plus />}
             <span>{title || t('新建项目', 'New project')}</span>
           </Button>
         }
         footer={
           <DialogClose asChild>
-            <Button disabled={!draft.trim()} onClick={() => setTitle(draft.trim())}>
+            <Button shape="rect" disabled={!draft.trim()} onClick={() => setTitle(draft.trim())}>
               {t('创建', 'Create')}
             </Button>
           </DialogClose>
         }
       >
         <Input
+          shape="rect"
           label={t('项目名称', 'Project name')}
           value={draft}
           maxLength={12}
@@ -157,6 +158,7 @@ function ButtonsSample() {
         />
       </Dialog>
       <IconButton
+        shape="rect"
         label={t('收藏', 'Favorite')}
         title={star ? t('取消收藏', 'Remove from favorites') : t('添加收藏', 'Add to favorites')}
         aria-pressed={star}
@@ -172,12 +174,14 @@ function Switches() {
   return (
     <div className="two-settings">
       <Preference
+        shape="rect"
         icon={<Cloud />}
         label={<label htmlFor="sync-sample">{t('自动同步', 'Auto sync')}</label>}
       >
         <Switch id="sync-sample" defaultChecked size="sm" />
       </Preference>
       <Preference
+        shape="rect"
         icon={<Bell />}
         label={<label htmlFor="alerts-sample">{t('消息提醒', 'Notifications')}</label>}
       >
@@ -202,6 +206,7 @@ function SearchSample() {
       }}
     >
       <Input
+        shape="rect"
         aria-label={t('搜索组件', 'Find a component')}
         placeholder={t('搜索组件…', 'Find a component…')}
         value={q}
@@ -252,6 +257,7 @@ function Example({ name }: { name: ComponentName }) {
     )
   return (
     <SegmentedControl
+      shape="rect"
       label={t('外观', 'Appearance')}
       defaultValue="light"
       options={[

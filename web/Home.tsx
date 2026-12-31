@@ -27,6 +27,7 @@ import {
 } from 'f1glass-ui/icons'
 import { agents, catalog, byKey, type PageItem } from './catalog'
 import { ButtonDemo } from './demos/button'
+import type { DemoProps } from './demos'
 import type { ExampleRecord } from './registry'
 import { Hero, Showcase } from './Landing'
 import { useText } from './i18n'
@@ -36,7 +37,7 @@ function Lookup() {
   const t = useText(),
     url = usePath(),
     { locale } = useLocation()
-  const [{ example, Sample }, pick] = useState<{ example: PageItem; Sample: ComponentType }>({
+  const [{ example, Sample }, pick] = useState<{ example: PageItem; Sample: ComponentType<DemoProps> }>({
     example: byKey.Button,
     Sample: ButtonDemo,
   })
@@ -201,7 +202,7 @@ function Lookup() {
                 }
               >
                 <div className="agent-live">
-                  <Sample />
+                  <Sample shape="rect" />
                 </div>
                 <a className="text-link" href={url(example.path)}>
                   {t('打开交互示例', 'Open live example')}

@@ -130,11 +130,10 @@
   clip-path: polygon(var(--sweep) 0, 100% 0, 2px 100%, 0 100%);
 }
 .f1-drawer::after {
-  --f1-stroke-width: 100%;
   left: calc(var(--sweep) * 0.8);
   width: calc(var(--sweep) * 0.2 + 6px);
   height: 20%;
-  background: linear-gradient(var(--f1-accent) 0 0) left top no-repeat;
+  background: linear-gradient(var(--f1-accent) 0 0) left top / 100% 100% no-repeat;
   clip-path: polygon(calc(100% - 6px) 0, 100% 0, 6px 100%, 0 100%);
 }
 .f1-drawer .f1-title {
@@ -207,9 +206,13 @@
     clip-path: var(--layer-fold);
     transition: none;
   }
+  /* Reveal the two modal accents once. They stay intact as the layer closes. */
   .f1-dialog[data-animated='true']::before {
     transform-origin: left center;
     transition: transform var(--f1-draw) var(--f1-ease);
+  }
+  .f1-drawer[data-animated='true']::after {
+    transition: background-size var(--f1-draw-short) var(--f1-ease);
   }
   .f1-backdrop[data-animated='true'] {
     transition: opacity var(--f1-quick) ease-out;
@@ -224,6 +227,9 @@
     .f1-dialog[data-animated='true']::before {
       transform: scaleX(0);
     }
+    .f1-drawer[data-animated='true']::after {
+      background-size: 100% 0%;
+    }
     .f1-backdrop[data-animated='true'] {
       opacity: 0;
     }
@@ -233,10 +239,6 @@
   }
   :is(.f1-dialog, .f1-menu, .f1-tooltip)[data-animated='true'][data-state='closed'] {
     clip-path: var(--layer-fold);
-  }
-  .f1-dialog[data-animated='true'][data-state='closed']::before {
-    transform: scaleX(0);
-    transition: transform var(--f1-draw-short) ease-in;
   }
   .f1-backdrop[data-animated='true'][data-state='closed'] {
     opacity: 0;

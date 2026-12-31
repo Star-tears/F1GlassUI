@@ -1,10 +1,9 @@
 /* Compute the inset on the element that owns the height and the theme's angle. */
 :where(.f1-skew, .f1-button, .f1-tab-list, .f1-segment, .f1-preference, .f1-group, .f1-scene-index) {
   --f1-slope: 0.267949;
-  --f1-inset: calc(var(--h, var(--f1-control-md)) * var(--f1-slope) / 2);
-}
-@supports (width: calc(1px * abs(tan(-15deg)))) {
-  :where(.f1-skew, .f1-button, .f1-tab-list, .f1-segment, .f1-preference, .f1-group, .f1-scene-index) {
+  --f1-half-slant: calc(var(--h, var(--f1-control-md)) * var(--f1-slope) / 2);
+  --f1-inset: var(--f1-half-slant);
+  @supports (width: calc(1px * abs(tan(-15deg)))) {
     --f1-slope: abs(tan(var(--f1-lean)));
   }
 }

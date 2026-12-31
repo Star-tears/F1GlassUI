@@ -97,13 +97,12 @@
   min-height: 58px;
   height: auto;
   resize: vertical;
-  background: linear-gradient(var(--f1-accent) 0 0) left bottom / 0% 2px no-repeat var(--f1-recess);
-  transition: background-size var(--f1-draw-short) var(--f1-ease);
+  background: var(--f1-recess);
   border: 1px solid var(--f1-line);
   line-height: 1.5;
 }
 .f1-textarea:focus {
-  background-size: 100% 2px;
+  background: linear-gradient(var(--f1-accent) 0 0) left bottom / 100% 2px no-repeat var(--f1-recess);
 }
 .f1-textarea[aria-invalid='true'] {
   border-color: var(--f1-negative);
@@ -607,20 +606,14 @@
   --f1-contour: var(--f1-line);
   background: var(--f1-plate);
 }
-.f1-item::before {
+.f1-item:is([data-highlighted], :focus-visible)::before,
+.f1-listbox .f1-item[aria-selected='true']::before {
   content: '';
   position: absolute;
   inset: calc(var(--f1-cut) - 3px) auto 0 0;
   width: 3px;
   background: var(--f1-accent);
   pointer-events: none;
-  transform-origin: top;
-  scale: 1 0;
-  transition: scale var(--f1-stroke-time, var(--f1-draw-short)) var(--f1-ease);
-}
-.f1-item:is([data-highlighted], :focus-visible)::before,
-.f1-listbox .f1-item[aria-selected='true']::before {
-  scale: 1 var(--f1-stroke-height, 100%);
 }
 .f1-item:active:not([aria-disabled='true'], [data-disabled]) {
   scale: 0.99 0.945;

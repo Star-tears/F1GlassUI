@@ -12,7 +12,7 @@ import { tmpdir } from 'node:os'
 import { resolve, join } from 'node:path'
 import { build } from 'vite'
 import { unzipSync } from 'fflate'
-import { materialPreviews, previewSource } from '../web/material.ts'
+import { supportsCut, materialPreviews, previewSource } from '../web/material.ts'
 import assert from 'node:assert/strict'
 
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'))
@@ -103,6 +103,7 @@ try {
   const publicExports = {}
   let examples = 0,
     variants = 0,
+    shapeVariants = 0,
     instant = 0
   for (const entry of entries) {
     const data = read('web/public' + entry.example)
@@ -113,6 +114,15 @@ try {
     for (const [lang, code] of Object.entries(data.code)) {
       write(data.key + '-' + lang + '.tsx', code)
       examples++
+      if (data.props.some((prop) => prop.name === 'shape')) {
+        assert(code.includes('shape="rect"'), data.key + ' is missing rectangular end caps')
+        for (const shape of supportsCut(data.key) ? ['skew', 'cut'] : ['skew']) {
+          const source = previewSource(data, lang, 'liquid', undefined, true, shape)
+          assert(source.includes(`shape="${shape}"`), data.key + ' lost the ' + shape + ' shape')
+          write(data.key + '-' + lang + '-' + shape + '.tsx', source)
+          shapeVariants++
+        }
+      }
       if (data.props.some((prop) => prop.name === 'animated')) {
         assert(code.includes('animated={true}'), data.key + ' is missing its animation control')
         const source = previewSource(data, lang, 'liquid', undefined, false)
@@ -284,6 +294,8 @@ for (const [slug, names] of Object.entries(` +
     'examples,',
     variants,
     'material variants,',
+    shapeVariants,
+    'additional shape variants,',
     instant,
     'examples without motion, both starters and four localized skill snippets compile.',
     entries.length,

@@ -116,16 +116,13 @@
   inset: 0;
   z-index: -1;
   transform: skewX(var(--f1-lean));
-  background: linear-gradient(var(--f1-accent) 0 0) left bottom / 0% 2px no-repeat var(--f1-plate);
-  transition: background-size var(--f1-draw-short) var(--f1-ease);
+  background: var(--f1-plate);
 }
 .filter-row button[aria-pressed='true'] {
   color: var(--f1-bg);
 }
 .filter-row button[aria-pressed='true']::before {
-  background-color: var(--f1-ink);
-  background-size: 100% 2px;
-  transition-duration: var(--f1-draw);
+  background: linear-gradient(var(--f1-accent) 0 0) left bottom / 100% 2px no-repeat var(--f1-ink);
 }
 .filter-row button[aria-pressed='false']:hover::before {
   background-color: var(--f1-hover);
@@ -169,9 +166,7 @@
   overflow: hidden;
   border-radius: calc(var(--site-radius) - 5px);
   border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
-  background:
-    radial-gradient(circle, var(--grid) 1px, transparent 1.2px) 50% 50% / 12px 12px,
-    linear-gradient(150deg, var(--plate), var(--tile));
+  background: linear-gradient(135deg, var(--plate), var(--tile));
   pointer-events: none;
 }
 .catalog-stage[data-photo] {
@@ -179,25 +174,18 @@
     linear-gradient(0deg, #0d1425a3, #0f172733),
     url('/images/caustic.webp') 88% center/cover;
 }
-.catalog-stage:has(.catalog-render[data-component='IconButton']) {
+.catalog-stage:has(.catalog-render:is([data-component='Button'], [data-component='IconButton'])) {
   background:
     url('/images/ribbon-light.webp') 88% center / 310% auto,
     var(--tile);
 }
-[data-f1-theme='dark'] .catalog-stage:has(.catalog-render[data-component='IconButton']) {
+[data-f1-theme='dark']
+  .catalog-stage:has(.catalog-render:is([data-component='Button'], [data-component='IconButton'])) {
   background-image: url('/images/ribbon-dark.webp');
 }
 .catalog-stage:has(.catalog-render[data-component='Button']) {
-  background:
-    linear-gradient(
-      130deg,
-      transparent 40%,
-      #fff1 40.3%,
-      transparent 45%,
-      #98aed22b 72%,
-      transparent 72.3%
-    ),
-    var(--plate);
+  background-position: 90% center;
+  background-size: 176% auto;
 }
 .catalog-render {
   position: absolute;

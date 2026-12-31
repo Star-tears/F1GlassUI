@@ -34,7 +34,7 @@ export default function App() {
   const id = useId()
   return (
     <F1Provider locale="${locale}" theme="dark">
-      <Preference>
+      <Preference shape="rect">
         <PreferenceIcon aria-hidden><Gauge /></PreferenceIcon>
         <PreferenceLabel asChild>
           <label htmlFor={id}>${label}</label>

@@ -1,22 +1,24 @@
-/* Keep the stroke mounted across state changes. Only its visible length
-   changes, so a quick reversal picks up where the previous stroke stopped. */
+/* State marks appear at full length. Only the enclosing layer owns motion. */
 :where(
-  .f1-button,
-  .f1-tab,
-  .f1-input-frame,
-  .f1-week button,
-  .f1-otp > span,
-  .f1-nav-links a,
-  .f1-segment-item
+  .f1-button:is([data-variant='contrast'], [aria-pressed='true'], [aria-expanded='true']),
+  .f1-tab[data-state='active'],
+  .f1-nav-links a[aria-current],
+  .f1-week [aria-current='date'],
+  .f1-otp:focus-within > span[data-cursor],
+  .f1-segment:not([data-variant='accent'], [data-dragging]) > [aria-checked='true'],
+  .f1-input-frame:is(
+    :focus-within,
+    [data-state='open'],
+    [aria-invalid='true'],
+    :has([aria-expanded='true'], [aria-invalid='true'])
+  )
 )::after,
-.f1-prompt::before {
+.f1-prompt:focus-within::before {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
   background: linear-gradient(var(--f1-accent) 0 0) left bottom / 100% 2px no-repeat;
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path var(--f1-draw-short) var(--f1-ease);
 }
 :is(.f1-button, .f1-tab, .f1-input-frame, .f1-segment-item)::after {
   transform: skewX(var(--f1-lean));
@@ -39,104 +41,16 @@
 .f1-input-frame:is([aria-invalid='true'], :has([aria-invalid='true']))::after {
   background-image: linear-gradient(var(--f1-negative) 0 0);
 }
-.f1-button:is([data-variant='contrast'], [aria-pressed='true'], [aria-expanded='true'])::after,
-.f1-tab[data-state='active']::after,
-.f1-nav-links a[aria-current]::after,
-.f1-week [aria-current='date']::after,
-.f1-otp:focus-within > span[data-cursor]::after,
-.f1-segment:not([data-variant='accent'], [data-dragging]) > [aria-checked='true']::after,
-.f1-prompt:focus-within::before,
-.f1-input-frame:is(
-    :focus-within,
-    [data-state='open'],
-    [aria-invalid='true'],
-    :has([aria-expanded='true'], [aria-invalid='true'])
-  )::after {
-  clip-path: var(--f1-stroke-x, inset(0));
-  transition-duration: var(--f1-stroke-time, var(--f1-draw));
-}
 
-.f1-preference::after,
-.f1-file::before {
+.f1-preference:focus-within::after,
+.f1-file[aria-pressed='true']::before {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
   background: linear-gradient(var(--f1-accent) 0 0) left top / 3px 100% no-repeat;
-  clip-path: inset(0 0 100%);
-  transition: clip-path var(--f1-draw-short) var(--f1-ease);
 }
-.f1-preference::after {
+.f1-preference:focus-within::after {
   inset-inline: var(--f1-inset);
   transform: skewX(var(--f1-lean));
-}
-.f1-preference:focus-within::after,
-.f1-file[aria-pressed='true']::before {
-  clip-path: var(--f1-stroke-y, inset(0));
-  transition-duration: var(--f1-stroke-time, var(--f1-draw));
-}
-
-/* The host owns the exit lifetime. Retract its marks while it is still present. */
-:is(.f1-modal, .f1-menu, .f1-toast, .f1-details)[data-state='closed'] {
-  --f1-stroke-x: inset(0 100% 0 0);
-  --f1-stroke-y: inset(0 0 100%);
-  --f1-stroke-height: 0%;
-  --f1-stroke-time: var(--f1-draw-short);
-}
-.f1-panel::before {
-  clip-path: var(--f1-stroke-x, inset(0));
-  transition: clip-path var(--f1-stroke-time, var(--f1-draw)) var(--f1-ease);
-}
-.f1-code-label::before,
-.f1-toast::before {
-  transform-origin: center top;
-  scale: 1 var(--f1-stroke-height, 100%);
-  transition: scale var(--f1-stroke-time, var(--f1-draw)) var(--f1-ease);
-}
-.f1-drawer[data-animated='true']::after,
-.f1-message[data-from='user'] .f1-message-body,
-.f1-alert {
-  background-size: var(--f1-stroke-width, 3px) var(--f1-stroke-height, 100%);
-  transition: background-size var(--f1-stroke-time, var(--f1-draw)) var(--f1-ease);
-}
-
-@starting-style {
-  .f1-panel::before {
-    clip-path: inset(0 100% 0 0);
-  }
-  .f1-code-label::before,
-  .f1-toast::before {
-    scale: 1 0;
-  }
-  .f1-drawer[data-animated='true']::after,
-  .f1-message[data-from='user'] .f1-message-body,
-  .f1-alert {
-    background-size: var(--f1-stroke-width, 3px) 0%;
-  }
-  .f1-button:is([data-variant='contrast'], [aria-pressed='true'], [aria-expanded='true'])::after,
-  .f1-tab[data-state='active']::after,
-  .f1-input-frame:is(
-      :focus-within,
-      [data-state='open'],
-      [aria-invalid='true'],
-      :has([aria-expanded='true'], [aria-invalid='true'])
-    )::after,
-  .f1-prompt:focus-within::before,
-  .f1-otp:focus-within > span[data-cursor]::after,
-  .f1-nav-links a[aria-current]::after,
-  .f1-week [aria-current='date']::after,
-  .f1-segment:not([data-variant='accent'], [data-dragging]) > [aria-checked='true']::after {
-    clip-path: inset(0 100% 0 0);
-  }
-  .f1-file[aria-pressed='true']::before,
-  .f1-preference:focus-within::after {
-    clip-path: inset(0 0 100%);
-  }
-  .f1-item:is([data-highlighted], :focus-visible)::before,
-  .f1-listbox .f1-item[aria-selected='true']::before {
-    scale: 1 0;
-  }
-}
-:is(.f1-modal, .f1-menu)[data-animated='false'] {
-  --f1-stroke-time: 0ms;
 }

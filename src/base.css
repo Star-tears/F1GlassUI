@@ -672,7 +672,7 @@ a > svg[data-f1-icon='ArrowUpRight'] {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  background: linear-gradient(var(--tone) 0 0) left top no-repeat
+  background: linear-gradient(var(--tone) 0 0) left top / 3px 100% no-repeat
     color-mix(in srgb, var(--tone) 9%, transparent);
   color: var(--f1-ink);
   padding: 10px 12px 10px 14px;

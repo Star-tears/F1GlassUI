@@ -457,7 +457,7 @@
     );
 }
 .btn-demo {
-  gap: 6px;
+  gap: 12px;
   position: relative;
   max-width: 100%;
 }
@@ -500,7 +500,7 @@
 }
 .two-settings {
   display: grid;
-  gap: 4px;
+  gap: 8px;
   width: min(100%, 244px);
 }
 .two-settings .f1-preference::before {

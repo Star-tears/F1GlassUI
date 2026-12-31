@@ -15,7 +15,20 @@ F1GlassUI matches the shape of each control to its purpose and uses contrast to 
 | Keep numbers stable                                | Timing and position labels use tabular numbers. Body text follows the user's language.                                  |
 | Group by action                                    | Toolbars, fields, switch rows and the responsive drawer share visual rules.                                             |
 
-Both buttons accept either `shape`. Choose color and material independently with `variant`. The corner cut is capped at a quarter of the control height. The full rectangle remains clickable. Send and Stop share the same size and cut corners in the prompt editor. Grouped buttons share a single plate so adjacent controls meet cleanly.
+Both buttons support `skew`, `cut` and `rect` shapes. Choose color and material independently with `variant`. The corner cut is capped at a quarter of the control height. The full rectangle remains clickable. Send and Stop share the same size and cut corners in the prompt editor. Grouped buttons share a single plate so adjacent controls meet cleanly.
+
+For grids, forms and toolbars, use [`shape="rect"`](https://f1glass-ui.sky-crafting.com/components/button/?shape=rect#preview). The outer frame stays continuous. A tonal trapezoid holds a leading or trailing icon next to its label. Text buttons use subtle end facets. The full button stays clickable, with no extra DOM nodes or tab stops. Set `--f1-cap-width` to adjust the narrow edge of a facet and `--f1-cap-gap` to adjust the separation. Both default to 4px.
+
+```tsx
+<F1Provider tokens={{ '--f1-cap-width': '4px', '--f1-cap-gap': '4px' }}>
+  <Input label="Project name" shape="rect" />
+  <Button block shape="rect">
+    Save
+  </Button>
+</F1Provider>
+```
+
+Fields and preference rows use the angled area for icons or actions. In a composed `Select`, set the shape on `SelectTrigger`. Icon buttons, badges and chips keep one compact surface. Apply `shape="rect"` to a `ButtonGroup`, `SegmentedControl`, plate-style `Tabs` or `SceneSelector` to align both ends and keep angled joins between choices.
 
 A clipped panel has a one-pixel stroke along the entire silhouette, including the two cut corners. In scrollable menus the stroke stays attached to the frame. Menu options have vertical sides with small cuts at the top left and bottom right, keeping labels aligned when they wrap.
 
@@ -43,7 +56,9 @@ The switch and slider shaders and spring model in `src/optics/` are adapted from
 
 ## Motion and accessibility
 
-Selection lines draw in 220ms (`--f1-draw`). Short marks and retractions take 140ms (`--f1-draw-short`). When you switch tabs, the previous underline retracts as the new one draws in place. In manual activation mode the line stays on the selected tab until you confirm with Space or Enter.
+Accents on panels, headings, alerts and messages stay in place. Buttons, tabs, fields and menu items update their marks immediately on selection, focus or validation changes. In manual activation mode the underline stays on the selected tab until you confirm with Space or Enter.
+
+Only the top line on dialogs and command palettes (`--f1-draw`, 220ms) and the stripe on drawers (`--f1-draw-short`, 140ms) slide in on entry. Each mark remains intact as its layer closes.
 
 Keyboard outlines appear immediately. The volume example sizes the entire slider so the native track and the liquid lens share a single width.
 

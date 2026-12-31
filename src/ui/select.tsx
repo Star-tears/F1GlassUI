@@ -14,12 +14,14 @@ import {
   useField,
   type FloatingProps,
   type FieldProps,
+  type ControlShape,
   type Choice,
 } from '../runtime.js'
 import { Check, ChevronDown } from '../icons.js'
 
 export interface SelectOptionsProps extends FieldProps {
   label: string
+  shape?: ControlShape
   options: readonly Choice[]
   placeholder?: string
   id?: string
@@ -50,6 +52,7 @@ function OptionsSelect(
     hint,
     error,
     wrapperClassName,
+    shape,
     className,
     value,
     defaultValue,
@@ -61,7 +64,7 @@ function OptionsSelect(
   const t = useLabels()
   return wrap(
     <Select {...rest} value={current} onValueChange={set}>
-      <SelectTrigger {...attrs} className={className}>
+      <SelectTrigger {...attrs} shape={shape} className={className}>
         <SelectValue placeholder={placeholder ?? t('选择一项', 'Select an option')}>
           {options.find((item) => item.value === current)?.label}
         </SelectValue>
@@ -98,9 +101,10 @@ export const SelectScrollDownButton = Primitive.ScrollDownButton
 
 export type SelectTriggerProps = ComponentPropsWithoutRef<typeof Primitive.Trigger> & {
   icon?: ReactElement | null
+  shape?: ControlShape
 }
 export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(function SelectTrigger(
-  { className, children, icon = <ChevronDown aria-hidden />, ...props },
+  { className, children, shape, icon = <ChevronDown aria-hidden />, ...props },
   ref,
 ) {
   const slot = useSlot()
@@ -108,6 +112,7 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(f
     <Primitive.Trigger
       ref={useLiquidGlass(ref, 'control')}
       {...slot('select-trigger', 'f1-plain f1-input-frame f1-select f1-skew', className)}
+      data-shape={shape}
       {...props}
       {...useMenuTrigger(props)}
     >

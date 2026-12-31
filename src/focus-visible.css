@@ -48,6 +48,24 @@
   box-shadow: inset 0 0 0 var(--f1-stroke) var(--f1-contour);
   outline: none;
 }
+/* Frame the whole plate. No corner or angled divider should cut this ring. */
+.f1-button[data-shape='rect']:not(.f1-group > *, .f1-scene-index > *):focus-visible,
+.f1-input-frame[data-shape='rect']:is(:focus-visible, :has(> .f1-input:focus-visible)),
+.f1-chip[data-shape='rect']:has(> button:focus-visible) {
+  outline: 2px solid var(--f1-focus);
+  outline-offset: 2px;
+  &::before {
+    outline: none;
+  }
+}
+.f1-tabs[data-shape='rect'][data-variant='plate'] > .f1-tab-list > .f1-tab:focus-visible,
+:is(.f1-group, .f1-scene-index)[data-shape='rect'] > .f1-button:focus-visible {
+  outline: 2px solid var(--f1-focus);
+  outline-offset: -2px;
+  &::before {
+    outline: none;
+  }
+}
 @media (forced-colors: active) {
   .f1-button[data-shape='cut']:focus-visible {
     outline: 2px solid Highlight;
@@ -97,20 +115,14 @@
   scale: 1.2;
   filter: drop-shadow(0 0 1px var(--f1-bg));
 }
-.f1-rating label::after {
+.f1-rating label:has(input:focus-visible)::after {
   content: '';
   position: absolute;
   inset: auto 4px 0;
   height: 2px;
   background: var(--f1-focus);
   transform: skewX(var(--f1-lean));
-  transform-origin: left;
-  scale: 0 1;
-  transition: scale var(--f1-draw-short) var(--f1-ease);
   pointer-events: none;
-}
-.f1-rating label:has(input:focus-visible)::after {
-  scale: 1;
 }
 .f1-upload:has(> input:focus-visible) {
   border-style: solid;

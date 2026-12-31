@@ -17,6 +17,7 @@ export function MaterialPicker({
   const names = useMaterials()
   return (
     <SegmentedControl
+      shape="rect"
       label={label}
       size="sm"
       value={value}

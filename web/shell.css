@@ -213,7 +213,7 @@ svg {
 .desktop-navigation a:is(:hover, [aria-current]) {
   color: var(--f1-ink);
 }
-.desktop-navigation a::after {
+.desktop-navigation a[aria-current]::after {
   content: '';
   position: absolute;
   height: 2px;
@@ -222,13 +222,6 @@ svg {
   right: 0;
   transform: skewX(var(--f1-lean));
   background: var(--f1-accent);
-  transform-origin: left center;
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path var(--f1-draw-short) var(--f1-ease);
-}
-.desktop-navigation a[aria-current]::after {
-  clip-path: inset(0);
-  transition-duration: var(--f1-draw);
 }
 .header-tools {
   margin-left: auto;

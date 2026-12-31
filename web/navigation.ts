@@ -143,7 +143,6 @@ function animate(content: () => void, direction: Direction, insideDocs: boolean)
     }
   }
   const done = (async () => {
-    outgoing.dataset.f1Leaving = ''
     await phase(
       outgoing,
       [
@@ -154,7 +153,6 @@ function animate(content: () => void, direction: Direction, insideDocs: boolean)
       'cubic-bezier(.42,0,.76,.44)',
     )
     if (stopped) return
-    delete outgoing.dataset.f1Leaving
     content()
     const incoming = find() ?? document.querySelector<HTMLElement>('main')
     if (!incoming || stopped) return
@@ -171,7 +169,6 @@ function animate(content: () => void, direction: Direction, insideDocs: boolean)
   return {
     stop: () => {
       stopped = true
-      delete outgoing.dataset.f1Leaving
       running?.cancel()
     },
     done,

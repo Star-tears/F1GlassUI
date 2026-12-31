@@ -1,5 +1,5 @@
 'use client'
-import { useLabels, type Selection, type Choice } from '../runtime.js'
+import { useLabels, type Selection, type Choice, type ControlShape } from '../runtime.js'
 import { Select } from './select.js'
 
 export function ModelPicker({
@@ -8,6 +8,7 @@ export function ModelPicker({
   ...props
 }: Selection<string> & {
   models: readonly Choice[]
+  shape?: ControlShape
   label?: string
   animated?: boolean
   disabled?: boolean

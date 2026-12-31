@@ -1,8 +1,9 @@
 'use client'
 import { forwardRef, type ReactNode } from 'react'
-import { createPart, useSlot, type Box } from '../runtime.js'
+import { createPart, useSlot, type Box, type ControlShape } from '../runtime.js'
 
 export interface PreferenceProps extends Box {
+  shape?: ControlShape
   icon?: ReactNode
   label?: ReactNode
   description?: ReactNode
@@ -20,12 +21,12 @@ export const PreferenceDescription = /* @__PURE__ */ createPart(
   'f1-pref-note',
 )
 export const Preference = forwardRef<HTMLDivElement, PreferenceProps>(function Preference(
-  { icon, label, description, className, children, ...props },
+  { icon, label, description, shape, className, children, ...props },
   ref,
 ) {
   const slot = useSlot()
   return (
-    <div {...slot('preference', 'f1-preference', className)} {...props} ref={ref}>
+    <div {...slot('preference', 'f1-preference', className)} data-shape={shape} {...props} ref={ref}>
       {icon && <PreferenceIcon aria-hidden>{icon}</PreferenceIcon>}
       {label === undefined ? (
         children

@@ -36,6 +36,70 @@ describe('headless entry and optional skin', () => {
     expect(link).not.toHaveAttribute('shape')
     expect(screen.getByRole('button', { name: 'Previous' })).toHaveAttribute('data-shape', 'skew')
   })
+  it('keeps rectangular decoration on the plate and preserves the original controls', async () => {
+    const user = userEvent.setup()
+    const input = createRef<HTMLInputElement>()
+    const options = [
+      { label: 'One', value: 'one' },
+      { label: 'Two', value: 'two' },
+    ]
+    const { container } = render(
+      <UI.F1Provider tokens={{ '--f1-cap-gap': '3px', '--f1-cap-width': '0px' }}>
+        <Button asChild shape="rect" block>
+          <a href="#details">Details</a>
+        </Button>
+        <UI.Input shape="rect" ref={input} label="Name" />
+        <UI.Select label="Option" options={options} shape="rect" />
+        <UI.ButtonGroup label="Tools" shape="rect">
+          <UI.IconButton label="Previous" />
+          <UI.Toggle>Favorite</UI.Toggle>
+        </UI.ButtonGroup>
+        <UI.SegmentedControl label="Mode" options={options} shape="rect" />
+      </UI.F1Provider>,
+    )
+    const link = screen.getByRole('link', { name: 'Details' })
+    expect(link).toHaveClass('f1-block')
+    expect(link).toHaveAttribute('data-shape', 'rect')
+    expect(link.childElementCount).toBe(0)
+    expect(input.current).toBe(screen.getByLabelText('Name'))
+    expect(input.current?.parentElement).toHaveAttribute('data-shape', 'rect')
+    expect(screen.getByRole('combobox')).toHaveAttribute('data-shape', 'rect')
+    expect(screen.getByRole('group')).toHaveAttribute('data-shape', 'rect')
+    expect(screen.getByRole('button', { name: 'Previous' })).toHaveAttribute('data-shape', 'cut')
+    expect(screen.getByRole('radiogroup')).toHaveAttribute('data-shape', 'rect')
+    expect(container.querySelector('[shape]')).toBeNull()
+    await user.click(screen.getByRole('radio', { name: 'Two' }))
+    expect(screen.getByRole('radio', { name: 'Two' })).toBeChecked()
+    await user.keyboard('{ArrowLeft}')
+    expect(screen.getByRole('radio', { name: 'One' })).toBeChecked()
+  })
+  it('places an icon beside the label without splitting slotted links or full-width actions', () => {
+    const icon = <svg aria-hidden />
+    render(
+      <>
+        <Button shape="rect">{icon}Save</Button>
+        <Button asChild shape="rect">
+          <a href="#next">Next{icon}</a>
+        </Button>
+        <Button shape="rect" block>
+          {icon}Submit
+        </Button>
+        <Button shape="rect" loading>
+          {icon}Sending
+        </Button>
+        <UI.IconButton shape="rect" label="Sound">
+          {icon}
+        </UI.IconButton>
+      </>,
+    )
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveAttribute('data-icon-side', 'start')
+    const next = screen.getByRole('link', { name: 'Next' })
+    expect(next).toHaveAttribute('data-icon-side', 'end')
+    expect(next.children).toHaveLength(1)
+    for (const name of ['Submit', 'Sending', 'Sound']) {
+      expect(screen.getByRole('button', { name })).not.toHaveAttribute('data-icon-side')
+    }
+  })
   it('keeps the entire catalog free of F1 classes and optical canvases when opted out', () => {
     for (const { key } of catalog) {
       const Example = demoFor(key)

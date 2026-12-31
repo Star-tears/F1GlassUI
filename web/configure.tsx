@@ -31,6 +31,7 @@ type Definition = {
   children?: string | { preview: ReactElement; code: string }
 }
 const size = ['md', 'sm', 'lg']
+const shape = ['rect', 'skew']
 const tone = ['neutral', 'positive', 'info', 'warning', 'negative', 'accent']
 const state = ['running', 'waiting', 'done', 'idle', 'stopped', 'error']
 const progress = {
@@ -44,7 +45,7 @@ function definitions(t: ReturnType<typeof useText>): Partial<Record<ComponentNam
       component: Button,
       fields: {
         variant: ['primary', 'glass', 'outline', 'ghost', 'contrast'],
-        shape: ['skew', 'cut'],
+        shape: ['rect', 'skew', 'cut'],
         size,
         loading: false,
         disabled: false,
@@ -56,7 +57,7 @@ function definitions(t: ReturnType<typeof useText>): Partial<Record<ComponentNam
       component: IconButton,
       fields: {
         variant: ['glass', 'primary', 'outline', 'ghost', 'contrast'],
-        shape: ['cut', 'skew'],
+        shape: ['rect', 'cut', 'skew'],
         size,
         loading: false,
         disabled: false,
@@ -66,12 +67,12 @@ function definitions(t: ReturnType<typeof useText>): Partial<Record<ComponentNam
     },
     Toggle: {
       component: Toggle,
-      fields: { size, disabled: false, defaultPressed: true },
+      fields: { size, shape, disabled: false, defaultPressed: true },
       children: t('显示网格', 'Show grid'),
     },
     Input: {
       component: Input,
-      fields: { size, required: false, disabled: false, readOnly: false },
+      fields: { size, shape, required: false, disabled: false, readOnly: false },
       props: { label: t('项目名称', 'Project name'), defaultValue: 'Studio' },
     },
     Switch: {
@@ -87,10 +88,10 @@ function definitions(t: ReturnType<typeof useText>): Partial<Record<ComponentNam
     Avatar: { component: Avatar, fields: { size }, props: { name: 'Ari Chen' } },
     Badge: {
       component: Badge,
-      fields: { tone, solid: false, dot: true },
+      fields: { tone, shape, solid: false, dot: true },
       children: t('预览', 'Preview'),
     },
-    Chip: { component: Chip, fields: { tone }, props: { label: 'TypeScript' } },
+    Chip: { component: Chip, fields: { tone, shape }, props: { label: 'TypeScript' } },
     Progress: { component: Progress, fields: progress, props: { label: t('进度', 'Progress') } },
     CircularProgress: {
       component: CircularProgress,

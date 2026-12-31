@@ -44,8 +44,14 @@ Consumer verification can use the local npm cache or fetch dependencies. It inst
 Start the preview on port 4173. Run `ego-browser skill` and use a navigable page in the current Ego Browser task space. In this example `page` is that handle. Substitute your absolute checkout path.
 
 ```js
-const { checkFirstLayout, checkPages, checkTransitions, checkOverlayMotion, checkTabOverflow } =
-  await import('file:///absolute/path/to/F1GlassUI/scripts/verify-browser.mjs')
+const {
+  checkFirstLayout,
+  checkPages,
+  checkTransitions,
+  checkOverlayMotion,
+  checkTabOverflow,
+  checkRectShapes,
+} = await import('file:///absolute/path/to/F1GlassUI/scripts/verify-browser.mjs')
 console.log(await checkFirstLayout(page))
 console.log(await checkFirstLayout(page, { width: 390, height: 844 }))
 const result = await checkPages(page, {
@@ -59,6 +65,7 @@ for (const locale of ['zh', 'en']) {
   console.log(await checkTransitions(page, { locale, width: 1366 }))
   console.log(await checkOverlayMotion(page, { locale }))
   console.log(await checkTabOverflow(page, { locale, width: 390, height: 844 }))
+  console.log(await checkRectShapes(page, { locale, width: 390, height: 844 }))
 }
 ```
 
@@ -68,9 +75,11 @@ Try `locale: 'zh'`, `theme: 'light'`, `width: 390` and `height: 844` for a secon
 
 Each `checkTransitions` pass follows 107 links from the homepage. It checks the destination, animation count, header and documentation rail identity, and client errors. With reduced motion enabled it expects no page animations.
 
-`checkOverlayMotion` checks entry, exit and unmounting on Escape for each overlay in default mode, with `animated={false}` and with reduced motion.
+`checkOverlayMotion` checks entry, exit and unmounting on Escape for each overlay in default mode, with `animated={false}` and with reduced motion. The lines on dialogs, command palettes and drawers should animate only once on entry in default mode.
 
-`checkTabOverflow` samples both scroll axes during a press, spring return and keyboard navigation in Tabs, Artifact and Drawer. It checks the focus contour and both underline transitions. Reduced motion skips the transitions.
+`checkTabOverflow` samples both scroll axes during a press, spring return and keyboard navigation in Tabs, Artifact and Drawer. It checks the focus contour and verifies that the underline tracks selection immediately in both motion modes.
+
+`checkRectShapes` opens a rectangular preview of every component with a `shape` prop. It checks the outer frame, clickable edges, selected item alignment, preview boundaries and the downloadable source.
 
 Check focus restoration, search, language switching, browser history, repeated navigation, reduced motion, press lighting and prop editing manually. Inspect the approval example after declining, stopping and allowing an export. Test graphics fallbacks independently. Automated checks cover only some accessibility and rendering issues.
 

@@ -17,7 +17,6 @@ import {
   Dialog,
   DialogClose,
   F1Provider,
-  IconButton,
   Kbd,
   SearchInput,
   SegmentedControl,
@@ -104,7 +103,7 @@ function QuickStart() {
     >
       <div className="quick-preview quick-preference">
         <F1Provider locale={locale} theme="dark">
-          <PreferenceDemo />
+          <PreferenceDemo shape="rect" />
         </F1Provider>
       </div>
       <Heading id="install">{t('安装', 'Install')}</Heading>
@@ -452,6 +451,7 @@ function SizePreview() {
       action={url('/components/')}
     >
       <SegmentedControl
+        shape="rect"
         label={t('控件尺寸', 'Control size')}
         options={['sm', 'md', 'lg'].map((value) => ({ value, label: value }))}
         size={size}
@@ -459,12 +459,13 @@ function SizePreview() {
         onValueChange={(value) => setSize(value as Size)}
       />
       <SearchInput
+        shape="rect"
         aria-label={t('组件名称', 'Component name')}
         name="q"
         size={size}
         placeholder={t('搜索基础组件…', 'Find a component…')}
       />
-      <Button type="submit" size={size}>
+      <Button type="submit" size={size} shape="rect">
         {t('搜索', 'Search')}
         <ArrowRight />
       </Button>
@@ -483,7 +484,7 @@ function Design() {
       )}
       toc={[
         ['density', t('控件尺寸', 'Control size')],
-        ['geometry', t('按钮轮廓', 'Button shapes')],
+        ['geometry', t('控件轮廓', 'Control shapes')],
         ['selection', t('选择状态', 'Selection')],
         ['glass', t('玻璃材质', 'Glass surfaces')],
         ['tokens', t('变量速查', 'Token reference')],
@@ -497,7 +498,7 @@ function Design() {
         )}
       </p>
       <SizePreview />
-      <Heading id="geometry">{t('按用途选择轮廓', 'Choose a button shape')}</Heading>
+      <Heading id="geometry">{t('按用途选择轮廓', 'Choose a control shape')}</Heading>
       <p>
         {t(
           '文字按钮默认使用 15° 斜边。独立图标按钮两侧垂直，左上和右下各切 45°。',
@@ -506,32 +507,38 @@ function Design() {
         <a href={url('/agents/prompt-input/#preview')}>{t('发送按钮', 'Send')}</a>
         {t('切换为停止时，外形和尺寸保持不变。', ' keeps its size and shape when it switches to Stop.')}
       </p>
-      <div className="design-sample">
-        <div>
-          <code>Button · shape="skew"</code>
-          <Button asChild>
-            <a href={url('/components/button/#variants')}>
-              {t('调整按钮外形', 'Try button shapes')}
-              <ArrowRight />
-            </a>
-          </Button>
-        </div>
-        <div>
-          <code>IconButton · shape="cut"</code>
-          <IconButton asChild variant="primary" label={t('调整图标按钮外形', 'Try icon button shapes')}>
-            <a href={url('/components/icon-button/#variants')}>
-              <ArrowUpRight />
-            </a>
-          </IconButton>
-        </div>
+      <div className="design-sample shape-comparison">
+        {(['rect', 'skew', 'cut'] as const).map((shape) => (
+          <div key={shape}>
+            <Button shape={shape} size="lg" asChild>
+              <a
+                href={url('/components/button/?shape=' + shape + '#preview')}
+                aria-label={t('试用按钮', 'Try button') + ' · ' + shape}
+              >
+                {t('试用按钮', 'Try button')}
+                <ArrowRight />
+              </a>
+            </Button>
+            <code>{`shape="${shape}"`}</code>
+          </div>
+        ))}
       </div>
       <p>
-        {t('通过 ', 'Use ')}
-        <code>shape</code>
+        {t('工具栏和表单用 ', 'Use ')}
+        <code>shape="rect"</code>
         {t(
-          ' 切换轮廓。文字和图标保持正向，整个矩形都可点击。按钮组共用一块底板。',
-          ' to switch either button between the two styles. Labels and icons stay upright, and the full rectangle remains clickable. Grouped buttons share a single plate.',
+          ' 对齐外框。梯形底色衬出图标和文字的分界。按钮组、标签页和图片选择器只在选项之间保留斜边，图标按钮和小标签使用完整底板。',
+          ' to align controls in a toolbar or a form. A tonal trapezoid sets the icon apart from the label. Groups, tabs and image pickers keep the angled joins inside the frame. Icons and small badges use a single surface.',
         )}
+      </p>
+      <p>
+        {t('在', 'Open the ')}
+        <a href={url('/themes/#preview')}>{t('主题编辑器', 'theme editor')}</a>
+        {t('中调整 ', ' to tune ')}
+        <code>--f1-cap-width</code>
+        {t(' 和 ', ' and ')}
+        <code>--f1-cap-gap</code>
+        {t('，对比不同的斜面宽度和间距。', ' and compare different widths and spacing.')}
       </p>
       <Heading id="selection">{t('两种选择状态', 'Two selection treatments')}</Heading>
       <div className="design-sample">
@@ -539,6 +546,7 @@ function Design() {
           <div key={variant}>
             <code>{variant}</code>
             <SegmentedControl
+              shape="rect"
               variant={variant}
               label={variant}
               size={variant === 'accent' ? 'sm' : 'md'}
@@ -553,8 +561,8 @@ function Design() {
       </div>
       <p>
         {t(
-          '主要模式使用反色底板。切换时，新选项的底线从左侧划出，旧选项的底线收回。密集的设置项使用实色底板。两种模式都可以点击、横向拖动或通过方向键切换。',
-          'Primary modes use a high-contrast plate. The new underline draws from the left as the previous one retracts. Dense settings use a solid accent. Click, drag horizontally or use arrow keys to change the selection.',
+          '主要模式用反色底板和常驻底线标明当前选项，切换时底线立即更新。密集的设置项使用实色底板。两种模式都可以点击、横向拖动或通过方向键切换。',
+          'A contrasting plate and a steady underline mark the selected mode. The underline updates immediately. Dense settings use a solid accent. Click, drag horizontally or use arrow keys to change the selection.',
         )}
       </p>
       <Heading id="glass">{t('玻璃材质', 'Glass surfaces')}</Heading>
@@ -597,8 +605,8 @@ export default function Preview() {
       </div>
       <p>
         {t(
-          '对话框从顶部展开，菜单和下拉选项从靠近触发器的一侧展开。关闭时沿原路收回。在',
-          'Dialogs unfold from the top. Menus and option lists open from the edge nearest the trigger and fold back to that edge. Try the switch in the ',
+          '对话框从顶部展开，菜单和下拉选项从靠近触发器的一侧展开。只有对话框（含命令面板）的顶线和抽屉的侧线在入场时滑入一次，关闭时随浮层一起消失。在',
+          'Dialogs unfold from the top. Menus and option lists open from the edge nearest the trigger. Only the top line on dialogs and command palettes and the side stripe on drawers slide in. They stay in place as the layer closes. Try the switch in the ',
         )}
         <a href={url('/components/dialog/#preview')}>{t('对话框预览', 'dialog preview')}</a>
         {t('中试用动画开关，或传入 ', ' or set ')}
@@ -622,6 +630,8 @@ export default function Preview() {
             {[
               ['--f1-accent', '#ed2423', t('主要操作与选中线', 'Actions and selection')],
               ['--f1-lean', '-15deg', t('底板倾角', 'Plate angle')],
+              ['--f1-cap-gap', '4px', t('斜面与内容的间距', 'Spacing between the facet and content')],
+              ['--f1-cap-width', '4px', t('梯形窄边宽度', 'Width of the narrow edge')],
               [
                 '--f1-cut',
                 '12px',
@@ -653,8 +663,8 @@ export default function Preview() {
               ['--f1-blur', '24px', t('背景模糊', 'Backdrop blur')],
               ['--f1-quick', '180ms', t('短反馈', 'Short feedback')],
               ['--f1-enter', '320ms', t('展开过渡', 'Reveal duration')],
-              ['--f1-draw', '220ms', t('红线划出', 'Accent drawing')],
-              ['--f1-draw-short', '140ms', t('短线与收回过渡', 'Short accents and retraction')],
+              ['--f1-draw', '220ms', t('对话框顶线入场', 'Dialog top line on entry')],
+              ['--f1-draw-short', '140ms', t('抽屉侧线入场', 'Drawer stripe on entry')],
               ['--f1-spring', 'linear(…)', t('选中和回弹曲线', 'Selection and rebound easing')],
               ['--f1-scroll-thumb', t('文字色 32%', '32% ink'), t('滚动条滑块', 'Scrollbar thumb')],
             ].map(([name, val, meaning]) => (

@@ -8,6 +8,7 @@ export {
   type F1ProviderProps,
   type Locale,
   type Size,
+  type ControlShape,
   type Theme,
   type GlassMode,
   type Tone,

@@ -1,4 +1,4 @@
-import type { GlassMode, Locale, Theme } from 'f1glass-ui'
+import type { ButtonProps, GlassMode, Locale, Theme } from 'f1glass-ui'
 import type { ComponentName } from './catalog'
 import type { ExampleRecord } from './registry'
 
@@ -39,6 +39,12 @@ export const materialPreviews = new Set<ComponentName>([
   'AgentCard',
 ])
 
+export function supportsCut(
+  key: ComponentName,
+): key is 'Button' | 'IconButton' | 'CopyButton' | 'Toggle' {
+  return key === 'Button' || key === 'IconButton' || key === 'CopyButton' || key === 'Toggle'
+}
+
 // The source remains a standalone TSX module when copying a non-default preview.
 // The image behind the example belongs to the documentation, not the consumer.
 export function previewSource(
@@ -47,10 +53,11 @@ export function previewSource(
   glass: GlassMode,
   theme?: Theme,
   animated = true,
+  shape: ButtonProps['shape'] = 'rect',
 ) {
-  const code = animated
-    ? entry.code[locale]
-    : entry.code[locale].replace('animated={true}', 'animated={false}')
+  let code = entry.code[locale]
+  if (!animated) code = code.replace('animated={true}', 'animated={false}')
+  if (shape !== 'rect') code = code.replaceAll('shape="rect"', `shape="${shape}"`)
   if (glass === 'liquid' && !theme) return code
   const name = entry.key + 'Example'
   const header = "import { F1Provider } from 'f1glass-ui'"

@@ -293,7 +293,11 @@ async function standalone(module: ts.SourceFile, name: string, lang: 'zh' | 'en'
     patches.push({ from: node.getStart(source), to: node.getEnd(), value })
   }
   function visit(node: ts.Node) {
-    // Standalone examples use the default value of the playground's animation switch.
+    // Bake the initial playground settings into the standalone example.
+    if (ts.isJsxExpression(node) && node.expression?.getText(source) === 'shape') {
+      patch(node, '"rect"')
+      return
+    }
     if (ts.isJsxExpression(node) && node.expression?.getText(source) === 'animated') {
       patch(node, '{true}')
       return

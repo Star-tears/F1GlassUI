@@ -17,7 +17,7 @@ import { MaterialPicker } from './MaterialPicker'
 import { useText } from './i18n'
 import { useLocation } from './shell'
 const palette = ['#ed2423', '#d85619', '#008460', '#2762d8', '#8653cc']
-const defaults = { accent: palette[0], blur: 24, lean: 15, cut: 12 }
+const defaults = { accent: palette[0], blur: 24, lean: 15, cut: 12, rect: true, capGap: 4, capWidth: 4 }
 function foreground(hex: string) {
   const [r, g, b] = [1, 3, 5]
     .map((i) => Math.round(0.96 * parseInt(hex.slice(i, i + 2), 16)) / 255)
@@ -31,7 +31,8 @@ export function ThemeEditor() {
   const [theme, setTheme] = useState<Theme>('dark')
   const [glass, setGlass] = useState<GlassMode>('liquid')
   const [saved, setSaved] = useState(false)
-  const { accent, blur, lean, cut } = values
+  const { accent, blur, lean, cut, rect, capGap, capWidth } = values
+  const shape = rect ? 'rect' : 'skew'
   const change = (patch: Partial<typeof values>) => {
     set({ ...values, ...patch })
     setSaved(false)
@@ -42,6 +43,7 @@ export function ThemeEditor() {
     '--f1-lean': -lean + 'deg',
     '--f1-blur': blur + 'px',
     '--f1-cut': cut + 'px',
+    ...(rect && { '--f1-cap-gap': capGap + 'px', '--f1-cap-width': capWidth + 'px' }),
   }
   const entries = Object.entries(tokens)
   const css =
@@ -54,7 +56,7 @@ export default function Example() {
     <F1Provider theme="${theme}" glass="${glass}" locale="${locale}" tokens={{
 ${entries.map(([k, v]) => "      '" + k + "': '" + v + "',").join('\n')}
     }}>
-      <Button>${t('保存更改', 'Save changes')}</Button>
+      <Button shape="${shape}">${t('保存更改', 'Save changes')}</Button>
     </F1Provider>
   )
 }`
@@ -68,7 +70,7 @@ ${entries.map(([k, v]) => "      '" + k + "': '" + v + "',").join('\n')}
     >
       <DocTitle section={t('设计', 'Design')} title={t('主题编辑器', 'Theme editor')}>
         {t(
-          '调整强调色、玻璃模糊程度和切角。所有变化只作用于预览区，生成的配置可以直接带回项目。',
+          '调整强调色、玻璃模糊程度和控件轮廓。预览区会实时更新，生成的配置可以直接带回项目。',
           'Adjust accent, blur and geometry in an isolated preview. Copy the resulting configuration into your app.',
         )}
       </DocTitle>
@@ -78,19 +80,21 @@ ${entries.map(([k, v]) => "      '" + k + "': '" + v + "',").join('\n')}
             code="Preferences"
             title={t('通知设置', 'Notifications')}
             footer={
-              <Button size="sm" onClick={() => setSaved(true)}>
+              <Button shape={shape} onClick={() => setSaved(true)}>
                 {saved && <Check />}
                 {saved ? t('已应用', 'Applied') : t('应用设置', 'Apply')}
               </Button>
             }
           >
             <Preference
+              shape={shape}
               icon={<Bell />}
               label={<label htmlFor="theme-bell">{t('接收提醒', 'Reminders')}</label>}
             >
               <Switch id="theme-bell" defaultChecked onCheckedChange={() => setSaved(false)} />
             </Preference>
             <Preference
+              shape={shape}
               icon={<Cloud />}
               label={<label htmlFor="theme-sync">{t('自动同步', 'Auto sync')}</label>}
             >
@@ -101,6 +105,7 @@ ${entries.map(([k, v]) => "      '" + k + "': '" + v + "',").join('\n')}
         <div className="theme-controls">
           <div className="theme-ctrl-heading">
             <SegmentedControl
+              shape="rect"
               label={t('预览主题', 'Theme')}
               size="sm"
               variant="accent"
@@ -187,6 +192,29 @@ ${entries.map(([k, v]) => "      '" + k + "': '" + v + "',").join('\n')}
               onValueChange={(v) => change({ cut: v })}
               formatValue={(v) => v + 'px'}
             />
+            <Switch
+              label={t('矩形外框', 'Rectangular frame')}
+              checked={rect}
+              onCheckedChange={(v) => change({ rect: v })}
+            />
+            <Slider
+              label={t('分隔宽度', 'Seam width')}
+              min={0}
+              max={6}
+              value={capGap}
+              disabled={!rect}
+              onValueChange={(v) => change({ capGap: v })}
+              formatValue={(v) => v + 'px'}
+            />
+            <Slider
+              label={t('斜面宽度', 'Facet width')}
+              min={0}
+              max={6}
+              value={capWidth}
+              disabled={!rect}
+              onValueChange={(v) => change({ capWidth: v })}
+              formatValue={(v) => (v ? v + 'px' : t('三角形', 'Triangle'))}
+            />
           </div>
         </div>
       </div>
@@ -202,6 +230,11 @@ ${entries.map(([k, v]) => "      '" + k + "': '" + v + "',").join('\n')}
           '将这段 CSS 放在库的样式之后。把 my-glass-theme 类名传给同一层的 F1Provider。',
           'Load this CSS after the library stylesheet. Apply the my-glass-theme class to your F1Provider.',
         )}
+        {rect &&
+          t(
+            '为需要对齐的控件设置 shape="rect"。',
+            ' Set shape="rect" on the controls you want to align.',
+          )}
       </p>
       <Code language="css" file="theme.css" copyEvent="theme_copy">
         {css}

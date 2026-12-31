@@ -1,17 +1,19 @@
 'use client'
 import { Check } from '../icons.js'
-import { useSlot, useF1, type Choice, moveRadio } from '../runtime.js'
+import { useSlot, useF1, type Choice, type ControlShape, moveRadio } from '../runtime.js'
 import { type CSSProperties } from 'react'
 import { type RadioOptionsProps } from './radio-group.js'
 import { RadioGroupPrimitive as Radio } from '../headless.js'
 
 export interface SceneSelectorProps extends Omit<RadioOptionsProps, 'options' | 'orientation'> {
+  shape?: ControlShape
   options: readonly (Choice & { image: string })[]
 }
 export function SceneSelector({
   options,
   label,
   className,
+  shape,
   defaultValue,
   ...props
 }: SceneSelectorProps) {
@@ -23,6 +25,7 @@ export function SceneSelector({
       onKeyDownCapture={moveRadio}
       aria-label={label}
       {...slot('scene-selector', 'f1-scenes', className)}
+      data-shape={shape}
       orientation="horizontal"
       defaultValue={defaultValue ?? options.find((o) => !o.disabled)?.value}
       {...props}

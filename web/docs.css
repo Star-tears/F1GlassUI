@@ -87,11 +87,8 @@
   z-index: -1;
   position: absolute;
   inset: 0 4px;
-  background: linear-gradient(var(--f1-accent) 0 0) left top / 3px 0% no-repeat;
   transform: skewX(var(--f1-lean));
-  transition:
-    background-size var(--f1-draw-short) var(--f1-ease),
-    background-color var(--f1-quick);
+  transition: background-color var(--f1-quick);
 }
 .side-block > a:hover::before {
   background-color: var(--f1-plate);
@@ -101,9 +98,7 @@
   color: var(--f1-ink);
 }
 .side-block > a[aria-current]::before {
-  background-color: var(--f1-plate);
-  background-size: 3px 100%;
-  transition-duration: var(--f1-draw), var(--f1-quick);
+  background: linear-gradient(var(--f1-accent) 0 0) left top / 3px 100% no-repeat var(--f1-plate);
 }
 .side-category {
   border-top: 1px solid var(--line);
@@ -133,19 +128,12 @@
 .page-nav a:is(:hover, [aria-current]) {
   color: var(--f1-ink);
 }
-.page-nav a::before {
+.page-nav a[aria-current]::before {
   content: '';
   position: absolute;
   inset: 0 auto 0 -1px;
   width: 1px;
   background: var(--brand);
-  transform-origin: top;
-  scale: 1 0;
-  transition: scale var(--f1-draw-short) var(--f1-ease);
-}
-.page-nav a[aria-current]::before {
-  scale: 1;
-  transition-duration: var(--f1-draw);
 }
 .page-nav .toc-search {
   border: 0;
@@ -341,8 +329,6 @@
   gap: 22px;
 }
 .preview-modes button {
-  background: linear-gradient(var(--f1-accent) 0 0) left bottom / 0% 2px no-repeat;
-  transition: background-size var(--f1-draw-short) var(--f1-ease);
   gap: 5px;
   color: var(--soft);
   font-size: var(--f1-text-md);
@@ -357,8 +343,7 @@
 :root:not([data-entry-view='code']) .preview-modes button[aria-pressed='true'],
 [data-entry-view='code'] .preview-modes button:last-child {
   color: var(--f1-ink);
-  background-size: 100% 2px;
-  transition-duration: var(--f1-draw);
+  background: linear-gradient(var(--f1-accent) 0 0) left bottom / 100% 2px no-repeat;
 }
 .preview-modes button:focus-visible,
 .type-details summary:focus-visible {
@@ -377,18 +362,8 @@
   min-height: clamp(192px, 24vh, 248px);
   padding: 28px 20px;
   background-color: var(--f1-bg);
-  background-image: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--f1-ink) 9%, transparent) 1px,
-    transparent 1.1px
-  );
-  background-size: 14px 14px;
+  background-image: linear-gradient(135deg, var(--f1-plate), transparent 65%);
   min-width: 0;
-}
-.live-glass[data-scene] {
-  background:
-    linear-gradient(#0d142733, #080f234d),
-    url('/images/caustic.webp') 85% center/cover;
 }
 .live-example {
   width: 100%;
@@ -465,7 +440,7 @@
     display: none;
   }
 }
-.preview-motion {
+.preview-setting {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -473,11 +448,45 @@
   gap: 8px 16px;
   border-top: 1px solid var(--line);
   background: var(--plate);
-  padding: 9px 16px;
+  padding: 8px 16px;
 }
-.preview-motion code {
+.preview-setting code {
   color: var(--soft);
   font: 12px var(--f1-mono);
+}
+.preview-shape {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--f1-text-md);
+  font-weight: 550;
+  color: var(--f1-muted);
+}
+.preview-shape .f1-segment-item {
+  padding-inline: 15px;
+}
+@media (max-width: 460px) {
+  .preview-setting:has(.preview-shape) {
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  .preview-shape {
+    gap: 8px;
+  }
+  .preview-shape .f1-segment-item {
+    padding-inline: 10px;
+  }
+  .preview-shape + code {
+    font-size: 11px;
+  }
+}
+@media (max-width: 380px) {
+  .preview-shape > span {
+    display: none;
+  }
+  .preview-shape .f1-segment-item {
+    padding-inline: 8px;
+  }
 }
 .asset-note {
   gap: 8px;
@@ -786,11 +795,11 @@
   }
 }
 @media (max-width: 380px) {
+  .live-example > .f1-scene-index .f1-scene-copy small {
+    letter-spacing: 0.04em;
+  }
   .live-example .f1-segment-item {
     padding-inline: 8px;
-  }
-  .live-example .f1-segment-item > svg {
-    display: none;
   }
 }
 .type-details {
@@ -871,8 +880,7 @@
 .theme-demo {
   border-radius: 9px 9px 0 0;
 }
-.playground .live-glass,
-.playground .snippet {
+.playground > :is(.live-glass, .snippet, .preview-setting):last-child {
   border-radius: 0 0 9px 9px;
 }
 .playground .snippet .snippet-top {
@@ -884,8 +892,42 @@
 .api-table th:last-child {
   border-top-right-radius: 9px;
 }
-.live-glass[data-scene] {
-  background-image: linear-gradient(#10152b38, #0b182c25), url('/images/caustic.webp');
+/* Keep the centre quiet so the active material stays legible. */
+.live-glass[data-scene],
+.theme-demo[data-f1-theme] {
+  background:
+    linear-gradient(105deg, #242d4755, #171f33cc 50%, #09121f44),
+    url('/images/caustic.webp') 88% center / cover #0b1019;
+}
+.live-glass[data-scene]:has(
+    [data-demo='Button'],
+    [data-demo='IconButton'],
+    [data-demo='Toggle'],
+    [data-demo='ButtonGroup'],
+    [data-demo='SegmentedControl']
+  ) {
+  background:
+    linear-gradient(105deg, #13192166, #283446aa 40%, #151d2b99),
+    url('/images/ribbon-dark.webp') 92% 49% / max(174%, 680px) auto no-repeat #121925;
+  --f1-glass-fill: rgb(54 63 82 / 58%);
+  --f1-rim: rgb(246 248 255 / 23%);
+}
+.live-glass[data-scene][data-f1-theme='light']:has(.live-example),
+.theme-demo[data-f1-theme='light'] {
+  background:
+    linear-gradient(110deg, #b3c1d61c, #c3cede54 45%, #c1ccdf36),
+    url('/images/ribbon-light.webp') 92% 49% / max(174%, 920px) auto no-repeat #eef1f6;
+  --f1-glass-fill: rgb(255 255 255 / 67%);
+  --f1-rim: rgb(22 35 61 / 12%);
+}
+.wide-preview .live-glass[data-scene][data-f1-glass]:has(.live-example) {
+  background-size: auto, cover;
+}
+.live-example[data-demo='SegmentedControl'] > .f1-segment {
+  width: min(100%, 292px);
+}
+.live-glass[data-scene] .live-example[data-demo='Preference'] {
+  max-width: 360px;
 }
 .live-glass[data-scene] .f1-switch:not(.f1-preference .f1-switch) {
   text-shadow: 0 1px 5px #0007;

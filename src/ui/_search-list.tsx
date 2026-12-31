@@ -76,6 +76,7 @@ export function SearchList(
         <div
           ref={useLiquidGlass<HTMLDivElement>(undefined, 'control')}
           {...slot(multiple ? 'multi-select' : 'combobox', 'f1-input-frame f1-skew', className)}
+          data-shape={props.shape}
           data-disabled={disabled || undefined}
         >
           <Search aria-hidden />

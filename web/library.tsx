@@ -49,7 +49,7 @@ const Tile = memo(function Tile({
   const compact = ['Calendar', 'AgentChat', 'RunTrace', 'ToolCall', 'Artifact'].includes(item.key)
   const preview = (
     <div className="catalog-render" data-compact={compact || undefined} data-component={item.key}>
-      <Demo />
+      <Demo shape="rect" />
     </div>
   )
   return (

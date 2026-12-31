@@ -57,6 +57,77 @@ it('accepts only the supported settings from shared links', () => {
   expect(container.querySelector('.live-glass')).toHaveAttribute('data-f1-glass', 'liquid')
   expect(download()).toBe(code)
 })
+it('compares all button shapes without losing the pressed state or changing unrelated props', async () => {
+  const user = userEvent.setup()
+  const source = '<><Button shape="rect">Save</Button><Button shape="rect">Favorite</Button></>'
+  const { container } = mount('', {
+    ...entry,
+    props: [{ name: 'shape', type: 'ControlShape', required: false }],
+    code: { zh: source, en: source },
+  })
+  const tools = within(container.querySelector<HTMLElement>('.playground')!)
+  const shapes = within(tools.getByRole('radiogroup', { name: 'Preview shape' }))
+  const rect = shapes.getByRole('radio', { name: 'Rect' })
+  const favorite = tools.getByRole('button', { name: 'Favorite' })
+  expect(rect).toBeChecked()
+  expect(container.querySelectorAll('.live-example [data-shape="rect"]')).toHaveLength(2)
+  expect(download()).toBe(source)
+  await user.click(favorite)
+  await user.click(shapes.getByRole('radio', { name: 'Skew' }))
+  expect(favorite).toHaveAttribute('aria-pressed', 'true')
+  expect(favorite).toHaveAttribute('data-shape', 'skew')
+  expect(location.search).toContain('shape=skew')
+  expect(download()).toBe(source.replaceAll('rect', 'skew'))
+  await user.click(tools.getByRole('button', { name: 'Code' }))
+  await user.click(shapes.getByRole('radio', { name: 'Cut' }))
+  expect(download()).toBe(source.replaceAll('rect', 'cut'))
+  expect(container.querySelector('.playground pre')!.textContent).toEqual(download())
+  await user.click(rect)
+  expect(location.search).not.toContain('shape=')
+  expect(container.querySelector('.playground pre')!.textContent).toEqual(download())
+  await user.click(tools.getByRole('button', { name: 'Preview' }))
+  await user.click(shapes.getByRole('radio', { name: 'Cut' }))
+  await user.click(tools.getByRole('button', { name: 'Reset preview' }))
+  expect(rect).toBeChecked()
+  expect(location.search).toBe('')
+  expect(download()).toBe(source)
+})
+it('offers only supported shapes for fields and keeps the entry while switching', async () => {
+  const user = userEvent.setup()
+  const source = '<Input shape="rect" label="Project code" />'
+  const { container } = mount('?shape=cut', {
+    ...entry,
+    ...byKey.Input,
+    props: [{ name: 'shape', type: 'ControlShape', required: false }],
+    code: { zh: source, en: source },
+  })
+  const tools = within(container.querySelector<HTMLElement>('.playground')!)
+  expect(tools.queryByRole('radio', { name: 'Cut' })).toBeNull()
+  expect(tools.getByRole('radio', { name: 'Rect' })).toBeChecked()
+  expect(download()).toBe(source)
+  const field = tools.getByRole('textbox')
+  await user.type(field, 'SKY')
+  await user.click(tools.getByRole('radio', { name: 'Skew' }))
+  expect(field).toHaveValue('SKY')
+  expect(field.closest('.f1-input-frame')).toHaveAttribute('data-shape', 'skew')
+  expect(download()).toContain('shape="skew"')
+})
+it('shows cut corners for a shared icon button link and restores the trapezoid demo on reset', async () => {
+  const user = userEvent.setup()
+  const source = '<IconButton shape="rect" label="Sound alerts" />'
+  const { container } = mount('?shape=cut', {
+    ...entry,
+    ...byKey.IconButton,
+    props: [{ name: 'shape', type: 'ControlShape | "cut"', required: false }],
+    code: { zh: source, en: source },
+  })
+  const tools = within(container.querySelector<HTMLElement>('.playground')!)
+  expect(tools.getByRole('button', { name: 'Sound alerts' })).toHaveAttribute('data-shape', 'cut')
+  expect(download()).toBe(source.replace('rect', 'cut'))
+  await user.click(tools.getByRole('button', { name: 'Reset preview' }))
+  expect(tools.getByRole('button', { name: 'Sound alerts' })).toHaveAttribute('data-shape', 'rect')
+  expect(download()).toBe(source)
+})
 it('shares and resets overlay motion across the live preview, code and download', async () => {
   const user = userEvent.setup()
   const source =

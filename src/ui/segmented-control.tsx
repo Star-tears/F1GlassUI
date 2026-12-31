@@ -1,11 +1,20 @@
 'use client'
-import { useLiquidGlass, useSlot, useF1, useValue, type Size, moveRadio } from '../runtime.js'
+import {
+  useLiquidGlass,
+  useSlot,
+  useF1,
+  useValue,
+  type Size,
+  type ControlShape,
+  moveRadio,
+} from '../runtime.js'
 import { useRef, type CSSProperties, type PointerEvent } from 'react'
 import { type RadioOptionsProps } from './radio-group.js'
 import { RadioGroupPrimitive as Radio } from '../headless.js'
 
 export interface SegmentedControlProps extends Omit<RadioOptionsProps, 'orientation'> {
   size?: Size
+  shape?: ControlShape
   variant?: 'contrast' | 'accent'
 }
 export function SegmentedControl({
@@ -14,6 +23,7 @@ export function SegmentedControl({
   className,
   variant = 'contrast',
   size = 'md',
+  shape,
   value,
   defaultValue,
   onValueChange,
@@ -97,6 +107,7 @@ export function SegmentedControl({
       aria-label={label}
       orientation="horizontal"
       data-size={size}
+      data-shape={shape}
       data-variant={variant}
       onPointerDown={begin}
       onPointerMove={move}

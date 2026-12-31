@@ -44,6 +44,7 @@ import {
   type RunState,
 } from 'f1glass-ui/agent'
 import { useText } from '../i18n'
+import type { DemoProps } from './index'
 
 export function AgentChatDemo() {
   const t = useText()
@@ -145,12 +146,15 @@ export function AttachmentListDemo() {
   return list.length ? (
     <AttachmentList files={list} onRemove={(i) => set(list.filter((_, n) => n !== i))} />
   ) : (
-    <Button onClick={() => set(files)}>{t('恢复样例', 'Restore sample')}</Button>
+    <Button shape="rect" onClick={() => set(files)}>
+      {t('恢复样例', 'Restore sample')}
+    </Button>
   )
 }
-export function ModelPickerDemo({ animated = true } = {}) {
+export function ModelPickerDemo({ animated = true, shape }: DemoProps = {}) {
   return (
     <ModelPicker
+      shape={shape}
       animated={animated}
       defaultValue="small"
       models={[
@@ -357,8 +361,12 @@ export function DiffViewerDemo() {
 }
 export function ArtifactDemo() {
   return (
-    <Artifact title="Status.tsx" code={'<Badge tone="positive" dot>Ready</Badge>'} language="tsx">
-      <Badge tone="positive" dot>
+    <Artifact
+      title="Status.tsx"
+      code={'<Badge shape="rect" tone="positive" dot>Ready</Badge>'}
+      language="tsx"
+    >
+      <Badge shape="rect" tone="positive" dot>
         Ready
       </Badge>
     </Artifact>

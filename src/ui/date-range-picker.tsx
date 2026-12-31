@@ -1,10 +1,11 @@
 'use client'
-import { useSlot, useLabels, useValue, type Selection } from '../runtime.js'
+import { useSlot, useLabels, useValue, type Selection, type ControlShape } from '../runtime.js'
 import { DatePicker } from './date-picker.js'
 
 export type DateRange = { start: string; end: string }
 export interface DateRangePickerProps extends Selection<DateRange> {
   label: string
+  shape?: ControlShape
   startLabel?: string
   endLabel?: string
   name?: string
@@ -16,6 +17,7 @@ export interface DateRangePickerProps extends Selection<DateRange> {
 }
 export function DateRangePicker({
   label,
+  shape,
   startLabel,
   endLabel,
   name,
@@ -38,6 +40,7 @@ export function DateRangePicker({
       <legend>{label}</legend>
       <div>
         <DatePicker
+          shape={shape}
           label={startLabel ?? t('开始日期', 'Start date')}
           name={name ? name + '.start' : undefined}
           min={min}
@@ -47,6 +50,7 @@ export function DateRangePicker({
           onValueChange={(start) => set({ ...range, start })}
         />
         <DatePicker
+          shape={shape}
           label={endLabel ?? t('结束日期', 'End date')}
           name={name ? name + '.end' : undefined}
           min={range.start && (!min || range.start > min) ? range.start : min}

@@ -4,6 +4,8 @@
   --f1-accent: #ed2423;
   --f1-on-accent: #fff;
   --f1-lean: -15deg;
+  --f1-cap-gap: 4px;
+  --f1-cap-width: 4px;
   --f1-cut: 12px;
   --f1-font: 'Geist Variable', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
   --f1-timing: 'Chakra Petch', 'Arial Narrow', system-ui, sans-serif;

@@ -42,7 +42,7 @@ import 'f1glass-ui/styles.css'
 export default function SyncPreference() {
   return (
     <F1Provider locale="zh" glass="liquid">
-      <Preference icon={<Cloud />} label="自动同步">
+      <Preference shape="rect" icon={<Cloud />} label="自动同步">
         <Switch aria-label="自动同步" defaultChecked />
       </Preference>
     </F1Provider>
@@ -56,12 +56,12 @@ export default function SyncPreference() {
 
 ## 交互示例
 
-| 从这里开始                                                                       | 可以试什么                                                                                                                          |
-| -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| [基础组件](https://f1glass-ui.sky-crafting.com/zh/components/?utm_source=readme) | 在[按钮预览](https://f1glass-ui.sky-crafting.com/zh/components/button/?utm_source=readme#preview)中切换斜边和切角，复制对应的 JSX。 |
-| [Agent UI](https://f1glass-ui.sky-crafting.com/zh/agents/?utm_source=readme)     | 在[工具审批示例](https://f1glass-ui.sky-crafting.com/zh/docs/agent/?utm_source=readme)中允许或拒绝请求，查看导出结果。              |
-| [图标库](https://f1glass-ui.sky-crafting.com/zh/icons/?utm_source=readme)        | 调整线宽、立体感和强调色，下载独立 SVG。                                                                                            |
-| [主题编辑器](https://f1glass-ui.sky-crafting.com/zh/themes/?utm_source=readme)   | 调整颜色和模糊强度，导出 CSS 变量。                                                                                                 |
+| 从这里开始                                                                       | 可以试什么                                                                                                                                |
+| -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| [基础组件](https://f1glass-ui.sky-crafting.com/zh/components/?utm_source=readme) | 在[按钮预览](https://f1glass-ui.sky-crafting.com/zh/components/button/?utm_source=readme#preview)中切换矩形、斜边和切角，复制对应的 JSX。 |
+| [Agent UI](https://f1glass-ui.sky-crafting.com/zh/agents/?utm_source=readme)     | 在[工具审批示例](https://f1glass-ui.sky-crafting.com/zh/docs/agent/?utm_source=readme)中允许或拒绝请求，查看导出结果。                    |
+| [图标库](https://f1glass-ui.sky-crafting.com/zh/icons/?utm_source=readme)        | 调整线宽、立体感和强调色，下载独立 SVG。                                                                                                  |
+| [主题编辑器](https://f1glass-ui.sky-crafting.com/zh/themes/?utm_source=readme)   | 调整颜色和模糊强度，导出 CSS 变量。                                                                                                       |
 
 ## 按需接入
 
@@ -178,7 +178,7 @@ export default function Workspace() {
   return (
     <F1Provider locale="zh" theme="dark" glass="liquid">
       <Panel title="工作区" code="Preferences">
-        <Preference icon={<Cloud />} label="自动同步">
+        <Preference shape="rect" icon={<Cloud />} label="自动同步">
           <Switch aria-label="自动同步" checked={sync} onCheckedChange={setSync} />
         </Preference>
       </Panel>

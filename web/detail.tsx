@@ -1,7 +1,7 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { useQuery, setQuery } from './query'
 import { MaterialPicker, useMaterials } from './MaterialPicker'
-import { materialPreviews, previewSource } from './material'
+import { supportsCut, materialPreviews, previewSource } from './material'
 import {
   ArrowUpRight,
   CodeBrackets,
@@ -22,6 +22,7 @@ import {
   IconButton,
   F1Provider,
   Popover,
+  SegmentedControl,
   Switch,
   Tooltip,
   type GlassMode,
@@ -62,6 +63,12 @@ function useExample(entry: ExampleRecord) {
   const hasMaterial = materialPreviews.has(entry.key)
   const hasAnimation = entry.props.some((prop) => prop.name === 'animated')
   const animated = !hasAnimation || params.get('animated') !== 'false'
+  const hasShape = entry.props.some((prop) => prop.name === 'shape')
+  const requested = params.get('shape')
+  const shape =
+    hasShape && (requested === 'skew' || (requested === 'cut' && supportsCut(entry.key)))
+      ? requested
+      : 'rect'
   const mode = hasMaterial && params.get('glass')
   const glass: GlassMode = mode === 'frosted' || mode === 'solid' ? mode : 'liquid'
   const setting = params.get('previewTheme')
@@ -71,9 +78,11 @@ function useExample(entry: ExampleRecord) {
     hasMaterial,
     hasAnimation,
     animated,
+    hasShape,
+    shape,
     glass,
     theme,
-    source: previewSource(entry, locale, glass, theme, animated),
+    source: previewSource(entry, locale, glass, theme, animated, shape),
   } as const
 }
 function DownloadExample({ entry }: { entry: ExampleRecord }) {
@@ -95,7 +104,9 @@ function Playground({ entry }: { entry: ExampleRecord }) {
   const t = useText(),
     { theme: siteTheme, locale } = useLocation(),
     Demo = demoFor(entry.key)
-  const { params, hasMaterial, hasAnimation, animated, glass, theme, source } = useExample(entry)
+  const { params, hasMaterial, hasAnimation, animated, hasShape, shape, glass, theme, source } =
+    useExample(entry)
+  const ButtonDemo = supportsCut(entry.key) ? demoFor(entry.key) : undefined
   const code = params.get('view') === 'code'
   function setView(showCode: boolean) {
     if (showCode) params.set('view', 'code')
@@ -117,7 +128,6 @@ function Playground({ entry }: { entry: ExampleRecord }) {
     'Slider',
     'Tabs',
     'Drawer',
-    'SceneSelector',
   ].includes(entry.key)
   const [scene, setScene] = useState(defaultScene)
   const url = usePath()
@@ -137,7 +147,11 @@ function Playground({ entry }: { entry: ExampleRecord }) {
       theme={theme ?? (scene ? 'dark' : undefined)}
     >
       <div className="live-example" data-demo={entry.key} key={epoch}>
-        <Demo animated={animated} />
+        {ButtonDemo ? (
+          <ButtonDemo shape={shape} />
+        ) : (
+          <Demo animated={animated} shape={shape === 'cut' ? undefined : shape} />
+        )}
       </div>
     </F1Provider>
   )
@@ -209,6 +223,7 @@ function Playground({ entry }: { entry: ExampleRecord }) {
                   reset(epoch + 1)
                   params.delete('previewTheme')
                   params.delete('animated')
+                  params.delete('shape')
                   setGlass('liquid')
                   setScene(defaultScene)
                 }}
@@ -257,8 +272,32 @@ function Playground({ entry }: { entry: ExampleRecord }) {
         </div>
       )}
       {code ? <Code file={entry.key + 'Example.tsx'}>{source}</Code> : preview}
+      {hasShape && (
+        <div className="preview-setting">
+          <div className="preview-shape">
+            <span>{t('轮廓', 'Shape')}</span>
+            <SegmentedControl
+              label={t('预览轮廓', 'Preview shape')}
+              shape="rect"
+              size="sm"
+              value={shape}
+              options={[
+                { value: 'rect', label: t('矩形', 'Rect') },
+                { value: 'skew', label: t('斜边', 'Skew') },
+                ...(ButtonDemo ? [{ value: 'cut', label: t('切角', 'Cut') }] : []),
+              ]}
+              onValueChange={(value) => {
+                if (value === 'rect') params.delete('shape')
+                else params.set('shape', value)
+                setQuery(params)
+              }}
+            />
+          </div>
+          <code>{`shape="${shape}"`}</code>
+        </div>
+      )}
       {hasAnimation && (
-        <div className="preview-motion">
+        <div className="preview-setting">
           <Switch
             size="sm"
             label={t('进出场动画', 'Enter and exit animations')}

@@ -78,8 +78,8 @@ const notes: Record<string, Pair> = {
   type: ['原生控件类型', 'Native control type'],
   variant: ['选择外观', 'Visual treatment'],
   shape: [
-    '底板轮廓。skew 倾斜两侧，cut 切去左上角和右下角',
-    'Plate shape. Use skew for slanted sides or cut for top-left and bottom-right cuts.',
+    'skew 使用斜边，rect 将斜面收进矩形外框',
+    'Use skew for slanted sides or rect for a continuous rectangular frame.',
   ],
   max: ['最大可选值', 'Maximum value'],
   min: ['最小可选值', 'Minimum value'],
@@ -183,7 +183,16 @@ const notes: Record<string, Pair> = {
   content: ['提示内容', 'Tooltip content'],
   delay: ['显示前等待的毫秒数', 'Delay in milliseconds'],
 }
+const buttonShape: Pair = [
+  'skew 保留斜边，cut 切去左上角和右下角，rect 使用完整的矩形底板',
+  'Use skew for slanted sides, cut for opposite corner cuts or rect for a rectangular plate.',
+]
 const overrides: Partial<Record<ComponentName, Record<string, Pair>>> = {
+  Button: { shape: buttonShape },
+  IconButton: { shape: buttonShape },
+  CopyButton: { shape: buttonShape },
+  Toggle: { shape: buttonShape },
+  Tabs: { shape: ['为 plate 标签栏选择斜边或矩形外框', 'Use skew or rect on the plate tab strip.'] },
   Accordion: { type: ['单项展开或多项展开', 'Single or multiple open items'] },
   AgentHandoff: { from: ['发起移交的智能体', 'Sending agent'] },
   TaskQueue: {

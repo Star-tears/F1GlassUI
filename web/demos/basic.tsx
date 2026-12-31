@@ -152,50 +152,63 @@ import {
   useToast,
 } from 'f1glass-ui'
 import { useText } from '../i18n'
+import type { DemoProps, ButtonDemoProps } from './index'
 
 export { ButtonDemo } from './button'
 
-export function IconButtonDemo() {
+export function IconButtonDemo({ shape }: ButtonDemoProps = {}) {
   const t = useText()
   const [on, set] = useState(true)
   return (
-    <IconButton label={t('提示音', 'Sound alerts')} aria-pressed={on} onClick={() => set(!on)}>
+    <IconButton
+      shape={shape}
+      size="lg"
+      label={t('提示音', 'Sound alerts')}
+      aria-pressed={on}
+      onClick={() => set(!on)}
+    >
       <Volume />
     </IconButton>
   )
 }
-export function ButtonGroupDemo() {
+export function ButtonGroupDemo({ shape }: DemoProps = {}) {
   const t = useText()
   const [active, set] = useState(0)
   return (
-    <ButtonGroup label={t('工具栏', 'Tools')}>
+    <ButtonGroup shape={shape} label={t('工具栏', 'Tools')}>
       {[
         [t('相机', 'Camera'), Camera],
         [t('视图', 'View'), Eye],
         [t('全屏视图', 'Full view'), FullScreen],
         [t('设置', 'Settings'), Adjustments],
       ].map(([label, Icon], i) => (
-        <IconButton key={i} label={String(label)} aria-pressed={i === active} onClick={() => set(i)}>
+        <IconButton
+          size="lg"
+          key={i}
+          label={String(label)}
+          aria-pressed={i === active}
+          onClick={() => set(i)}
+        >
           <Icon />
         </IconButton>
       ))}
     </ButtonGroup>
   )
 }
-export function ToggleDemo() {
+export function ToggleDemo({ shape }: ButtonDemoProps = {}) {
   const t = useText()
   return (
-    <Toggle defaultPressed>
+    <Toggle shape={shape} size="lg" defaultPressed>
       <Gauge />
       {t('实时更新', 'Live updates')}
     </Toggle>
   )
 }
-export function CopyButtonDemo() {
+export function CopyButtonDemo({ shape }: ButtonDemoProps = {}) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
       <code>#ed2423</code>
-      <CopyButton text="#ed2423" />
+      <CopyButton shape={shape} variant="glass" text="#ed2423" />
     </div>
   )
 }
@@ -207,11 +220,12 @@ export function LinkDemo() {
     </Link>
   )
 }
-export function InputDemo() {
+export function InputDemo({ shape }: DemoProps = {}) {
   const t = useText()
   const [code, set] = useState('')
   return (
     <Input
+      shape={shape}
       label={t('项目代号', 'Project code')}
       placeholder="SKY"
       prefix={<Gauge />}
@@ -225,7 +239,7 @@ export function InputDemo() {
     />
   )
 }
-export function SearchInputDemo() {
+export function SearchInputDemo({ shape }: DemoProps = {}) {
   const t = useText()
   const [query, set] = useState('')
   const matches = ['Button', 'ButtonGroup', 'Badge', 'Input', 'Select'].filter((item) =>
@@ -233,6 +247,7 @@ export function SearchInputDemo() {
   )
   return (
     <SearchInput
+      shape={shape}
       label={t('搜索组件', 'Search components')}
       value={query}
       onValueChange={set}
@@ -241,19 +256,28 @@ export function SearchInputDemo() {
     />
   )
 }
-export function PasswordInputDemo() {
+export function PasswordInputDemo({ shape }: DemoProps = {}) {
   const t = useText()
   return (
     <PasswordInput
+      shape={shape}
       label={t('访问密码', 'Access password')}
       placeholder="••••••••"
       autoComplete="new-password"
     />
   )
 }
-export function NumberInputDemo() {
+export function NumberInputDemo({ shape }: DemoProps = {}) {
   const t = useText()
-  return <NumberInput label={t('每页条数', 'Items per page')} min={1} max={99} defaultValue={12} />
+  return (
+    <NumberInput
+      shape={shape}
+      label={t('每页条数', 'Items per page')}
+      min={1}
+      max={99}
+      defaultValue={12}
+    />
+  )
 }
 export function TextareaDemo() {
   const t = useText()
@@ -290,18 +314,26 @@ export function FileUploadDemo() {
     />
   )
 }
-export function DatePickerDemo() {
+export function DatePickerDemo({ shape }: DemoProps = {}) {
   const t = useText()
-  return <DatePicker label={t('截止日期', 'Due date')} defaultValue="2026-09-06" />
+  return <DatePicker shape={shape} label={t('截止日期', 'Due date')} defaultValue="2026-09-06" />
 }
-export function TimePickerDemo() {
+export function TimePickerDemo({ shape }: DemoProps = {}) {
   const t = useText()
-  return <TimePicker label={t('开始时间', 'Start time')} defaultValue="14:30" />
+  return <TimePicker shape={shape} label={t('开始时间', 'Start time')} defaultValue="14:30" />
 }
-export function ColorPickerDemo() {
+export function ColorPickerDemo({ shape }: DemoProps = {}) {
   const t = useText()
   const [color, set] = useState('#ed2423')
-  return <ColorPicker label={t('强调色', 'Accent')} hint={color} value={color} onValueChange={set} />
+  return (
+    <ColorPicker
+      shape={shape}
+      label={t('强调色', 'Accent')}
+      hint={color}
+      value={color}
+      onValueChange={set}
+    />
+  )
 }
 export function CheckboxDemo() {
   const t = useText()
@@ -345,14 +377,14 @@ export function RatingDemo() {
   const t = useText()
   return <Rating label={t('使用体验', 'Rate your experience')} defaultValue={4} />
 }
-export function SelectDemo({ animated = true } = {}) {
+export function SelectDemo({ animated = true, shape }: DemoProps = {}) {
   const t = useText()
   const id = useId()
   return (
     <Field>
       <FieldLabel htmlFor={id}>{t('渲染质量', 'Quality')}</FieldLabel>
       <Select animated={animated} defaultValue="balanced">
-        <SelectTrigger id={id}>
+        <SelectTrigger shape={shape} id={id}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -364,10 +396,11 @@ export function SelectDemo({ animated = true } = {}) {
     </Field>
   )
 }
-export function ComboboxDemo({ animated = true } = {}) {
+export function ComboboxDemo({ animated = true, shape }: DemoProps = {}) {
   const t = useText()
   return (
     <Combobox
+      shape={shape}
       animated={animated}
       label={t('选择城市', 'City')}
       defaultValue="hangzhou"
@@ -379,10 +412,11 @@ export function ComboboxDemo({ animated = true } = {}) {
     />
   )
 }
-export function MultiSelectDemo({ animated = true } = {}) {
+export function MultiSelectDemo({ animated = true, shape }: DemoProps = {}) {
   const t = useText()
   return (
     <MultiSelect
+      shape={shape}
       animated={animated}
       label={t('项目成员', 'Team members')}
       defaultValue={['chen', 'lin']}
@@ -394,10 +428,12 @@ export function MultiSelectDemo({ animated = true } = {}) {
     />
   )
 }
-export function SegmentedControlDemo() {
+export function SegmentedControlDemo({ shape }: DemoProps = {}) {
   const t = useText()
   return (
     <SegmentedControl
+      shape={shape}
+      size="lg"
       label={t('光照', 'Lighting')}
       defaultValue="day"
       options={[
@@ -408,10 +444,11 @@ export function SegmentedControlDemo() {
     />
   )
 }
-export function SceneSelectorDemo() {
+export function SceneSelectorDemo({ shape }: DemoProps = {}) {
   const t = useText()
   return (
     <SceneSelector
+      shape={shape}
       label={t('选择背景', 'Backdrop')}
       defaultValue="mist"
       options={[
@@ -422,17 +459,19 @@ export function SceneSelectorDemo() {
     />
   )
 }
-export function BadgeDemo() {
+export function BadgeDemo({ shape }: DemoProps = {}) {
   const t = useText()
   return (
-    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-      <Badge tone="accent" solid>
+    <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
+      <Badge shape={shape} tone="accent" solid>
         LIVE
       </Badge>
-      <Badge tone="positive" dot>
+      <Badge shape={shape} tone="positive" dot>
         {t('已连接', 'Connected')}
       </Badge>
-      <Badge tone="warning">{t('待审核', 'In review')}</Badge>
+      <Badge shape={shape} tone="warning">
+        {t('待审核', 'In review')}
+      </Badge>
     </div>
   )
 }
@@ -459,7 +498,7 @@ export function CardDemo() {
       <CardHeader>
         <CardTitle>{t('云端存储用量', 'Cloud storage used')}</CardTitle>
         <CardAction>
-          <Badge solid tone="accent">
+          <Badge shape="rect" solid tone="accent">
             PRO
           </Badge>
         </CardAction>
@@ -482,17 +521,17 @@ export function PanelDemo() {
           <PanelTitle>{t('视听设置', 'Audio & video')}</PanelTitle>
         </div>
       </PanelHeader>
-      <Preference icon={<Headphones />} label={t('提示音', 'Sound alerts')}>
+      <Preference shape="rect" icon={<Headphones />} label={t('提示音', 'Sound alerts')}>
         <Switch aria-label={t('提示音', 'Sound alerts')} defaultChecked />
       </Preference>
     </Panel>
   )
 }
-export function PreferenceDemo() {
+export function PreferenceDemo({ shape }: DemoProps = {}) {
   const t = useText()
   const id = useId()
   return (
-    <Preference style={{ width: '100%' }}>
+    <Preference shape={shape} style={{ width: '100%' }}>
       <PreferenceIcon aria-hidden>
         <Gauge />
       </PreferenceIcon>
@@ -551,10 +590,10 @@ export function TableDemo() {
 export function CalendarDemo() {
   return <Calendar defaultValue="2026-09-06" today="2026-09-05" />
 }
-export function TabsDemo() {
+export function TabsDemo({ shape }: DemoProps = {}) {
   const t = useText()
   return (
-    <Tabs defaultValue="view">
+    <Tabs shape={shape} defaultValue="view">
       <TabsList aria-label={t('设置', 'Settings')}>
         <TabsTrigger value="view">
           <Eye />
@@ -625,12 +664,13 @@ export function StepsDemo() {
     />
   )
 }
-export function SceneIndexDemo() {
+export function SceneIndexDemo({ shape }: DemoProps = {}) {
   const t = useText()
   const [index, set] = useState(1)
   const names = [t('概览', 'Overview'), t('分析', 'Insights'), t('报告', 'Reports')]
   return (
     <SceneIndex
+      shape={shape}
       index={index}
       total={names.length}
       title={names[index - 1]}
@@ -669,7 +709,9 @@ export function AlertDemo() {
       </AlertDescription>
     </Alert>
   ) : (
-    <Button onClick={() => set(true)}>{t('再次显示', 'Show again')}</Button>
+    <Button shape="rect" onClick={() => set(true)}>
+      {t('再次显示', 'Show again')}
+    </Button>
   )
 }
 export function ToastDemo() {
@@ -677,7 +719,10 @@ export function ToastDemo() {
   function Notify() {
     const toast = useToast()
     return (
-      <Button onClick={() => toast({ title: t('已保存画面', 'Snapshot saved'), tone: 'positive' })}>
+      <Button
+        shape="rect"
+        onClick={() => toast({ title: t('已保存画面', 'Snapshot saved'), tone: 'positive' })}
+      >
         <Camera />
         {t('保存画面', 'Save frame')}
       </Button>
@@ -730,7 +775,7 @@ export function EmptyStateDemo() {
   return found ? (
     <div>
       <p>{t('设计文档', 'Design notes')} · 1.2 MB</p>
-      <Button variant="glass" size="sm" onClick={() => set(false)}>
+      <Button shape="rect" variant="glass" size="sm" onClick={() => set(false)}>
         {t('清空列表', 'Clear list')}
       </Button>
     </div>
@@ -739,7 +784,7 @@ export function EmptyStateDemo() {
       <Inbox aria-hidden />
       <EmptyStateTitle>{t('暂无文件', 'No files yet')}</EmptyStateTitle>
       <EmptyStateAction asChild>
-        <Button size="sm" onClick={() => set(true)}>
+        <Button shape="rect" size="sm" onClick={() => set(true)}>
           {t('载入样本', 'Load sample')}
         </Button>
       </EmptyStateAction>
@@ -751,7 +796,7 @@ export function DialogDemo({ animated = true } = {}) {
   return (
     <Dialog animated={animated}>
       <DialogTrigger asChild>
-        <Button>{t('打开对话框', 'Open dialog')}</Button>
+        <Button shape="rect">{t('打开对话框', 'Open dialog')}</Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
@@ -761,11 +806,11 @@ export function DialogDemo({ animated = true } = {}) {
           </DialogDescription>
         </DialogHeader>
         <DialogBody>
-          <Input label={t('预设名称', 'Preset name')} defaultValue="Studio" />
+          <Input shape="rect" label={t('预设名称', 'Preset name')} defaultValue="Studio" />
         </DialogBody>
         <DialogFooter>
           <DialogClose asChild>
-            <Button>{t('完成', 'Done')}</Button>
+            <Button shape="rect">{t('完成', 'Done')}</Button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>
@@ -777,7 +822,7 @@ export function DrawerDemo({ animated = true } = {}) {
   return (
     <Drawer animated={animated}>
       <DrawerTrigger asChild>
-        <Button>
+        <Button shape="rect">
           <Adjustments />
           {t('打开设置', 'Open settings')}
         </Button>
@@ -787,7 +832,7 @@ export function DrawerDemo({ animated = true } = {}) {
           <DrawerTitle>{t('工作区设置', 'Workspace settings')}</DrawerTitle>
         </DrawerHeader>
         <DrawerBody>
-          <Tabs defaultValue="view">
+          <Tabs shape="rect" defaultValue="view">
             <TabsList aria-label={t('设置分类', 'Section')}>
               <TabsTrigger value="view">
                 <Eye />
@@ -799,8 +844,8 @@ export function DrawerDemo({ animated = true } = {}) {
               </TabsTrigger>
             </TabsList>
             <TabsContent value="view">
-              <div style={{ display: 'grid', gap: 6 }}>
-                <Preference icon={<Gauge />} label={t('画质', 'Quality')}>
+              <div style={{ display: 'grid', gap: 8 }}>
+                <Preference shape="rect" icon={<Gauge />} label={t('画质', 'Quality')}>
                   <SegmentedControl
                     label={t('画质', 'Quality')}
                     size="sm"
@@ -813,10 +858,10 @@ export function DrawerDemo({ animated = true } = {}) {
                     ]}
                   />
                 </Preference>
-                <Preference icon={<Sun />} label={t('自动保存', 'Autosave')}>
+                <Preference shape="rect" icon={<Sun />} label={t('自动保存', 'Autosave')}>
                   <Switch aria-label={t('自动保存', 'Autosave')} />
                 </Preference>
-                <Preference icon={<Headphones />} label={t('提示音', 'Sound alerts')}>
+                <Preference shape="rect" icon={<Headphones />} label={t('提示音', 'Sound alerts')}>
                   <Switch aria-label={t('提示音', 'Sound alerts')} defaultChecked />
                 </Preference>
               </div>
@@ -828,7 +873,7 @@ export function DrawerDemo({ animated = true } = {}) {
         </DrawerBody>
         <DrawerFooter>
           <DrawerClose asChild>
-            <Button>
+            <Button shape="rect">
               {t('返回', 'Back')}
               <ArrowRight />
             </Button>
@@ -844,7 +889,7 @@ export function PopoverDemo({ animated = true } = {}) {
   return (
     <Popover animated={animated}>
       <PopoverTrigger asChild>
-        <Button variant="glass">
+        <Button shape="rect" variant="glass">
           <Headphones />
           {t('声音', 'Audio')}
         </Button>
@@ -880,7 +925,7 @@ export function DropdownMenuDemo({ animated = true } = {}) {
     <div style={{ display: 'grid', justifyItems: 'center', gap: 10 }}>
       <DropdownMenu animated={animated}>
         <DropdownMenuTrigger asChild>
-          <Button variant="glass">
+          <Button shape="rect" variant="glass">
             {t('操作', 'Actions')}
             <ChevronDown />
           </Button>
@@ -917,7 +962,7 @@ export function CommandPaletteDemo({ animated = true } = {}) {
     <CommandPalette
       animated={animated}
       trigger={
-        <Button variant="glass">
+        <Button shape="rect" variant="glass">
           {mode === 'day' ? <Sun /> : <Moon />}
           {t('切换光照', 'Change lighting')}
         </Button>
@@ -937,13 +982,14 @@ export function FormDemo() {
   return (
     <Form onValues={(values) => set(String(values.get('project')))}>
       <Input
+        shape="rect"
         label={t('项目名称', 'Project name')}
         name="project"
         required
         maxLength={36}
         placeholder="Studio"
       />
-      <Button type="submit" size="sm">
+      <Button shape="rect" type="submit" size="sm">
         {t('确认', 'Confirm')}
       </Button>
       {title && (
@@ -954,10 +1000,11 @@ export function FormDemo() {
     </Form>
   )
 }
-export function DateRangePickerDemo() {
+export function DateRangePickerDemo({ shape }: DemoProps = {}) {
   const t = useText()
   return (
     <DateRangePicker
+      shape={shape}
       label={t('统计区间', 'Report period')}
       name="period"
       defaultValue={{ start: '2026-09-01', end: '2026-09-30' }}
@@ -978,17 +1025,22 @@ export function ListboxDemo() {
     />
   )
 }
-export function ChipDemo() {
+export function ChipDemo({ shape }: DemoProps = {}) {
   const t = useText()
   const initial = ['React', 'TypeScript', 'CSS']
   const [tags, update] = useState(initial)
   return (
-    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+    <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
       {tags.map((tag) => (
-        <Chip key={tag} label={tag} onRemove={() => update(tags.filter((v) => v !== tag))} />
+        <Chip
+          shape={shape}
+          key={tag}
+          label={tag}
+          onRemove={() => update(tags.filter((v) => v !== tag))}
+        />
       ))}
       {!tags.length && (
-        <Button size="sm" onClick={() => update(initial)}>
+        <Button shape={shape} size="sm" onClick={() => update(initial)}>
           {t('恢复标签', 'Restore tags')}
         </Button>
       )}
@@ -1025,6 +1077,7 @@ export function CircularProgressDemo() {
     <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
       <CircularProgress label={t('完成比例', 'Completion')} showValue value={progress} />
       <Button
+        shape="rect"
         variant="glass"
         size="sm"
         onClick={() => set(progress >= 100 ? 0 : Math.min(progress + 12, 100))}

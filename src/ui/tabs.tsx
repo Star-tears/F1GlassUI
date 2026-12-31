@@ -1,16 +1,17 @@
 'use client'
 import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react'
 import { TabsPrimitive as Primitive } from '../headless.js'
-import { createPart, useLiquidGlass, useSlot, type Choice } from '../runtime.js'
+import { createPart, useLiquidGlass, useSlot, type Choice, type ControlShape } from '../runtime.js'
 
 export type TabsProps = ComponentPropsWithoutRef<typeof Primitive.Root> & {
   variant?: 'plate' | 'line'
+  shape?: ControlShape
 } & (
     | { label: string; items: readonly (Choice & { content: ReactNode })[]; children?: never }
     | { label?: never; items?: never; children: ReactNode }
   )
 export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
-  { label, items, children, variant = 'plate', className, defaultValue, ...props },
+  { label, items, children, variant = 'plate', shape, className, defaultValue, ...props },
   ref,
 ) {
   const slot = useSlot()
@@ -19,6 +20,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
       ref={ref}
       {...slot('tabs', 'f1-tabs', className)}
       data-variant={variant}
+      data-shape={shape}
       defaultValue={defaultValue ?? items?.find((item) => !item.disabled)?.value}
       {...props}
     >

@@ -1,0 +1,343 @@
+/* One continuous surface. A tonal bevel separates the trapezoids from the
+   label without punching holes through the material or the hit target. */
+:is(
+  .f1-button:not(.f1-group > *, .f1-scene-index > *),
+  .f1-input-frame,
+  .f1-preference,
+  .f1-badge,
+  .f1-chip,
+  .f1-segment
+)[data-shape='rect'] {
+  border-radius: 5px;
+  &::before {
+    inset: 0;
+    transform: none;
+    border-radius: inherit;
+  }
+}
+:is(.f1-button:not(.f1-group > *, .f1-scene-index > *), .f1-input-frame)[data-shape='rect'] {
+  --cap-color: color-mix(in srgb, var(--f1-ink) 5%, transparent);
+  --seam: color-mix(in srgb, var(--f1-ink) 9%, transparent);
+  --cap: calc(var(--f1-cap-width) + var(--f1-half-slant));
+  --start: 0px;
+  --end: 0px;
+  --slit: calc(var(--f1-cap-gap) / 2);
+  --facet:
+    var(--cap-color) calc(50% - var(--slit) - 0.4px), var(--seam) calc(50% - var(--slit) + 0.4px),
+    transparent calc(50% + var(--slit) + 0.4px);
+  --finish: none;
+  &::before {
+    background-image:
+      var(--f1-shine), linear-gradient(calc(90deg - var(--f1-lean)), var(--facet)),
+      linear-gradient(calc(270deg - var(--f1-lean)), var(--facet)), var(--finish);
+    background-position: center, left, right, center;
+    background-size:
+      100% 100%,
+      calc(2 * var(--start)) 100%,
+      calc(2 * var(--end)) 100%,
+      100% 100%;
+    background-repeat: no-repeat;
+  }
+  &::after {
+    inset-inline: 6px;
+    transform: none;
+  }
+}
+.f1-button[data-shape='rect']:not(.f1-group > *, .f1-scene-index > *) {
+  &:not(.f1-icon-button, [data-variant='ghost'], [data-variant='outline']) {
+    --start: var(--cap);
+    --end: var(--cap);
+  }
+  font-weight: 590;
+  padding-inline: max(0.95em, var(--cap) + 0.55em);
+  &[data-variant='primary'] {
+    --cap-color: rgb(0 0 0 / 12%);
+    --seam: rgb(255 255 255 / 13%);
+    --finish: linear-gradient(to bottom, transparent, rgb(0 0 0 / 5%));
+    --frame:
+      inset 0 1px rgb(255 255 255 / 20%), inset 0 -1px rgb(0 0 0 / 10%), 0 2px 4px rgb(8 13 24 / 12%);
+  }
+  &[data-variant='glass'] {
+    --finish: var(--f1-film);
+  }
+  &:is([data-variant='contrast'], [aria-pressed='true']) {
+    --cap-color: color-mix(in srgb, var(--f1-bg) 8%, transparent);
+    --seam: color-mix(in srgb, var(--f1-bg) 13%, transparent);
+  }
+  &.f1-icon-button {
+    min-width: var(--h);
+    padding: 0;
+  }
+  &::after {
+    inset-inline: 24%;
+  }
+}
+/* An icon occupies the trapezoid. Plain fields keep the full width for
+   input. Measure accessory buttons on the field before they set their size. */
+:is(.f1-button, .f1-input-frame)[data-shape='rect'] {
+  --icon-pad: max(7px, var(--h) * 0.29);
+  --icon-gap: calc(0.85em + var(--f1-cap-gap) + var(--f1-cap-width));
+  --icon-cap: calc(var(--icon-pad) + 1.25em + var(--icon-gap) / 2);
+}
+.f1-button[data-shape='rect']:not(
+    .f1-group > *,
+    .f1-scene-index > *,
+    .f1-icon-button,
+    .f1-block,
+    [aria-busy='true'],
+    [data-variant='ghost'],
+    [data-variant='outline']
+  ) {
+  &:is([data-icon-side='start']:has(> svg:first-child), :has(> svg:first-child + span:last-child)) {
+    display: inline-grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    text-align: center;
+    --start: var(--icon-cap);
+    --end: 0px;
+    padding-inline: var(--icon-pad) calc(1.12em + 1px);
+    gap: var(--icon-gap);
+  }
+  &:is([data-icon-side='end']:has(> svg:last-child), :has(> span:first-child + svg:last-child)) {
+    display: inline-grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    text-align: center;
+    --start: 0px;
+    --end: var(--icon-cap);
+    padding-inline: calc(1.12em + 1px) var(--icon-pad);
+    gap: var(--icon-gap);
+  }
+}
+.f1-input-frame[data-shape='rect'] {
+  --fill: var(--f1-material-fill, var(--f1-glass-fill));
+  --step-width: calc(var(--h) - 4px);
+  padding-inline: 12px;
+  gap: 0.55em;
+  &:has(> svg:first-child) {
+    --start: var(--icon-cap);
+    padding-inline-start: var(--icon-pad);
+    & > svg:first-child {
+      margin-inline-end: calc(var(--icon-gap) - 0.55em);
+    }
+  }
+  &.f1-select:has(> svg:last-child) {
+    --end: var(--icon-cap);
+    padding-inline-end: var(--icon-pad);
+    gap: var(--icon-gap);
+  }
+  &:has(> .f1-icon-button:first-child) {
+    --start: calc(var(--h) + var(--f1-cap-width));
+    padding-inline-start: 2px;
+  }
+  &:has(> .f1-icon-button:last-child) {
+    --end: calc(var(--h) + var(--f1-cap-width));
+    padding-inline-end: 2px;
+  }
+  & > .f1-icon-button {
+    margin: 0;
+    min-width: var(--step-width);
+  }
+}
+:is(.f1-badge, .f1-chip)[data-shape='rect'] {
+  padding-inline: 0.8em;
+  border-radius: 4px;
+}
+
+/* A preference's icon forms the leading face. The opposite edge lines up
+   with adjacent rows even when a description wraps. */
+.f1-preference[data-shape='rect'] {
+  --shift: min(15px, 2 * var(--f1-half-slant));
+  --pad: calc(9px + var(--f1-cap-gap));
+  padding-inline: 0 var(--pad);
+  column-gap: var(--pad);
+  & > .f1-pref-icon {
+    min-width: calc(var(--f1-control-lg) + var(--f1-cap-width));
+    padding-right: calc(var(--shift) / 2);
+  }
+  & > .f1-pref-icon::before {
+    transform: none;
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--shift)) 100%, 0 100%);
+    background: var(--f1-plate);
+    border: 0;
+    border-radius: 5px 0 0 5px;
+  }
+  &:focus-within::after {
+    transform: none;
+    inset: 8px 0;
+  }
+  @media (max-width: 380px) {
+    & .f1-segment[data-size='sm'] > .f1-segment-item {
+      padding-inline: 8px;
+    }
+  }
+}
+
+/* In a row of choices the two outside options are the end caps. Flatten
+   their outside edges and only slant the joins inside the common rail. */
+.f1-segment[data-shape='rect'],
+.f1-tabs[data-shape='rect'][data-variant='plate'] > .f1-tab-list {
+  --rail: 3px;
+  --notch: min(12px, 1.6 * var(--f1-half-slant));
+  --gap: 0px;
+  gap: 0;
+  padding-inline: var(--rail);
+  border-radius: 6px;
+}
+.f1-segment[data-shape='rect'] {
+  --f1-inset: var(--rail);
+  overflow-clip-margin: 0px;
+  &::before {
+    inset: 0;
+    background-color: var(--f1-material-fill, var(--f1-glass-fill));
+    box-shadow: var(--f1-bevel), var(--f1-raised);
+  }
+  &::after {
+    inset: 0;
+    transform: none;
+    border-radius: inherit;
+  }
+  & > .f1-segment-item::before {
+    background-color: transparent;
+    transform: none;
+    inset-block: var(--rail);
+    border-radius: 3px;
+  }
+  & > .f1-segment-item:not([aria-checked='true']):hover::before {
+    background-color: var(--f1-plate);
+  }
+  & > .f1-segment-active {
+    --start-cut: var(--notch);
+    --end-cut: var(--notch);
+    inset-block: var(--rail);
+    border-radius: 3px;
+    transform: none;
+    scale: none;
+    clip-path: polygon(var(--start-cut) 0, 100% 0, calc(100% - var(--end-cut)) 100%, 0 100%);
+    transition: translate var(--f1-enter) var(--f1-ease);
+  }
+  &:has(> .f1-segment-item:first-of-type[aria-checked='true']) .f1-segment-active {
+    --start-cut: 0px;
+  }
+  &:has(> .f1-segment-item:last-of-type[aria-checked='true']) .f1-segment-active {
+    --end-cut: 0px;
+  }
+  &[data-dragging] .f1-segment-active {
+    transition: none;
+  }
+  & > .f1-segment-item::after {
+    bottom: var(--rail);
+    inset-inline: 27%;
+    transform: none;
+  }
+}
+.f1-tabs[data-shape='rect'][data-variant='plate'] > .f1-tab-list {
+  --tab-gutter: var(--rail);
+  padding-block: var(--rail);
+  background: var(--f1-plate);
+  box-shadow: var(--f1-edge);
+  & > .f1-tab {
+    --start-cut: var(--notch);
+    --end-cut: var(--notch);
+    --frame: none;
+    &:not([data-state='active'], :hover) {
+      --fill: transparent;
+    }
+    &:first-child {
+      --start-cut: 0px;
+    }
+    &:last-child {
+      --end-cut: 0px;
+    }
+    &::before {
+      transform: none;
+      border-radius: 3px;
+      clip-path: polygon(var(--start-cut) 0, 100% 0, calc(100% - var(--end-cut)) 100%, 0 100%);
+    }
+    &::after {
+      inset-inline: 30%;
+      transform: none;
+    }
+  }
+}
+:is(.f1-group, .f1-scene-index)[data-shape='rect'] {
+  padding: 0;
+  clip-path: none;
+  overflow: clip;
+  border-radius: 5px;
+  &::after {
+    clip-path: none;
+    border-radius: inherit;
+    box-shadow: var(--f1-bevel);
+    background: none;
+  }
+  & > .f1-button {
+    margin: 0;
+    &::before {
+      inset: 0;
+    }
+    &::after {
+      inset-inline: 25%;
+      transform: none;
+    }
+  }
+  &:not([data-orientation='vertical']) > .f1-button:first-child::before {
+    left: calc(-2 * var(--f1-half-slant));
+  }
+  &:not([data-orientation='vertical']) > .f1-button:last-child::before {
+    right: calc(-2 * var(--f1-half-slant));
+  }
+}
+.f1-scene-index[data-shape='rect'] {
+  & > .f1-scene-number {
+    flex: none;
+    white-space: nowrap;
+    padding-inline: 12px 17px;
+  }
+  & .f1-scene-copy {
+    min-width: 0;
+    padding-inline: 6px 14px;
+    & :is(small, strong) {
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+  }
+}
+.f1-scenes[data-shape='rect'] {
+  gap: var(--f1-cap-gap);
+  border-radius: 7px;
+  min-height: 108px;
+  & > .f1-scene {
+    --start-cut: var(--shift);
+    --end-cut: var(--shift);
+    --start-rim: var(--f1-inner);
+    --end-rim: var(--f1-inner);
+    &:first-of-type {
+      --start-cut: 0px;
+      --start-rim: var(--f1-stroke);
+    }
+    &:last-of-type {
+      --end-cut: 0px;
+      --end-rim: var(--f1-stroke);
+    }
+    clip-path: polygon(var(--start-cut) 0, 100% 0, calc(100% - var(--end-cut)) 100%, 0 100%);
+    --f1-interior:
+      var(--start-rim) var(--f1-stroke), var(--f1-far) var(--f1-stroke),
+      calc(100% - var(--end-rim)) var(--f1-far), var(--f1-stroke) var(--f1-far),
+      var(--start-rim) var(--f1-stroke);
+  }
+  & .f1-scene-check {
+    right: 8px;
+  }
+  & .f1-scene-choice {
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 0 0 12px 15px;
+    background: linear-gradient(transparent, rgb(5 9 20 / 84%));
+    height: 66%;
+    color: white;
+    text-shadow: 0 1px 3px #0008;
+    font-weight: 600;
+    font-size: var(--f1-text-md);
+    backdrop-filter: none;
+  }
+}

@@ -221,7 +221,7 @@ export async function checkPages(
               layout.push('clipped preview: ' + demo.parentElement.dataset.component)
           }
           for (const el of document.querySelectorAll(
-            '.f1-cut:not(.f1-menu), .f1-group, .f1-scene-index, .f1-scene, .f1-avatar, .f1-item',
+            '.f1-cut:not(.f1-menu), :is(.f1-group, .f1-scene-index):not([data-shape="rect"]), .f1-scene, .f1-avatar, .f1-item',
           )) {
             const edge = getComputedStyle(el, '::after')
             if (
@@ -361,6 +361,14 @@ export async function checkTransitions(
       })
       window.addEventListener('error', (e) => probe.errors.push(String(e.message)))
       window.addEventListener('unhandledrejection', (e) => probe.errors.push(String(e.reason)))
+      document.addEventListener('transitionrun', (event) => {
+        if (
+          ['clip-path', 'scale', 'background-size'].includes(event.propertyName) &&
+          (event.pseudoElement || event.propertyName === 'background-size') &&
+          !event.target.matches('.f1-drawer')
+        )
+          probe.errors.push('Unexpected moving accent on ' + event.target.className)
+      })
       Element.prototype.animate = function (frames, timing) {
         if (this.matches('main,.doc-page')) probe.motions.push([this.tagName, timing.duration])
         return probe.native.call(this, frames, timing)
@@ -472,6 +480,14 @@ export async function checkOverlayMotion(page, { locale = 'zh', port = 4173 } = 
           }
           document.addEventListener('transitionend', record)
           document.addEventListener('animationend', record)
+          document.addEventListener('transitionrun', (event) => {
+            const node = event.target
+            if (
+              (node.matches('.f1-dialog') && event.pseudoElement === '::before') ||
+              (node.matches('.f1-drawer') && event.pseudoElement === '::after')
+            )
+              events.push(node.dataset.state === 'closed' ? 'accent-out' : 'accent-in')
+          })
         })
         const trigger = '.live-example :is(button, input[role="combobox"])'
         if (key === 'Tooltip') {
@@ -525,12 +541,15 @@ export async function checkOverlayMotion(page, { locale = 'zh', port = 4173 } = 
         )
         const events = await page.evaluate(() => window.__overlayQA)
         const expected = mode === 'default'
+        const accent = expected && ['Dialog', 'CommandPalette', 'Drawer'].includes(key)
         if (
           overflowing ||
           fieldMismatch ||
           optionMismatch ||
           railMismatch ||
           enabled !== (mode !== 'off') ||
+          events.includes('accent-out') ||
+          events.filter((event) => event === 'accent-in').length !== Number(accent) ||
           events.includes('enter') !== expected ||
           events.includes('exit') !== expected
         )
@@ -596,20 +615,24 @@ export async function checkTabOverflow(
         // Narrow strips may have legitimate overflow before interaction.
         const initial = list.scrollWidth - list.clientWidth
         const errors = (window.__tabsQA = new Set())
-        const strokes = (window.__tabStrokes = new Set())
-        list.addEventListener('transitionrun', (event) => {
-          if (
-            event.target.matches('.f1-tab') &&
-            event.propertyName === 'clip-path' &&
-            event.pseudoElement === '::after'
-          )
-            strokes.add(event.target.getAttribute('aria-selected'))
-        })
+        function checkMotion(event) {
+          if (event.target.matches('.f1-tab') && event.pseudoElement === '::after')
+            errors.add('animated tab underline')
+        }
+        list.addEventListener('transitionrun', checkMotion)
+        list.addEventListener('animationstart', checkMotion)
         function sample() {
           if (!window.__tabsQA) return
           if (list.scrollWidth - list.clientWidth > initial) errors.add('horizontal scrollbar')
           if (list.scrollHeight > list.clientHeight) errors.add('vertical scrollbar')
           if (body && body.scrollWidth > body.clientWidth) errors.add('drawer overflow')
+          for (const tab of list.querySelectorAll('.f1-tab')) {
+            const line = getComputedStyle(tab, '::after')
+            const visible =
+              line.content !== 'none' && line.clipPath === 'none' && line.backgroundImage !== 'none'
+            if (visible !== (tab.getAttribute('aria-selected') === 'true'))
+              errors.add('tab underline out of sync')
+          }
           requestAnimationFrame(sample)
         }
         sample()
@@ -634,16 +657,13 @@ export async function checkTabOverflow(
         delete window.__tabsQA
         const tab = document.activeElement
         const plate = getComputedStyle(tab, '::before')
-        const strokes = window.__tabStrokes
-        delete window.__tabStrokes
-        const animate = !matchMedia('(prefers-reduced-motion: reduce)').matches
-        if (animate ? !strokes.has('true') || !strokes.has('false') : strokes.size !== 0)
-          errors.add('tab stroke missing or ignoring reduced motion')
+        const flat = tab.closest('.f1-tabs[data-shape="rect"][data-variant="plate"]')
+        const focus = flat ? getComputedStyle(tab) : plate
         if (
           !tab.matches('.f1-tab[aria-selected="true"]') ||
-          getComputedStyle(tab).outlineStyle !== 'none' ||
-          plate.outlineStyle === 'none' ||
-          plate.transform === 'none'
+          focus.outlineStyle === 'none' ||
+          parseFloat(focus.outlineWidth) < 2 ||
+          (flat ? plate.clipPath === 'none' : plate.transform === 'none')
         )
           errors.add('tab focus contour')
         return Array.from(errors)
@@ -656,6 +676,136 @@ export async function checkTabOverflow(
       }
     }
   } finally {
+    await page.cdp('Emulation.clearDeviceMetricsOverride')
+  }
+  return report
+}
+
+// Verify the outer frame, angled joins and the matching standalone example.
+export async function checkRectShapes(
+  page,
+  { locale = 'en', width = 1366, height = 900, port = 4173 } = {},
+) {
+  const origin = 'http://127.0.0.1:' + Number(port) + (locale === 'zh' ? '/zh' : '')
+  const { components } = JSON.parse(await source('site/registry/index.json'))
+  const report = { count: 0, problems: [] }
+  try {
+    if (width < 700) await page.cdp('Emulation.setTouchEmulationEnabled', { enabled: true })
+    await page.cdp('Emulation.setDeviceMetricsOverride', {
+      width,
+      height,
+      deviceScaleFactor: 1,
+      mobile: width < 700,
+    })
+    for (const { path, example } of components) {
+      const entry = JSON.parse(await source('site' + example))
+      if (!entry.props.some((prop) => prop.name === 'shape')) continue
+      await page.goto(origin + path + '#preview')
+      await page.waitForFunction((route) => document.documentElement.dataset.page === route, path)
+      await page.snapshot()
+      const issues = await page.evaluate(async () => {
+        await document.fonts.ready
+        const problems = []
+        const demo = document.querySelector('.live-example')
+        const controls = demo.querySelectorAll('[data-shape="rect"]')
+        const code = document.querySelector('.entry-code code').textContent
+        const link = document.querySelector('a[download$="Example.tsx"]')
+        if (
+          !controls.length ||
+          !code.includes('shape="rect"') ||
+          decodeURIComponent(link.href.split('utf-8,')[1]) !== code
+        )
+          problems.push('shape preview or download')
+        if (document.documentElement.scrollWidth > innerWidth) problems.push('page overflow')
+        const frame = demo.closest('.live-glass').getBoundingClientRect()
+        for (const el of controls) {
+          const plate = el.matches('.f1-tabs') ? el.querySelector('.f1-tab-list') : el
+          const style = getComputedStyle(plate)
+          const gap = parseFloat(style.getPropertyValue('--f1-cap-gap'))
+          const capWidth = parseFloat(style.getPropertyValue('--f1-cap-width'))
+          if (gap !== 4 || capWidth !== 4) problems.push('unexpected trapezoid dimensions')
+          if (style.clipPath !== 'none') problems.push('clipped hit area')
+          if (plate.matches('.f1-scenes, .f1-tab-list')) {
+            const cells = plate.querySelectorAll('.f1-scene, .f1-tab')
+            const outline = (node) =>
+              getComputedStyle(node, node.matches('.f1-tab') ? '::before' : null).clipPath
+            if (
+              !outline(cells[0]).startsWith('polygon(0px 0px,') ||
+              !outline(cells[cells.length - 1]).includes('100% 100%')
+            )
+              problems.push('outside edges of the strip are not aligned')
+          } else if (plate.matches('.f1-button, .f1-input-frame, .f1-chip, .f1-badge, .f1-preference')) {
+            const surface = getComputedStyle(plate, '::before')
+            if (
+              surface.clipPath !== 'none' ||
+              surface.transform !== 'none' ||
+              parseFloat(surface.left) ||
+              parseFloat(surface.right)
+            )
+              problems.push('split or inset rectangular surface')
+          }
+          const bounds = plate.getBoundingClientRect()
+          if (bounds.left < frame.left - 1 || bounds.right > frame.right + 1)
+            problems.push('plate outside preview')
+          if (plate.matches('.f1-scene-index')) {
+            const number = plate.querySelector('.f1-scene-number')
+            if (number.offsetHeight > parseFloat(style.getPropertyValue('--f1-control-lg')) + 1)
+              problems.push('wrapped scene number')
+          }
+          if (plate.matches('.f1-segment')) {
+            const indicator = plate.querySelector('.f1-segment-active')
+            const buttons = plate.querySelectorAll('[role="radio"]')
+            const inset = parseFloat(style.paddingLeft)
+            for (const button of [buttons[buttons.length - 1], buttons[0]]) {
+              button.click()
+              do {
+                await new Promise(requestAnimationFrame)
+                const box = indicator.getBoundingClientRect()
+                if (Math.min(box.left - bounds.left, bounds.right - box.right) < inset - 0.5) {
+                  problems.push('segment crossed the edge of the track')
+                  break
+                }
+              } while (indicator.getAnimations().length)
+              const stop = indicator.getBoundingClientRect()
+              const cell = button.getBoundingClientRect()
+              if (Math.abs(stop.x - cell.x) > 1 || Math.abs(stop.width - cell.width) > 1)
+                problems.push('indicator did not settle under its label')
+            }
+          }
+          if (plate.matches('.f1-button')) {
+            const mid = bounds.top + bounds.height / 2
+            for (const x of [bounds.left + 1, bounds.right - 1]) {
+              if (!plate.contains(document.elementFromPoint(x, mid)))
+                problems.push('unclickable button edge')
+            }
+          }
+        }
+        // Changing only the contour must keep the current input or action
+        // mounted. The live shape, link and TSX should always agree.
+        const picker = document.querySelector('.preview-shape [role="radiogroup"]')
+        const choices = [...picker.querySelectorAll('[role="radio"]')]
+        if (choices.length < 2) problems.push('missing shape choices')
+        for (const choice of [...choices.slice(1), choices[0]]) {
+          choice.click()
+          await new Promise(requestAnimationFrame)
+          const shape = choice.value
+          const source = document.querySelector('.entry-code code').textContent
+          if (
+            choice.getAttribute('aria-checked') !== 'true' ||
+            [...controls].some((el) => !el.isConnected || el.dataset.shape !== shape) ||
+            (new URLSearchParams(location.search).get('shape') ?? 'rect') !== shape ||
+            !source.includes('shape="' + shape + '"') ||
+            decodeURIComponent(link.href.split('utf-8,')[1]) !== source
+          )
+            problems.push('shape switch out of sync: ' + shape)
+        }
+        return problems
+      })
+      if (issues.length) report.problems.push({ path, issues })
+      report.count++
+    }
+  } finally {
+    if (width < 700) await page.cdp('Emulation.setTouchEmulationEnabled', { enabled: false })
     await page.cdp('Emulation.clearDeviceMetricsOverride')
   }
   return report

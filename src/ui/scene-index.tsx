@@ -1,10 +1,19 @@
 'use client'
-import { useLiquidGlass, useSlot, useLabels, clamp, pad, type Box } from '../runtime.js'
+import {
+  useLiquidGlass,
+  useSlot,
+  useLabels,
+  clamp,
+  pad,
+  type Box,
+  type ControlShape,
+} from '../runtime.js'
 import { IconButton } from './icon-button.js'
 import { type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight } from '../icons.js'
 
 export interface SceneIndexProps extends Omit<Box, 'title' | 'onChange'> {
+  shape?: ControlShape
   index: number
   total: number
   title?: ReactNode
@@ -17,6 +26,7 @@ export function SceneIndex({
   total,
   title,
   subtitle,
+  shape,
   onIndexChange,
   className,
   ...props
@@ -30,6 +40,7 @@ export function SceneIndex({
     <div
       ref={useLiquidGlass<HTMLDivElement>()}
       {...slot('scene-index', 'f1-scene-index', className)}
+      data-shape={shape}
       {...props}
     >
       <div {...slot('scene-number', 'f1-scene-number')} aria-live="polite">

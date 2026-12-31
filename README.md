@@ -42,7 +42,7 @@ import 'f1glass-ui/styles.css'
 export default function SyncPreference() {
   return (
     <F1Provider locale="en" glass="liquid">
-      <Preference icon={<Cloud />} label="Auto sync">
+      <Preference shape="rect" icon={<Cloud />} label="Auto sync">
         <Switch aria-label="Auto sync" defaultChecked />
       </Preference>
     </F1Provider>
@@ -56,12 +56,12 @@ Drag the switch over a textured background to see the refraction. Set `glass` to
 
 ## Explore the library
 
-| Collection                                                                           | Try it in the browser                                                                                                                                      |
-| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Core components](https://f1glass-ui.sky-crafting.com/components/?utm_source=readme) | Change the [button shape](https://f1glass-ui.sky-crafting.com/components/button/?utm_source=readme#preview) from skewed to cut corners and copy the JSX.   |
-| [Agent UI](https://f1glass-ui.sky-crafting.com/agents/?utm_source=readme)            | Approve or decline a tool request in the [interactive workflow](https://f1glass-ui.sky-crafting.com/docs/agent/?utm_source=readme) and inspect the export. |
-| [Icons](https://f1glass-ui.sky-crafting.com/icons/?utm_source=readme)                | Adjust stroke, depth and accent color, then download an SVG.                                                                                               |
-| [Theme editor](https://f1glass-ui.sky-crafting.com/themes/?utm_source=readme)        | Tune colors and blur, then export the CSS variables.                                                                                                       |
+| Collection                                                                           | Try it in the browser                                                                                                                                                     |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Core components](https://f1glass-ui.sky-crafting.com/components/?utm_source=readme) | Compare [rectangular, slanted and cut buttons](https://f1glass-ui.sky-crafting.com/components/button/?utm_source=readme#preview) and copy the JSX for the selected shape. |
+| [Agent UI](https://f1glass-ui.sky-crafting.com/agents/?utm_source=readme)            | Approve or decline a tool request in the [interactive workflow](https://f1glass-ui.sky-crafting.com/docs/agent/?utm_source=readme) and inspect the export.                |
+| [Icons](https://f1glass-ui.sky-crafting.com/icons/?utm_source=readme)                | Adjust stroke, depth and accent color, then download an SVG.                                                                                                              |
+| [Theme editor](https://f1glass-ui.sky-crafting.com/themes/?utm_source=readme)        | Tune colors and blur, then export the CSS variables.                                                                                                                      |
 
 ## Integration examples
 
@@ -178,7 +178,7 @@ export default function Workspace() {
   return (
     <F1Provider locale="en" theme="dark" glass="liquid">
       <Panel title="Workspace" code="Preferences">
-        <Preference icon={<Cloud />} label="Auto sync">
+        <Preference shape="rect" icon={<Cloud />} label="Auto sync">
           <Switch aria-label="Auto sync" checked={sync} onCheckedChange={setSync} />
         </Preference>
       </Panel>

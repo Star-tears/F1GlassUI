@@ -44,8 +44,14 @@
 先构建并在 4173 端口开启预览。执行 `ego-browser skill` 阅读本机版本用法。在本次任务的 Ego Browser 空间里使用一个可导航的测试页，以下代码中的 `page` 为该页，路径按本地检出位置替换。
 
 ```js
-const { checkFirstLayout, checkPages, checkTransitions, checkOverlayMotion, checkTabOverflow } =
-  await import('file:///absolute/path/to/F1GlassUI/scripts/verify-browser.mjs')
+const {
+  checkFirstLayout,
+  checkPages,
+  checkTransitions,
+  checkOverlayMotion,
+  checkTabOverflow,
+  checkRectShapes,
+} = await import('file:///absolute/path/to/F1GlassUI/scripts/verify-browser.mjs')
 console.log(await checkFirstLayout(page))
 console.log(await checkFirstLayout(page, { width: 390, height: 844 }))
 const result = await checkPages(page, {
@@ -59,6 +65,7 @@ for (const locale of ['zh', 'en']) {
   console.log(await checkTransitions(page, { locale, width: 1366 }))
   console.log(await checkOverlayMotion(page, { locale }))
   console.log(await checkTabOverflow(page, { locale, width: 390, height: 844 }))
+  console.log(await checkRectShapes(page, { locale, width: 390, height: 844 }))
 }
 ```
 
@@ -68,9 +75,11 @@ for (const locale of ['zh', 'en']) {
 
 每次运行 `checkTransitions` 都会从首页出发，通过站内链接依次切换 107 次，核对目标、动画段数、顶栏与文档侧栏是否持续挂载，并捕获页面异常。减少动态效果模式下应记录零段动画。
 
-`checkOverlayMotion` 分别检查默认、`animated={false}` 和系统减少动态效果三种情况，确认浮层的进出场过渡以及 Esc 关闭后的卸载。
+`checkOverlayMotion` 分别检查默认、`animated={false}` 和系统减少动态效果三种情况，确认浮层的进出场过渡以及 Esc 关闭后的卸载。检查对话框、命令面板和抽屉的装饰线只在默认入场时播放一次。
 
-`checkTabOverflow` 在 Tabs、Artifact 和 Drawer 中逐帧检查按压、回弹及键盘切换时的横向和纵向溢出，同时检查焦点轮廓和红线划出、收回的过渡。开启系统减少动效后，红线应直接切换。
+`checkTabOverflow` 在 Tabs、Artifact 和 Drawer 中逐帧检查按压、回弹及键盘切换时的横向和纵向溢出，同时检查焦点轮廓。选中线应一直与当前选项同步，两种动效设置下都应即时切换。
+
+`checkRectShapes` 打开每个支持 `shape` 的组件的矩形预览，检查外框、按钮点击区域、选中项对齐、预览边界和下载源码。
 
 另行手测键盘搜索、焦点恢复、中英文切换和浏览器前进后退，确认属性编辑和代码同步。对授权示例分别尝试拒绝、停止、允许及下载。自动检查无法替代真实屏幕阅读器和不同浏览器引擎下的评估。
 
