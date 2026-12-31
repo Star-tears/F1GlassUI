@@ -2,6 +2,12 @@
 
 **English** · [简体中文](changes.zh-CN.md) · [README](../README.md) · [Rollback](operations.md)
 
+## 0.4.2 · December 31, 2026
+
+- Use `shape="rect"` on 24 controls to align buttons, fields and groups in a grid. Angled details sit inside a continuous frame. Existing shapes remain the defaults.
+- Selection and focus marks update immediately. Dialogs, command palettes and drawers reveal their accent once on entry and keep it in place during closing.
+- Compare supported shapes in the live previews. Shared links, copied examples and TSX downloads reflect the selected shape. The theme editor now exports facet width and spacing.
+
 ## 0.4.1 · December 27, 2026
 
 - Adopt the [MIT License](../LICENSE) for original code, documentation, examples, icons and skills. Rights in [brand assets](../licenses/brand.txt) are reserved separately.
